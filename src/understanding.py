@@ -1,1 +1,367 @@
+"""
+UTM Buddy - Standard-Library-Only NLP Understanding Module
+Shared contract: understand(text, language="auto")
 
+Honest scope & limitations:
+- Uses ONLY Python 3 standard library modules (math, re, collections, typing).
+  Does NOT use paid APIs, scikit-learn, fastText, or NLLB.
+- Evaluation languages: English (en), Malay (ms), Mandarin Chinese (zh), and
+  Indonesian (id), plus manual language selection. Does NOT claim universal support.
+- All campus aliases, bus identifiers, seed training examples, and phrase bridges are
+  explicitly labelled as FIXTURE or FALLBACK so no unverified UTM facts are invented.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from collections import Counter
+from typing import Any, Dict, List, Optional, Tuple
+
+SUPPORTED_LANGUAGES = {"en", "ms", "zh", "id"}
+INTENT_LABELS = ("faq", "place", "route", "food", "unsupported")
+
+CONFIDENCE_THRESHOLD = 0.40
+AMBIGUITY_MARGIN = 0.08
+
+# Honest runtime status: zero external models or third-party packages are used.
+MODEL_STATUS: Dict[str, str] = {
+    "dependencies": "STDLIB_ONLY (no third-party libraries, paid APIs, scikit-learn, fastText, or NLLB)",
+    "language_id": "FALLBACK_HEURISTIC (script and keyword rules for en, ms, zh, id)",
+    "translation": "FALLBACK_LEXICAL_BRIDGE (small deterministic phrase dictionary)",
+    "intent_classifier": "FIXTURE_SEED_STDLIB_TFIDF_COSINE_SOFTMAX",
+}
+
+# ==============================================================================
+# FIXTURE: Seed UTM Campus Place Aliases & Bus Identifiers
+# Replace or extend from verified seed records once frozen.
+# ==============================================================================
+FIXTURE_PLACE_ALIASES: Dict[str, str] = {
+    "perpustakaan sultanah zanariah": "PLACE_PSZ",
+    "main library": "PLACE_PSZ",
+    "library": "PLACE_PSZ",
+    "psz": "PLACE_PSZ",
+    "图书馆": "PLACE_PSZ",
+    "faculty of computing": "PLACE_FC",
+    "fakulti komputeran": "PLACE_FC",
+    "计算机学院": "PLACE_FC",
+    "fc": "PLACE_FC",
+    "n28a": "PLACE_N28A",
+    "n28": "PLACE_N28",
+    "kolej datin seri endon": "PLACE_KDSE",
+    "kdse": "PLACE_KDSE",
+    "kolej perdana": "PLACE_KP",
+    "kp": "PLACE_KP",
+    "kolej tun dr ismail": "PLACE_KTDI",
+    "ktdi": "PLACE_KTDI",
+    "arked meranti": "PLACE_ARKED_MERANTI",
+    "arkid meranti": "PLACE_ARKED_MERANTI",
+    "meranti": "PLACE_ARKED_MERANTI",
+    "arked cengal": "PLACE_ARKED_CENGAL",
+    "cengal": "PLACE_ARKED_CENGAL",
+    "demo_library": "DEMO_LIBRARY",
+}
+
+FIXTURE_BUS_ALIASES: Dict[str, str] = {
+    "bus a": "BUS_A",
+    "bas a": "BUS_A",
+    "bus b": "BUS_B",
+    "bas b": "BUS_B",
+    "bus c": "BUS_C",
+    "bas c": "BUS_C",
+    "bus g": "BUS_G",
+    "bas g": "BUS_G",
+}
+
+# Generic terms that refer to multiple places unless qualified
+FIXTURE_AMBIGUOUS_WORDS = {"arked", "kolej", "college", "n28"}
+
+# ==============================================================================
+# FIXTURE: Minimal Seed Training Examples for Stdlib TF-IDF Similarity Classifier
+# ==============================================================================
+FIXTURE_TRAIN_SAMPLES: List[Tuple[str, str]] = [
+    # faq
+    ("what are the opening hours for PLACE_PSZ", "faq"),
+    ("when does PLACE_PSZ open and close", "faq"),
+    ("how do i connect to utm wifi", "faq"),
+    ("what time does BUS_A start operating", "faq"),
+    # place
+    ("where is PLACE_FC located", "place"),
+    ("location of PLACE_N28 on campus", "place"),
+    ("where can i find PLACE_KDSE", "place"),
+    ("where is DEMO_LIBRARY", "place"),
+    # route
+    ("how do i go from PLACE_KDSE to PLACE_FC", "route"),
+    ("bus route from PLACE_KP to PLACE_PSZ", "route"),
+    ("which bus goes from PLACE_KTDI to PLACE_N28", "route"),
+    ("directions from PLACE_PSZ to PLACE_ARKED_MERANTI", "route"),
+    # food
+    ("where to eat near PLACE_FC", "food"),
+    ("food options at PLACE_ARKED_MERANTI", "food"),
+    ("halal lunch around PLACE_KDSE", "food"),
+    ("cafe inside PLACE_ARKED_CENGAL", "food"),
+    # unsupported
+    ("check my exam grades and cgpa", "unsupported"),
+    ("pay my semester tuition fees", "unsupported"),
+    ("reset my utmsmart password", "unsupported"),
+    ("what is the weather in london tomorrow", "unsupported"),
+]
+
+# ==============================================================================
+# FALLBACK: Deterministic Phrase Bridge (Because Neural Translation Is Not Used)
+# ==============================================================================
+FALLBACK_PHRASE_BRIDGE: Dict[str, str] = {
+    "di mana": "where is",
+    "dimana": "where is",
+    "lokasi": "location",
+    "bagaimana": "how",
+    "gimana": "how",
+    "nak pergi": "how do i go",
+    "mau pergi": "how do i go",
+    "mau tanya": "ask",
+    "dari": "from",
+    "ke": "to",
+    "bas": "bus",
+    "makan": "food",
+    "makanan": "food",
+    "waktu buka": "opening hours",
+    "jam berapa": "what time",
+    "buka": "open",
+    "从": "from",
+    "到": "to",
+    "怎么去": "how do i go",
+    "巴士": "bus",
+    "路线": "route",
+    "在哪里": "where is",
+    "吃": "food",
+}
+
+
+class StdlibTfidfIntentClassifier:
+    """Pure-Python TF-IDF (unigram + bigram) cosine similarity classifier."""
+
+    def __init__(self, samples: List[Tuple[str, str]], temperature: float = 0.25) -> None:
+        self.temperature = temperature
+        self.docs: List[Tuple[List[str], str]] = [
+            (self._tokenize(text), label) for text, label in samples
+        ]
+        self.idf: Dict[str, float] = {}
+        self.doc_vectors: List[Tuple[Dict[str, float], str]] = []
+        self._fit()
+
+    @staticmethod
+    def _tokenize(text: str) -> List[str]:
+        words = re.findall(r"[a-z0-9_]+", text.lower())
+        bigrams = [f"{words[i]}_{words[i + 1]}" for i in range(len(words) - 1)]
+        return words + bigrams
+
+    def _vectorize(self, tokens: List[str]) -> Dict[str, float]:
+        counts = Counter(tokens)
+        total = max(len(tokens), 1)
+        vec: Dict[str, float] = {}
+        for tok, cnt in counts.items():
+            if tok in self.idf:
+                vec[tok] = (cnt / total) * self.idf[tok]
+        norm = math.sqrt(sum(v * v for v in vec.values()))
+        if norm > 0.0:
+            for tok in vec:
+                vec[tok] /= norm
+        return vec
+
+    def _fit(self) -> None:
+        n_docs = len(self.docs)
+        df: Counter[str] = Counter()
+        for tokens, _ in self.docs:
+            for tok in set(tokens):
+                df[tok] += 1
+        self.idf = {
+            tok: math.log((1.0 + n_docs) / (1.0 + freq)) + 1.0
+            for tok, freq in df.items()
+        }
+        self.doc_vectors = [
+            (self._vectorize(tokens), label) for tokens, label in self.docs
+        ]
+
+    @staticmethod
+    def _cosine(v1: Dict[str, float], v2: Dict[str, float]) -> float:
+        if len(v1) > len(v2):
+            v1, v2 = v2, v1
+        return sum(val * v2[tok] for tok, val in v1.items() if tok in v2)
+
+    def predict_proba(self, text: str) -> Dict[str, float]:
+        q_vec = self._vectorize(self._tokenize(text))
+        best_per_intent: Dict[str, float] = {label: 0.0 for label in INTENT_LABELS}
+        for d_vec, label in self.doc_vectors:
+            sim = self._cosine(q_vec, d_vec)
+            if sim > best_per_intent[label]:
+                best_per_intent[label] = sim
+
+        max_score = max(best_per_intent.values())
+        if max_score == 0.0:
+            uniform = 1.0 / len(INTENT_LABELS)
+            return {label: uniform for label in INTENT_LABELS}
+
+        exps = {
+            label: math.exp((score - max_score) / self.temperature)
+            for label, score in best_per_intent.items()
+        }
+        total_exp = sum(exps.values())
+        return {label: val / total_exp for label, val in exps.items()}
+
+
+_CLASSIFIER = StdlibTfidfIntentClassifier(FIXTURE_TRAIN_SAMPLES)
+
+
+def _detect_language_fallback(text: str) -> Tuple[str, bool]:
+    """Heuristic detector for en, ms, zh, id. Returns (detected_language, uncertain)."""
+    cleaned = text.strip()
+    if not cleaned:
+        return "unknown", True
+
+    if re.search(r"[\u4e00-\u9fff]", cleaned):
+        return "zh", False
+
+    tokens = set(re.findall(r"[a-zA-Z]+", cleaned.lower()))
+    ms_words = {"di", "mana", "ke", "dari", "bas", "nak", "pergi", "makan", "waktu", "buka", "kolej", "lokasi"}
+    id_words = {"dimana", "bagaimana", "gimana", "naik", "jam", "berapa", "mau", "tanya"}
+    en_words = {"where", "how", "what", "when", "from", "to", "bus", "walk", "food", "open", "hours", "is", "the"}
+
+    ms_hits = len(tokens & ms_words)
+    id_hits = len(tokens & id_words)
+    en_hits = len(tokens & en_words)
+
+    # Mixed-language / code-switched input (e.g., Manglish)
+    if en_hits > 0 and (ms_hits > 0 or id_hits > 0):
+        return ("ms" if ms_hits >= id_hits else "id"), True
+    if id_hits > ms_hits and id_hits > en_hits:
+        return "id", False
+    if ms_hits > en_hits:
+        return "ms", False
+    if en_hits > 0:
+        return "en", False
+    return "unknown", True
+
+
+def _normalise(text: str) -> str:
+    """Lowercases, cleans punctuation, and preserves canonical PLACE_* and BUS_* IDs."""
+    norm = re.sub(r"[?!.,;:()\"'？。！，]+", " ", text.strip().lower())
+    norm = re.sub(r"\s+", " ", norm).strip()
+
+    for alias in sorted(FIXTURE_BUS_ALIASES, key=len, reverse=True):
+        bus_id = FIXTURE_BUS_ALIASES[alias]
+        norm = re.sub(rf"\b{re.escape(alias)}\b", f" {bus_id} ", norm)
+
+    for alias in sorted(FIXTURE_PLACE_ALIASES, key=len, reverse=True):
+        place_id = FIXTURE_PLACE_ALIASES[alias]
+        if re.search(r"[\u4e00-\u9fff]", alias):
+            norm = norm.replace(alias, f" {place_id} ")
+        else:
+            norm = re.sub(rf"\b{re.escape(alias)}\b", f" {place_id} ", norm)
+
+    return re.sub(r"\s+", " ", norm).strip()
+
+
+def _fallback_bridge_to_english(normalised_text: str, source_lang: str) -> str:
+    """Maps common Malay/Indonesian/Mandarin phrases to English while keeping IDs intact."""
+    if source_lang == "en":
+        return normalised_text
+
+    protected = re.findall(r"\b(?:PLACE|DEMO|BUS)_[A-Z0-9_]+\b", normalised_text)
+    bridged = normalised_text
+    for idx, tok in enumerate(protected):
+        bridged = bridged.replace(tok, f"__TOK{idx}__")
+
+    for src, tgt in sorted(FALLBACK_PHRASE_BRIDGE.items(), key=lambda kv: len(kv[0]), reverse=True):
+        bridged = bridged.replace(src, f" {tgt} ")
+
+    for idx, tok in enumerate(protected):
+        bridged = bridged.replace(f"__TOK{idx}__", tok)
+
+    return re.sub(r"\s+", " ", bridged).strip()
+
+
+def _extract_entities(
+    raw_lower: str, normalised: str, internal_en: str
+) -> Tuple[Optional[str], Optional[str], Optional[str], bool]:
+    ids: List[str] = []
+    for match in re.findall(r"\b(?:PLACE|DEMO)_[A-Z0-9_]+\b", normalised):
+        if match not in ids:
+            ids.append(match)
+
+    raw_tokens = set(re.findall(r"[a-z0-9_]+", raw_lower))
+    ambiguous = (not ids and bool(raw_tokens & FIXTURE_AMBIGUOUS_WORDS)) or (
+        "PLACE_N28" in ids and bool(re.search(r"\bn28\b", raw_lower))
+    )
+
+    origin_id: Optional[str] = None
+    destination_id: Optional[str] = None
+    place_id: Optional[str] = None
+
+    if len(ids) >= 2:
+        to_from = re.search(
+            r"\bto\s+((?:PLACE|DEMO)_[A-Z0-9_]+)\s+from\s+((?:PLACE|DEMO)_[A-Z0-9_]+)\b",
+            internal_en,
+        )
+        if to_from:
+            destination_id, origin_id = to_from.group(1), to_from.group(2)
+        else:
+            origin_id, destination_id = ids[0], ids[1]
+    elif len(ids) == 1:
+        if re.search(rf"\bfrom\s+{re.escape(ids[0])}\b", internal_en):
+            origin_id = ids[0]
+        elif re.search(rf"\bto\s+{re.escape(ids[0])}\b", internal_en):
+            destination_id = ids[0]
+        else:
+            place_id = ids[0]
+
+    return origin_id, destination_id, place_id, ambiguous
+
+
+def understand(text: str, language: str = "auto") -> Dict[str, Any]:
+    """Shared Group 6 understanding contract."""
+    detected_lang, detect_uncertain = _detect_language_fallback(text)
+
+    if language and language != "auto":
+        reply_lang = language if language in SUPPORTED_LANGUAGES else "en"
+        source_lang = reply_lang
+    else:
+        source_lang = detected_lang if detected_lang in SUPPORTED_LANGUAGES else "en"
+        reply_lang = source_lang
+
+    normalised = _normalise(text)
+    internal_en = _fallback_bridge_to_english(normalised, source_lang)
+
+    probs = _CLASSIFIER.predict_proba(internal_en)
+    ranked = sorted(probs.items(), key=lambda kv: kv[1], reverse=True)
+    intent, confidence = ranked[0][0], float(ranked[0][1])
+    second_conf = float(ranked[1][1]) if len(ranked) > 1 else 0.0
+
+    origin_id, destination_id, place_id, ambiguous_entity = _extract_entities(
+        text.strip().lower(), normalised, internal_en
+    )
+
+    if origin_id and destination_id and intent in {"place", "faq"}:
+        intent = "route"
+
+    clarification_needed = bool(
+        intent != "unsupported"
+        and (
+            confidence < CONFIDENCE_THRESHOLD
+            or (confidence - second_conf) < AMBIGUITY_MARGIN
+            or ambiguous_entity
+            or (intent == "route" and not (origin_id and destination_id))
+            or (detect_uncertain and not (origin_id or destination_id or place_id))
+        )
+    )
+
+    return {
+        "normalised_text": normalised,
+        "detected_language": detected_lang,
+        "reply_language": reply_lang,
+        "intent": intent,
+        "confidence": round(confidence, 4),
+        "origin_id": origin_id,
+        "destination_id": destination_id,
+        "place_id": place_id,
+        "clarification_needed": clarification_needed,
+    }
