@@ -1,0 +1,124 @@
+"""
+Unit & Smoke Tests for src/understanding.py (Python stdlib unittest only)
+Run with: python -m tests.test_understanding
+"""
+
+import json
+import time
+import unittest
+
+from src.understanding import INTENT_LABELS, MODEL_STATUS, understand
+
+EXPECTED_KEYS = {
+    "normalised_text",
+    "detected_language",
+    "reply_language",
+    "intent",
+    "confidence",
+    "origin_id",
+    "destination_id",
+    "place_id",
+    "clarification_needed",
+}
+
+
+class TestUnderstanding(unittest.TestCase):
+    def assertContract(self, res: dict) -> None:
+        self.assertEqual(set(res.keys()), EXPECTED_KEYS)
+        self.assertIn(res["intent"], INTENT_LABELS)
+        self.assertIsInstance(res["confidence"], float)
+        self.assertGreaterEqual(res["confidence"], 0.0)
+        self.assertLessEqual(res["confidence"], 1.0)
+        self.assertIsInstance(res["clarification_needed"], bool)
+
+    def test_english_faq(self) -> None:
+        res = understand("What are the opening hours for PSZ library?")
+        self.assertContract(res)
+        self.assertEqual(res["detected_language"], "en")
+        self.assertEqual(res["reply_language"], "en")
+        self.assertEqual(res["intent"], "faq")
+        self.assertEqual(res["place_id"], "PLACE_PSZ")
+        self.assertFalse(res["clarification_needed"])
+
+    def test_malay_place(self) -> None:
+        res = understand("Di mana lokasi Fakulti Komputeran?")
+        self.assertContract(res)
+        self.assertEqual(res["detected_language"], "ms")
+        self.assertEqual(res["reply_language"], "ms")
+        self.assertEqual(res["intent"], "place")
+        self.assertEqual(res["place_id"], "PLACE_FC")
+        self.assertFalse(res["clarification_needed"])
+
+    def test_mandarin_route(self) -> None:
+        res = understand("从KDSE到计算机学院怎么去？")
+        self.assertContract(res)
+        self.assertEqual(res["detected_language"], "zh")
+        self.assertEqual(res["reply_language"], "zh")
+        self.assertEqual(res["intent"], "route")
+        self.assertEqual(res["origin_id"], "PLACE_KDSE")
+        self.assertEqual(res["destination_id"], "PLACE_FC")
+        self.assertFalse(res["clarification_needed"])
+
+    def test_mixed_language_input(self) -> None:
+        res = understand("Where to makan near FC?")
+        self.assertContract(res)
+        self.assertEqual(res["intent"], "food")
+        self.assertEqual(res["place_id"], "PLACE_FC")
+
+    def test_manual_language_override_and_bus_preservation(self) -> None:
+        res = understand("Does Bus A go to PSZ?", language="ms")
+        self.assertContract(res)
+        self.assertEqual(res["detected_language"], "en")
+        self.assertEqual(res["reply_language"], "ms")
+        self.assertIn("BUS_A", res["normalised_text"])
+        self.assertIn("PLACE_PSZ", res["normalised_text"])
+
+    def test_unclear_and_ambiguous_input(self) -> None:
+        res_ambiguous = understand("Where is Arked?")
+        self.assertContract(res_ambiguous)
+        self.assertIsNone(res_ambiguous["place_id"])
+        self.assertTrue(res_ambiguous["clarification_needed"])
+
+        res_unclear = understand("help me please ???")
+        self.assertContract(res_unclear)
+        self.assertTrue(res_unclear["clarification_needed"])
+
+    def test_unsupported_input(self) -> None:
+        res = understand("Check my semester exam grades and CGPA")
+        self.assertContract(res)
+        self.assertEqual(res["intent"], "unsupported")
+        self.assertIsNone(res["place_id"])
+
+    def test_unknown_location(self) -> None:
+        res = understand("How do I go from Kolej Tun Hussein Onn to Stadium Azman Hashim?")
+        self.assertContract(res)
+        self.assertIsNone(res["origin_id"])
+        self.assertIsNone(res["destination_id"])
+        self.assertIsNone(res["place_id"])
+        self.assertTrue(res["clarification_needed"])
+
+
+if __name__ == "__main__":
+    print("=== HONEST MODEL STATUS ===")
+    print(json.dumps(MODEL_STATUS, indent=2))
+
+    print("\n=== SMOKE SAMPLES ===")
+    samples = [
+        ("English FAQ", "What are the opening hours for PSZ library?", "auto"),
+        ("Malay Place", "Di mana lokasi Fakulti Komputeran?", "auto"),
+        ("Mandarin Route", "从KDSE到计算机学院怎么去？", "auto"),
+        ("Mixed Language", "Where to makan near FC?", "auto"),
+        ("Manual Lang (ms)", "Does Bus A go to PSZ?", "ms"),
+        ("Ambiguous", "Where is Arked?", "auto"),
+        ("Unclear Input", "help me please ???", "auto"),
+        ("Unsupported", "Check my semester exam grades and CGPA", "auto"),
+        ("Unknown Location", "How do I go from Kolej Tun Hussein Onn to Stadium Azman Hashim?", "auto"),
+    ]
+    for label, text, lang in samples:
+        t0 = time.perf_counter()
+        out = understand(text, language=lang)
+        ms = round((time.perf_counter() - t0) * 1000, 2)
+        print(f"[{label}] ({ms} ms) -> {json.dumps(out, ensure_ascii=False)}")
+
+    print("\n=== UNIT TESTS ===")
+    unittest.main(verbosity=2)
