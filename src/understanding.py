@@ -256,8 +256,7 @@ def _normalise(text: str) -> str:
         if re.search(r"[\u4e00-\u9fff]", alias):
             norm = norm.replace(alias, f" {place_id} ")
         else:
-            norm = re.sub(rf"\b{re.escape(alias)}\b", f" {place_id} ", norm)
-
+            norm = re.sub(rf"(?<![a-zA-Z0-9_]){re.escape(alias)}(?![a-zA-Z0-9_])", f" {place_id} ", norm)
     return re.sub(r"\s+", " ", norm).strip()
 
 
