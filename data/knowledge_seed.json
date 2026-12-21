@@ -1,0 +1,57 @@
+[
+  {
+    "id": "KB-001",
+    "kind": "faq",
+    "title": "UTM Academic Faculties",
+    "answer": "UTM provides a university-wide directory of faculties and schools including computing, electrical, civil, mechanical, chemical and energy engineering, science, education, management, business, artificial intelligence, built environment, and social sciences and humanities. Use the official directory to find the relevant faculty website. Confirm its campus before planning a journey.",
+    "source_url": "https://www.utm.my/about/faculties/",
+    "checked_at": "2026-12-18",
+    "status": "official",
+    "language": "en",
+    "place_id": null
+  },
+  {
+    "id": "KB-002",
+    "kind": "place",
+    "title": "UTM Johor Bahru Residential Colleges",
+    "answer": "The UTM Unit Residen directory lists ten residential colleges: Kolej Rahman Putra, Kolej Tun Fatimah, Kolej Tun Razak, Kolej Tun Hussein Onn, Kolej Tun Dr. Ismail, Kolej Tuanku Canselor, Kolej Perdana, Kolej 9 and 10, Kolej Datin Seri Endon, and Kolej Dato Onn Jaafar. The official directory provides each college's location and available room categories.",
+    "source_url": "https://dvcdev.utm.my/hospitality/9255-2/",
+    "checked_at": "2026-12-18",
+    "status": "official",
+    "language": "en",
+    "place_id": null
+  },
+  {
+    "id": "KB-003",
+    "kind": "faq",
+    "title": "Campus Shuttle Services and Transport",
+    "answer": "UTM Fleet manages campus shuttle buses to help students travel to their faculties. The Fleet Unit can be contacted for transport information. Confirm current timetables, stops and service changes with UTM Fleet; this record does not establish a specific bus route or live arrival time.",
+    "source_url": "https://dvcdev.utm.my/utm-fleet/about-utm-fleet/",
+    "checked_at": "2026-12-18",
+    "status": "official",
+    "language": "en",
+    "place_id": null
+  },
+  {
+    "id": "KB-004",
+    "kind": "food",
+    "title": "Campus Arkeds, Cafeterias and Kiosks",
+    "answer": "UTM Commercial lists dining and retail facilities across campus, including Arked Meranti, Arked Cengal, Arked Lestari, Arked Angkasa and Arked Kolej Datin Seri Endon. It also lists cafeterias in several residential colleges and academic areas, as well as campus kiosks. Check the official listing for more options; menu availability, operating hours and dietary suitability are not verified by this record.",
+    "source_url": "https://dvcdev.utm.my/commercial/arked-kafeteria-kiosk/",
+    "checked_at": "2026-12-18",
+    "status": "official",
+    "language": "en",
+    "place_id": null
+  },
+  {
+    "id": "KB-005",
+    "kind": "faq",
+    "title": "UTM Student Services and Campus Facilities",
+    "answer": "The official UTM phone directory provides Johor Bahru office contacts for the campus libraries, University Health Centre, UTM International, counselling and other university services. Select the Johor Bahru campus to find the relevant department. This record provides directory information only and does not confirm opening hours or individual service availability.",
+    "source_url": "https://www.utm.my/directory/phonebook",
+    "checked_at": "2026-12-18",
+    "status": "official",
+    "language": "en",
+    "place_id": null
+  }
+]

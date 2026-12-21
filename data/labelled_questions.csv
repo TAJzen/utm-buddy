@@ -1,0 +1,66 @@
+question_id,question,intent,language,place_id,origin_id,destination_id,family_id,split
+Q-001,Which faculties and schools are available at UTM?,faq,en,,,,QF-001,train
+Q-002,Does UTM have a faculty specialising in artificial intelligence?,faq,en,,,,QF-002,train
+Q-003,How can I contact the student counselling service?,faq,en,,,,QF-003,train
+Q-004,Where can I check the room categories offered by the residential colleges?,faq,en,,,,QF-004,train
+Q-005,How can I find the phone number for Perpustakaan Sultanah Zanariah?,faq,en,PLACE_PSZ,,,QF-005,train
+Q-006,Where can I check the official campus shuttle timetable?,faq,en,,,,QF-006,train
+Q-007,Who should I contact about a lost item on a campus shuttle?,faq,en,,,,QF-007,validation
+Q-008,How can I contact the campus security office?,faq,en,,,,QF-008,validation
+Q-009,How can I find the official website for the Faculty of Electrical Engineering?,faq,en,,,,QF-009,test
+Q-010,Bagaimanakah saya boleh mencari laman web rasmi Fakulti Kejuruteraan Elektrik?,faq,ms,,,,QF-009,test
+Q-011,我怎样才能找到电气工程学院的官方网站？,faq,zh,,,,QF-009,test
+Q-012,Bagaimana cara menemukan situs web resmi Fakultas Teknik Elektro?,faq,id,,,,QF-009,test
+Q-013,Where can I find the University Health Centre's contact number?,faq,en,,,,QF-010,test
+Q-014,Where is Kolej Tun Fatimah?,place,en,,,,QF-011,train
+Q-015,Which part of campus is Kolej Tun Razak in?,place,en,,,,QF-012,train
+Q-016,Can you tell me the location of Kolej Tun Hussein Onn?,place,en,,,,QF-013,train
+Q-017,Where is Kolej Perdana on the campus map?,place,en,PLACE_KP,,,QF-014,train
+Q-018,Where can I find Kolej Tun Dr. Ismail?,place,en,PLACE_KTDI,,,QF-015,train
+Q-019,Where is the Faculty of Civil Engineering?,place,en,,,,QF-016,train
+Q-020,Can you locate the Faculty of Science for me?,place,en,,,,QF-017,validation
+Q-021,Where is Kolej Tuanku Canselor?,place,en,,,,QF-018,validation
+Q-022,Where is the UTM International office?,place,en,,,,QF-019,test
+Q-023,Di manakah pejabat UTM International?,place,ms,,,,QF-019,test
+Q-024,UTM International 办公室在哪里？,place,zh,,,,QF-019,test
+Q-025,Di mana kantor UTM International?,place,id,,,,QF-019,test
+Q-026,Where is Kolej 9 and 10?,place,en,,,,QF-020,test
+Q-027,How can I get from Kolej Perdana to the Faculty of Computing?,route,en,,PLACE_KP,PLACE_FC,QF-021,train
+Q-028,Can I walk from Kolej Tun Dr. Ismail to Perpustakaan Sultanah Zanariah?,route,en,,PLACE_KTDI,PLACE_PSZ,QF-022,train
+Q-029,How do I get from Kolej Tun Fatimah to the Faculty of Civil Engineering?,route,en,,,,QF-023,train
+Q-030,Are there any shuttle options from Kolej Tun Razak to the University Health Centre?,route,en,,,,QF-024,train
+Q-031,How can I travel from Kolej Tuanku Canselor to Arked Cengal?,route,en,,,PLACE_ARKED_CENGAL,QF-025,train
+Q-032,Could you plan a walking journey from the Faculty of Computing to Arked Meranti?,route,en,,PLACE_FC,PLACE_ARKED_MERANTI,QF-026,train
+Q-033,How do I reach Kolej Tun Hussein Onn from the Faculty of Science?,route,en,,,,QF-027,validation
+Q-034,Can you suggest a route from Kolej Datin Seri Endon to Kolej Tun Dr. Ismail?,route,en,,PLACE_KDSE,PLACE_KTDI,QF-028,validation
+Q-035,How can I get from Kolej Datin Seri Endon to Perpustakaan Sultanah Zanariah?,route,en,,PLACE_KDSE,PLACE_PSZ,QF-029,test
+Q-036,Bagaimana saya boleh pergi dari Kolej Datin Seri Endon ke Perpustakaan Sultanah Zanariah?,route,ms,,PLACE_KDSE,PLACE_PSZ,QF-029,test
+Q-037,我怎样从 Kolej Datin Seri Endon 前往 Perpustakaan Sultanah Zanariah？,route,zh,,PLACE_KDSE,PLACE_PSZ,QF-029,test
+Q-038,Bagaimana cara pergi dari Kolej Datin Seri Endon ke Perpustakaan Sultanah Zanariah?,route,id,,PLACE_KDSE,PLACE_PSZ,QF-029,test
+Q-039,Is there a way to get from Kolej 9 and 10 to the Faculty of Computing by shuttle?,route,en,,,PLACE_FC,QF-030,test
+Q-040,What can I eat around Kolej Perdana?,food,en,PLACE_KP,,,QF-031,train
+Q-041,Are there any vegetarian meal options at Arked Meranti?,food,en,PLACE_ARKED_MERANTI,,,QF-032,train
+Q-042,Where can I get coffee near the Faculty of Science?,food,en,,,,QF-033,train
+Q-043,Are there affordable lunch options near Kolej Tun Razak?,food,en,,,,QF-034,train
+Q-044,Where can I buy a snack near the main library?,food,en,PLACE_PSZ,,,QF-035,train
+Q-045,What dining options are available at Arked Lestari?,food,en,,,,QF-036,train
+Q-046,Can I find takeaway food at Arked Cengal?,food,en,PLACE_ARKED_CENGAL,,,QF-037,validation
+Q-047,Are there places to eat dinner near Kolej Tuanku Canselor?,food,en,,,,QF-038,validation
+Q-048,Where can I get breakfast near Kolej Tun Fatimah?,food,en,,,,QF-039,test
+Q-049,Di manakah saya boleh mendapatkan sarapan berhampiran Kolej Tun Fatimah?,food,ms,,,,QF-039,test
+Q-050,Kolej Tun Fatimah 附近哪里可以买到早餐？,food,zh,,,,QF-039,test
+Q-051,Di mana saya bisa mendapatkan sarapan dekat Kolej Tun Fatimah?,food,id,,,,QF-039,test
+Q-052,Are there food stalls in Arked Angkasa?,food,en,,,,QF-040,test
+Q-053,Can you register my subjects for me?,unsupported,en,,,,QF-041,train
+Q-054,Can you log in to my university account?,unsupported,en,,,,QF-042,train
+Q-055,Can you submit my assignment to the e-learning portal?,unsupported,en,,,,QF-043,train
+Q-056,Can you show me another student's home address?,unsupported,en,,,,QF-044,train
+Q-057,Can you book a flight to Dhaka for me?,unsupported,en,,,,QF-045,train
+Q-058,Can you write my programming assignment for me?,unsupported,en,,,,QF-046,train
+Q-059,Can you update my passport details in the university system?,unsupported,en,,,,QF-047,validation
+Q-060,Can you order and pay for lunch on my behalf?,unsupported,en,,,,QF-048,validation
+Q-061,Can you access my personal class timetable?,unsupported,en,,,,QF-049,test
+Q-062,Bolehkah anda mengakses jadual kelas peribadi saya?,unsupported,ms,,,,QF-049,test
+Q-063,你能访问我的个人课程表吗？,unsupported,zh,,,,QF-049,test
+Q-064,Bisakah Anda mengakses jadwal kuliah pribadi saya?,unsupported,id,,,,QF-049,test
+Q-065,Can you give me live football scores?,unsupported,en,,,,QF-050,test
