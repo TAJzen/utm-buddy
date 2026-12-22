@@ -118,6 +118,7 @@ FALLBACK_PHRASE_BRIDGE: Dict[str, str] = {
     "gimana": "how",
     "nak pergi": "how do i go",
     "mau pergi": "how do i go",
+    "naik": "take",
     "mau tanya": "ask",
     "dari": "from",
     "ke": "to",
@@ -222,17 +223,20 @@ def _detect_language_fallback(text: str) -> Tuple[str, bool]:
         return "zh", False
 
     tokens = set(re.findall(r"[a-zA-Z]+", cleaned.lower()))
-    ms_words = {"di", "mana", "ke", "dari", "bas", "nak", "pergi", "makan", "waktu", "buka", "kolej", "lokasi"}
+    ms_words = {"di", "mana", "ke", "dari", "bas", "nak", "pergi", "makan", "waktu", "buka", "lokasi"}
     id_words = {"dimana", "bagaimana", "gimana", "naik", "jam", "berapa", "mau", "tanya"}
     en_words = {"where", "how", "what", "when", "from", "to", "bus", "walk", "food", "open", "hours", "is", "the"}
 
     ms_hits = len(tokens & ms_words)
-    id_hits = len(tokens & id_words)
+    id_terms = tokens & id_words
+    id_hits = len(id_terms)
     en_hits = len(tokens & en_words)
 
     # Mixed-language / code-switched input (e.g., Manglish)
     if en_hits > 0 and (ms_hits > 0 or id_hits > 0):
         return ("ms" if ms_hits >= id_hits else "id"), True
+    if {"mau", "gimana", "dimana"} & id_terms and not {"nak", "bas", "waktu"} & tokens:
+        return "id", False
     if id_hits > ms_hits and id_hits > en_hits:
         return "id", False
     if ms_hits > en_hits:
@@ -257,6 +261,13 @@ def _normalise(text: str) -> str:
             norm = norm.replace(alias, f" {place_id} ")
         else:
             norm = re.sub(rf"(?<![a-zA-Z0-9_]){re.escape(alias)}(?![a-zA-Z0-9_])", f" {place_id} ", norm)
+    canonical_ids = set(FIXTURE_PLACE_ALIASES.values()) | set(FIXTURE_BUS_ALIASES.values())
+    norm = re.sub(
+        r"\b(?:place|demo|bus)_[a-z0-9_]+\b",
+        lambda match: match[0].upper() if match[0].upper() in canonical_ids else match[0],
+        norm,
+        flags=re.IGNORECASE,
+    )
     return re.sub(r"\s+", " ", norm).strip()
 
 
@@ -265,16 +276,12 @@ def _fallback_bridge_to_english(normalised_text: str, source_lang: str) -> str:
     if source_lang == "en":
         return normalised_text
 
-    protected = re.findall(r"\b(?:PLACE|DEMO|BUS)_[A-Z0-9_]+\b", normalised_text)
     bridged = normalised_text
-    for idx, tok in enumerate(protected):
-        bridged = bridged.replace(tok, f"__TOK{idx}__")
-
     for src, tgt in sorted(FALLBACK_PHRASE_BRIDGE.items(), key=lambda kv: len(kv[0]), reverse=True):
-        bridged = bridged.replace(src, f" {tgt} ")
-
-    for idx, tok in enumerate(protected):
-        bridged = bridged.replace(f"__TOK{idx}__", tok)
+        phrase = re.escape(src)
+        if src.isascii():
+            phrase = rf"(?<![A-Za-z0-9_]){phrase}(?![A-Za-z0-9_])"
+        bridged = re.sub(phrase, f" {tgt} ", bridged)
 
     return re.sub(r"\s+", " ", bridged).strip()
 
@@ -320,12 +327,10 @@ def understand(text: str, language: str = "auto") -> Dict[str, Any]:
     """Shared Group 6 understanding contract."""
     detected_lang, detect_uncertain = _detect_language_fallback(text)
 
-    if language and language != "auto":
-        reply_lang = language if language in SUPPORTED_LANGUAGES else "en"
-        source_lang = reply_lang
-    else:
-        source_lang = detected_lang if detected_lang in SUPPORTED_LANGUAGES else "en"
-        reply_lang = source_lang
+    source_lang = detected_lang if detected_lang in SUPPORTED_LANGUAGES else "en"
+    reply_lang = source_lang if not language or language == "auto" else (
+        language if language in SUPPORTED_LANGUAGES else "en"
+    )
 
     normalised = _normalise(text)
     internal_en = _fallback_bridge_to_english(normalised, source_lang)

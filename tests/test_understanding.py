@@ -7,7 +7,7 @@ import json
 import time
 import unittest
 
-from src.understanding import INTENT_LABELS, MODEL_STATUS, understand
+from src.understanding import INTENT_LABELS, MODEL_STATUS, _fallback_bridge_to_english, understand
 
 EXPECTED_KEYS = {
     "normalised_text",
@@ -64,6 +64,29 @@ class TestUnderstanding(unittest.TestCase):
         self.assertContract(res)
         self.assertEqual(res["intent"], "food")
         self.assertEqual(res["place_id"], "PLACE_FC")
+
+    def test_indonesian_route(self) -> None:
+        res = understand("Mau pergi dari KDSE ke Fakulti Komputeran.")
+        self.assertContract(res)
+        self.assertEqual(res["detected_language"], "id")
+        self.assertEqual(res["reply_language"], "id")
+        self.assertEqual(res["intent"], "route")
+        self.assertEqual(res["origin_id"], "PLACE_KDSE")
+        self.assertEqual(res["destination_id"], "PLACE_FC")
+        self.assertFalse(res["clarification_needed"])
+
+    def test_reply_language_does_not_change_question_parsing(self) -> None:
+        question = "从KDSE到计算机学院怎么去？"
+        automatic = understand(question)
+        self.assertEqual(understand(question, "en"), dict(automatic, reply_language="en"))
+
+    def test_bridge_keeps_latin_words_and_place_ids_intact(self) -> None:
+        text = "kedai dari PLACE_KDSE ke PLACE_FC"
+        self.assertEqual(_fallback_bridge_to_english(text, "ms"), "kedai from PLACE_KDSE to PLACE_FC")
+
+    def test_known_canonical_ids_survive_normalisation(self) -> None:
+        res = understand("How do I go from place_kdse to place_fc?")
+        self.assertEqual((res["origin_id"], res["destination_id"]), ("PLACE_KDSE", "PLACE_FC"))
 
     def test_manual_language_override_and_bus_preservation(self) -> None:
         res = understand("Does Bus A go to PSZ?", language="ms")
