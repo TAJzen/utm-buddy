@@ -34,6 +34,8 @@ The next pass added pickup and drop-off phrasing and stopped asking students to 
 
 The next pass recognizes “ferries me out of” and “lets me off beside” as route cues. A food comparison with an unknown location keeps the known place and asks for the other location. It matched 49/49 earlier cases (up from 47/49) and 14/16 fresh questions (up from 5/16) in the [recorded comparison](../evidence/p3_route_unknown_place_regression.json). A single-location question about halal and vegetarian meals still triggers a prompt, and a question about vegan lunches and their price is still classified as an FAQ.
 
+The food follow-up recognizes dietary options and meal prices at one known campus location. The backend returns a fallback when no verified price or menu record is available. The [evaluation](../evidence/p3_food_price_regression.json) matched 65/65 previous cases (up from 63/65) and 15/16 fresh questions (up from 8/16). The remaining fresh miss was a parking-fee question at Arked Meranti, which both versions classified as food.
+
 ## Local model experiment for route questions
 
 Use [Ollama structured output](https://docs.ollama.com/capabilities/structured-outputs) with the pretrained [Qwen2.5 1.5B model](https://ollama.com/library/qwen2.5:1.5b). With Ollama running locally, run these commands from the repository root:

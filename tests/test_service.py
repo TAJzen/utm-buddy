@@ -51,3 +51,8 @@ class TestService(unittest.TestCase):
         result = answer_question("Are there vegetarian meals at Arked Meranti and the sports hall?")
         self.assertEqual(result["status"], "clarify")
         self.assertEqual(result["answer"], "What's the name of the other campus location?")
+
+    def test_unverified_meal_price_returns_a_fallback(self):
+        result = answer_question("Are there vegan lunches at Arked Cengal and are they cheap?")
+        self.assertEqual(result["status"], "fallback")
+        self.assertEqual(result["sources"], [])

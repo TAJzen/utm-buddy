@@ -95,6 +95,18 @@ class TestUnderstanding(unittest.TestCase):
         self.assertIsNone(result["destination_id"])
         self.assertFalse(result["clarification_needed"])
 
+    def test_single_place_dietary_options_and_prices_are_food_questions(self) -> None:
+        for question in (
+            "Are halal and vegetarian meals available at Arked Cengal?",
+            "Are there vegan lunches at Arked Cengal and are they cheap?",
+            "What is the price of vegan breakfast near the library?",
+        ):
+            with self.subTest(question=question):
+                result = understand(question)
+                self.assertEqual(result["intent"], "food")
+                self.assertIsNotNone(result["place_id"])
+                self.assertFalse(result["clarification_needed"])
+
     def test_destination_first_mixed_routes(self) -> None:
         cases = (
             ("Nak pergi library from KDSE", "PLACE_KDSE", "PLACE_PSZ"),

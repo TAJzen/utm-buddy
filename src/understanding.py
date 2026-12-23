@@ -312,6 +312,11 @@ _FOOD_CUE = re.compile(
     r"lunch(?:es)?|dinner|breakfast|halal|vegetarian|vegan)\b"
 )
 _FOOD_SERVICE_DETAIL = re.compile(r"\b(?:opening|hours?|closes?|what time|when)\b")
+_FOOD_TRANSACTION = re.compile(r"\b(?:order|buy|pay for)\s+(?:me|for me)\b")
+_MEAL_PRICE = re.compile(r"\b(?:price|cost|how much|cheap|affordable|murah|harga)\b")
+_FOOD_AT_KNOWN_PLACE = re.compile(
+    rf"\b(?:at|near|around|in|di|dekat)\s+(?:the\s+)?{_PLACE_ID}"
+)
 _PLACE_LIST = re.compile(
     rf"({_PLACE_ID})\s+(?:and|or|dan|atau)\s+(?:the\s+)?({_PLACE_ID})"
 )
@@ -414,22 +419,33 @@ def understand(text: str, language: str = "auto") -> Dict[str, Any]:
     if explicit_route and intent != "unsupported":
         intent = "route"
 
-    clear_food_comparison = False
-    if not explicit_route and intent != "unsupported":
+    clear_food_request = False
+    food_transaction = bool(_FOOD_CUE.search(internal_en) and _FOOD_TRANSACTION.search(internal_en))
+    if food_transaction and not explicit_route:
+        intent = "unsupported"
+    if not explicit_route and not food_transaction and (
+        intent != "unsupported" or _MEAL_PRICE.search(internal_en)
+    ):
         compares_food_locations, unresolved_location = _food_comparison(internal_en)
-        if compares_food_locations:
+        place_ids = set(re.findall(_PLACE_ID, normalised))
+        single_food_location = bool(
+            len(place_ids) == 1
+            and _FOOD_AT_KNOWN_PLACE.search(internal_en)
+            and _FOOD_CUE.search(internal_en)
+            and not _FOOD_SERVICE_DETAIL.search(internal_en)
+        )
+        if single_food_location or (compares_food_locations and intent != "unsupported"):
             intent = "food"
             origin_id = destination_id = None
-            place_ids = set(re.findall(_PLACE_ID, normalised))
             place_id = next(iter(place_ids)) if len(place_ids) == 1 else None
             ambiguous_entity |= unresolved_location
-            clear_food_comparison = not ambiguous_entity
+            clear_food_request = not ambiguous_entity
 
     # The classifier score measures the label prediction, not the certainty
     # of independently identified endpoints.
     low_confidence = confidence < CONFIDENCE_THRESHOLD or confidence - second_conf < AMBIGUITY_MARGIN
     clarification_needed = bool(
-        intent != "unsupported" and not clear_food_comparison
+        intent != "unsupported" and not clear_food_request
         and (
             (low_confidence and not (explicit_route and origin_id and destination_id))
             or ambiguous_entity
