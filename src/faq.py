@@ -4,6 +4,8 @@ import json
 import re
 from pathlib import Path
 
+from src.understanding import _food_comparison
+
 DEFAULT_SEED = Path(__file__).resolve().parents[1] / "data" / "knowledge_seed.json"
 TOPICS = {
     "KB-001": r"\b(?:academic )?(?:faculties|faculty|schools) (?:directory|list)\b|\b(?:list|directory) of (?:utm )?(?:faculties|schools)\b",
@@ -61,6 +63,12 @@ class FaqService:
                 }],
             )
         if understood["clarification_needed"] and understood["intent"] != "unsupported":
+            if (
+                understood["intent"] == "food"
+                and understood["place_id"]
+                and _food_comparison(understood["normalised_text"])[1]
+            ):
+                return dict(response, status="clarify", answer="What's the name of the other campus location?")
             return dict(response, status="clarify", answer="Which UTM place or service are you asking about?")
         return response
 

@@ -71,6 +71,23 @@ class TestUnderstanding(unittest.TestCase):
         self.assertEqual((result["origin_id"], result["destination_id"]), ("PLACE_KTDI", "PLACE_PSZ"))
         self.assertFalse(result["clarification_needed"])
 
+    def test_ferry_and_let_off_assign_endpoints(self) -> None:
+        result = understand("Which van ferries me out of KDSE and lets me off beside the library?")
+        self.assertEqual(result["intent"], "route")
+        self.assertEqual((result["origin_id"], result["destination_id"]), ("PLACE_KDSE", "PLACE_PSZ"))
+        self.assertFalse(result["clarification_needed"])
+
+    def test_food_comparison_with_unknown_place_keeps_known_place(self) -> None:
+        for question in (
+            "Are there vegetarian meals at Arked Meranti and the sports hall?",
+            "Any breakfast options near the recreation centre or Kolej Perdana?",
+        ):
+            with self.subTest(question=question):
+                result = understand(question)
+                self.assertEqual(result["intent"], "food")
+                self.assertIsNotNone(result["place_id"])
+                self.assertTrue(result["clarification_needed"])
+
     def test_food_comparison_does_not_ask_the_student_to_choose_a_place(self) -> None:
         result = understand("Are there vegetarian meals at Arked Cengal and Arked Meranti?")
         self.assertEqual(result["intent"], "food")

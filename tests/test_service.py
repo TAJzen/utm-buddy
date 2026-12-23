@@ -46,3 +46,8 @@ class TestService(unittest.TestCase):
         result = answer_question("Are there vegetarian meals at Arked Cengal and Arked Meranti?")
         self.assertEqual(result["status"], "fallback")
         self.assertEqual(result["sources"], [])
+
+    def test_food_comparison_asks_for_the_unknown_place(self):
+        result = answer_question("Are there vegetarian meals at Arked Meranti and the sports hall?")
+        self.assertEqual(result["status"], "clarify")
+        self.assertEqual(result["answer"], "What's the name of the other campus location?")

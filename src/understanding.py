@@ -287,8 +287,8 @@ def _fallback_bridge_to_english(normalised_text: str, source_lang: str) -> str:
 
 
 _PLACE_ID = r"\b(?:PLACE|DEMO)_[A-Z0-9_]+\b"
-_PICKUP = r"(?:takes?|gets?) me out of|picks? me up (?:at|from)"
-_DROPOFF = r"drops? me (?:off )?at"
+_PICKUP = r"(?:takes?|gets?|ferr(?:y|ies)) me out of|picks? me up (?:at|from)"
+_DROPOFF = r"drops? me (?:off )?at|lets? me off (?:at|near|beside|outside)"
 _ORIGIN = re.compile(
     rf"(?:\b(?:from|di|starting at|i am at|i m at|(?:my )?starting point is|{_PICKUP})\b|在)"
     rf"\s+(?:either\s+)?(?:the\s+)?({_PLACE_ID})"
@@ -308,13 +308,33 @@ _SCHEDULE_QUESTION = re.compile(
     r".+\b(?:leave|depart|arrive|start)\w*\b", re.IGNORECASE
 )
 _FOOD_CUE = re.compile(
-    r"\b(?:food|makanan|eat|caf[eé]s?|cafeterias?|meals?|restaurants?|"
+    r"\b(?:food|makanan?|eat|caf[eé]s?|cafeterias?|meals?|restaurants?|"
     r"lunch(?:es)?|dinner|breakfast|halal|vegetarian|vegan)\b"
 )
 _FOOD_SERVICE_DETAIL = re.compile(r"\b(?:opening|hours?|closes?|what time|when)\b")
 _PLACE_LIST = re.compile(
     rf"({_PLACE_ID})\s+(?:and|or|dan|atau)\s+(?:the\s+)?({_PLACE_ID})"
 )
+_FOOD_LOCATION_LIST = re.compile(
+    r"\b(?:at|near|around|in|di)\s+(?P<first>[\w ]+?)\s+(?:and|or|dan|atau)\s+"
+    r"(?!(?:am|are|can|could|do|does|how|is|what|where|which|will|would)\b)"
+    r"(?:the\s+)?(?P<second>\w+)"
+)
+
+
+def _food_comparison(text: str) -> Tuple[bool, bool]:
+    """Return whether the question compares places and whether a place is unresolved."""
+    if not _FOOD_CUE.search(text) or _FOOD_SERVICE_DETAIL.search(text):
+        return False, False
+    locations = _FOOD_LOCATION_LIST.search(text)
+    if locations:
+        first_ids = re.findall(_PLACE_ID, locations["first"])
+        second = locations["second"]
+        if not first_ids or not re.fullmatch(_PLACE_ID, second):
+            return True, True
+        return first_ids[-1] != second, False
+    places = _PLACE_LIST.search(text)
+    return bool(places and places[1] != places[2]), False
 
 
 def _endpoint_candidates(pattern: re.Pattern, text: str) -> Tuple[set[str], bool]:
@@ -394,22 +414,22 @@ def understand(text: str, language: str = "auto") -> Dict[str, Any]:
     if explicit_route and intent != "unsupported":
         intent = "route"
 
-    # A food question can compare two known places without choosing one.
-    comparison = _PLACE_LIST.search(internal_en)
-    clear_food_comparison = bool(
-        intent not in {"route", "unsupported"}
-        and comparison and comparison[1] != comparison[2]
-        and _FOOD_CUE.search(internal_en)
-        and not _FOOD_SERVICE_DETAIL.search(internal_en)
-    )
-    if clear_food_comparison:
-        intent = "food"
+    clear_food_comparison = False
+    if not explicit_route and intent != "unsupported":
+        compares_food_locations, unresolved_location = _food_comparison(internal_en)
+        if compares_food_locations:
+            intent = "food"
+            origin_id = destination_id = None
+            place_ids = set(re.findall(_PLACE_ID, normalised))
+            place_id = next(iter(place_ids)) if len(place_ids) == 1 else None
+            ambiguous_entity |= unresolved_location
+            clear_food_comparison = not ambiguous_entity
 
     # The classifier score measures the label prediction, not the certainty
     # of independently identified endpoints.
     low_confidence = confidence < CONFIDENCE_THRESHOLD or confidence - second_conf < AMBIGUITY_MARGIN
     clarification_needed = bool(
-        intent != "unsupported" and not (clear_food_comparison and not ambiguous_entity)
+        intent != "unsupported" and not clear_food_comparison
         and (
             (low_confidence and not (explicit_route and origin_id and destination_id))
             or ambiguous_entity

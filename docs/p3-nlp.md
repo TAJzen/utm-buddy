@@ -32,6 +32,8 @@ The follow-up keeps the known endpoint when the other endpoint has alternatives 
 
 The next pass added pickup and drop-off phrasing and stopped asking students to pick one place when a food question names two recognized locations. The shared backend returns a fallback if it has no verified menu information. In the [route and food regression results](../evidence/p3_route_food_regression.json), exact matches rose from 32/34 to 34/34 on previous questions and from 3/15 to 13/15 on fresh questions. “Ferries me out of KDSE and lets me off beside the library” still misses both endpoints. A food question that names one recognized place and the unrecognized sports hall still skips clarification.
 
+The next pass recognizes “ferries me out of” and “lets me off beside” as route cues. A food comparison with an unknown location keeps the known place and asks for the other location. It matched 49/49 earlier cases (up from 47/49) and 14/16 fresh questions (up from 5/16) in the [recorded comparison](../evidence/p3_route_unknown_place_regression.json). A single-location question about halal and vegetarian meals still triggers a prompt, and a question about vegan lunches and their price is still classified as an FAQ.
+
 ## Local model experiment for route questions
 
 Use [Ollama structured output](https://docs.ollama.com/capabilities/structured-outputs) with the pretrained [Qwen2.5 1.5B model](https://ollama.com/library/qwen2.5:1.5b). With Ollama running locally, run these commands from the repository root:

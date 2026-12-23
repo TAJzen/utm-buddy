@@ -1,0 +1,1389 @@
+{
+  "before_commit": "2cb7cc987757d73e8b3777f36ca2e49e235650f7",
+  "method": "Hand-written diagnostic cases. Exact match includes intent, endpoints and clarification.",
+  "groups": {
+    "previous": {
+      "total": 49,
+      "exact": {
+        "before": 47,
+        "after": 49
+      },
+      "cases": [
+        {
+          "question": "Nak pergi FC by bus from Kolej Perdana",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_KP",
+            "destination_id": "PLACE_FC",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_KP",
+            "destination_id": "PLACE_FC",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_KP",
+            "destination_id": "PLACE_FC",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Mau ke N28A from KTDI naik bus apa?",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": "PLACE_N28A",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": "PLACE_N28A",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": "PLACE_N28A",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "From KDSE nak pergi Arked Cengal",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_KDSE",
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_KDSE",
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_KDSE",
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Saya di library, mau ke Kolej Perdana",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_KP",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_KP",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_KP",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Saya di N28A, nak pergi Arked Cengal",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_N28A",
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_N28A",
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_N28A",
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "要去图书馆，from N28A",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_N28A",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_N28A",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_N28A",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "从KTDI去library怎么走？",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "How do I get to Arked Meranti from the main library?",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "KDSE to Arked Cengal by bus",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_KDSE",
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_KDSE",
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_KDSE",
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Nak pergi PSZ from Stadium Azman Hashim",
+          "expected": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Dari KTDI nak pergi swimming pool",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": null,
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Nak pergi library from KDSE or KTDI",
+          "expected": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Can I get from the library to the library?",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "How do I get to Arked Cengal?",
+          "expected": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Can I walk from Kolej Perdana to KTDI via N28A?",
+          "expected": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Arked Cengal is my starting point, main library is my destination",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_ARKED_CENGAL",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_ARKED_CENGAL",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_ARKED_CENGAL",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Where to makan near library?",
+          "expected": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Are there vegetarian meals at Arked Cengal and Arked Meranti?",
+          "expected": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Can I go to the Faculty of Computing from the library?",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_FC",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_FC",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_FC",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "KP to N28A please",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_KP",
+            "destination_id": "PLACE_N28A",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_KP",
+            "destination_id": "PLACE_N28A",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_KP",
+            "destination_id": "PLACE_N28A",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Mau pergi Arked Meranti from N28A",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_N28A",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_N28A",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_N28A",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "From Kolej Perdana or KTDI nak pergi library",
+          "expected": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Nak pergi PSZ dari KDSE atau N28A",
+          "expected": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Walk from PSZ to KDSE or KTDI",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": null,
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "N28A is my starting point and Arked Meranti is my destination",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_N28A",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_N28A",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_N28A",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "My destination is PSZ and my starting point is Kolej Perdana",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_KP",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_KP",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_KP",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "要去library，from KTDI",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Can I go from KDSE to KTDI via N28A?",
+          "expected": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Can I go from N28 to the library?",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_N28",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_N28",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_N28",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Nak pergi library from the swimming pool",
+          "expected": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Can I take the bus from either KDSE or the sports hall to PSZ?",
+          "expected": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Can I go from the library to PSZ?",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "What time does the shuttle from KDSE to PSZ leave?",
+          "expected": {
+            "intent": "faq",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "faq",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "faq",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Which route takes me out of KTDI and drops me at the library?",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Which bus gets me out of Kolej Perdana and drops me off at N28A?",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_KP",
+            "destination_id": "PLACE_N28A",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_KP",
+            "destination_id": "PLACE_N28A",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_KP",
+            "destination_id": "PLACE_N28A",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Can a shuttle take me out of N28A and drop me at Arked Meranti?",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_N28A",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_N28A",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_N28A",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Can a bus pick me up at the library and drop me off at KTDI?",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_KTDI",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_KTDI",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_KTDI",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Which bus picks me up at KDSE and drops me off at the library?",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_KDSE",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_KDSE",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_KDSE",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Nak bus yang picks me up at FC and drops me at Arked Cengal",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_FC",
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_FC",
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_FC",
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Which bus drops me at Arked Cengal?",
+          "expected": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Which van ferries me out of KDSE and lets me off beside the library?",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_KDSE",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "faq",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_KDSE",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Can I find halal lunches near Arked Cengal and Kolej Perdana?",
+          "expected": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Are there cafes near the library or the Faculty of Computing?",
+          "expected": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Food options at N28A and KTDI?",
+          "expected": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Ada makanan near KDSE or Arked Meranti?",
+          "expected": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Are there vegetarian meals at Arked Meranti and the sports hall?",
+          "expected": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "What are the opening hours at the library and Faculty of Computing?",
+          "expected": {
+            "intent": "faq",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "faq",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "faq",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Do Arked Meranti and Arked Cengal have vegan choices?",
+          "expected": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Can I walk from Arked Cengal to Arked Meranti for lunch?",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_ARKED_CENGAL",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_ARKED_CENGAL",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_ARKED_CENGAL",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          }
+        }
+      ]
+    },
+    "fresh": {
+      "total": 16,
+      "exact": {
+        "before": 5,
+        "after": 14
+      },
+      "cases": [
+        {
+          "question": "Could a shuttle ferry me from N28A and let me off near Arked Cengal?",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_N28A",
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_N28A",
+            "destination_id": "PLACE_ARKED_CENGAL",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Which bus ferries me out of the library and lets me off beside Kolej Perdana?",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_KP",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_PSZ",
+            "destination_id": "PLACE_KP",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Nak shuttle that ferries me out of KTDI and lets me off at Arked Meranti",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "What bus lets me off outside the Faculty of Computing?",
+          "expected": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_FC",
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "faq",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_FC",
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Can a shuttle ferry me from Stadium Azman Hashim and let me off near KDSE?",
+          "expected": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_KDSE",
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "place",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": "PLACE_KDSE",
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Which shuttle ferries me out of KTDI and lets me off near KDSE or N28A?",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_KTDI",
+            "destination_id": null,
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Which shuttle can whisk me away from Kolej Perdana and leave me next to the library?",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_KP",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_KP",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_KP",
+            "destination_id": "PLACE_PSZ",
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Do they serve halal meals near Arked Cengal and the old swimming pool?",
+          "expected": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Any breakfast options near the recreation centre or Kolej Perdana?",
+          "expected": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Ada makanan near the sports complex dan Arked Meranti?",
+          "expected": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Can I find a cafe near N28A or the student centre?",
+          "expected": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "place",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Are halal and vegetarian meals available at Arked Cengal?",
+          "expected": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Any cafes near the library and Arked Meranti?",
+          "expected": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          }
+        },
+        {
+          "question": "Can I find vegetarian meals near the sports hall or the old swimming pool?",
+          "expected": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "before": {
+            "intent": "place",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "Are there vegan lunches at Arked Cengal and are they cheap?",
+          "expected": {
+            "intent": "food",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "faq",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          },
+          "after": {
+            "intent": "faq",
+            "origin_id": null,
+            "destination_id": null,
+            "clarification_needed": true
+          }
+        },
+        {
+          "question": "How do I walk from Arked Cengal to Arked Meranti for dinner?",
+          "expected": {
+            "intent": "route",
+            "origin_id": "PLACE_ARKED_CENGAL",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          },
+          "before": {
+            "intent": "route",
+            "origin_id": "PLACE_ARKED_CENGAL",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          },
+          "after": {
+            "intent": "route",
+            "origin_id": "PLACE_ARKED_CENGAL",
+            "destination_id": "PLACE_ARKED_MERANTI",
+            "clarification_needed": false
+          }
+        }
+      ]
+    }
+  }
+}
