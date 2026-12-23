@@ -1,0 +1,231 @@
+{
+  "model": "qwen2.5:1.5b",
+  "total": 11,
+  "complete_routes": 7,
+  "all_cases_correct": {
+    "baseline": 5,
+    "model": 8
+  },
+  "complete_routes_correct": {
+    "baseline": 3,
+    "model": 6
+  },
+  "cases": [
+    {
+      "question": "Nak pergi library from KDSE",
+      "expected": {
+        "intent": "route",
+        "origin_id": "PLACE_KDSE",
+        "destination_id": "PLACE_PSZ"
+      },
+      "baseline": {
+        "intent": "route",
+        "origin_id": "PLACE_PSZ",
+        "destination_id": "PLACE_KDSE"
+      },
+      "model": {
+        "intent": "route",
+        "origin_id": "PLACE_KDSE",
+        "destination_id": "PLACE_PSZ"
+      },
+      "model_error": null,
+      "model_wall_seconds": 1.073
+    },
+    {
+      "question": "Point me to KTDI starting at N28A",
+      "expected": {
+        "intent": "route",
+        "origin_id": "PLACE_N28A",
+        "destination_id": "PLACE_KTDI"
+      },
+      "baseline": {
+        "intent": "route",
+        "origin_id": "PLACE_KTDI",
+        "destination_id": "PLACE_N28A"
+      },
+      "model": {
+        "intent": "route",
+        "origin_id": "PLACE_N28A",
+        "destination_id": "PLACE_KTDI"
+      },
+      "model_error": null,
+      "model_wall_seconds": 1.508
+    },
+    {
+      "question": "I leave from PSZ and need to reach KDSE",
+      "expected": {
+        "intent": "route",
+        "origin_id": "PLACE_PSZ",
+        "destination_id": "PLACE_KDSE"
+      },
+      "baseline": {
+        "intent": "route",
+        "origin_id": "PLACE_PSZ",
+        "destination_id": "PLACE_KDSE"
+      },
+      "model": {
+        "intent": "route",
+        "origin_id": "PLACE_PSZ",
+        "destination_id": "PLACE_KDSE"
+      },
+      "model_error": null,
+      "model_wall_seconds": 1.243
+    },
+    {
+      "question": "Saya di N28A, nak ke Arked Meranti",
+      "expected": {
+        "intent": "route",
+        "origin_id": "PLACE_N28A",
+        "destination_id": "PLACE_ARKED_MERANTI"
+      },
+      "baseline": {
+        "intent": "route",
+        "origin_id": "PLACE_N28A",
+        "destination_id": "PLACE_ARKED_MERANTI"
+      },
+      "model": {
+        "intent": "route",
+        "origin_id": "PLACE_N28A",
+        "destination_id": "PLACE_ARKED_MERANTI"
+      },
+      "model_error": null,
+      "model_wall_seconds": 1.736
+    },
+    {
+      "question": "Ke PSZ dari Kolej Perdana naik apa?",
+      "expected": {
+        "intent": "route",
+        "origin_id": "PLACE_KP",
+        "destination_id": "PLACE_PSZ"
+      },
+      "baseline": {
+        "intent": "route",
+        "origin_id": "PLACE_KP",
+        "destination_id": "PLACE_PSZ"
+      },
+      "model": {
+        "intent": "route",
+        "origin_id": "PLACE_KP",
+        "destination_id": "PLACE_PSZ"
+      },
+      "model_error": null,
+      "model_wall_seconds": 1.17
+    },
+    {
+      "question": "我要去图书馆，我现在在计算机学院",
+      "expected": {
+        "intent": "route",
+        "origin_id": "PLACE_FC",
+        "destination_id": "PLACE_PSZ"
+      },
+      "baseline": {
+        "intent": "route",
+        "origin_id": "PLACE_PSZ",
+        "destination_id": "PLACE_FC"
+      },
+      "model": {
+        "intent": "route",
+        "origin_id": "PLACE_FC",
+        "destination_id": "PLACE_PSZ"
+      },
+      "model_error": null,
+      "model_wall_seconds": 1.36
+    },
+    {
+      "question": "Saya di library, mau ke Arked Cengal",
+      "expected": {
+        "intent": "route",
+        "origin_id": "PLACE_PSZ",
+        "destination_id": "PLACE_ARKED_CENGAL"
+      },
+      "baseline": {
+        "intent": "unsupported",
+        "origin_id": "PLACE_PSZ",
+        "destination_id": "PLACE_ARKED_CENGAL"
+      },
+      "model": {
+        "intent": "route",
+        "origin_id": "PLACE_ARKED_CENGAL",
+        "destination_id": "PLACE_PSZ"
+      },
+      "model_error": null,
+      "model_wall_seconds": 1.552
+    },
+    {
+      "question": "How do I get to PSZ?",
+      "expected": {
+        "intent": "route",
+        "origin_id": null,
+        "destination_id": "PLACE_PSZ"
+      },
+      "baseline": {
+        "intent": "unsupported",
+        "origin_id": null,
+        "destination_id": "PLACE_PSZ"
+      },
+      "model": {
+        "intent": "route",
+        "origin_id": null,
+        "destination_id": "PLACE_PSZ"
+      },
+      "model_error": null,
+      "model_wall_seconds": 1.269
+    },
+    {
+      "question": "How do I get from KDSE to the aquarium?",
+      "expected": {
+        "intent": "route",
+        "origin_id": "PLACE_KDSE",
+        "destination_id": null
+      },
+      "baseline": {
+        "intent": "route",
+        "origin_id": "PLACE_KDSE",
+        "destination_id": null
+      },
+      "model": null,
+      "model_error": "Model returned an endpoint that was not mentioned",
+      "model_wall_seconds": 1.731
+    },
+    {
+      "question": "Where is Arked?",
+      "expected": {
+        "intent": "place",
+        "origin_id": null,
+        "destination_id": null
+      },
+      "baseline": {
+        "intent": "place",
+        "origin_id": null,
+        "destination_id": null
+      },
+      "model": {
+        "intent": "place",
+        "origin_id": null,
+        "destination_id": null
+      },
+      "model_error": null,
+      "model_wall_seconds": 0.893
+    },
+    {
+      "question": "Where can I buy coffee by the library?",
+      "expected": {
+        "intent": "unsupported",
+        "origin_id": null,
+        "destination_id": null
+      },
+      "baseline": {
+        "intent": "place",
+        "origin_id": null,
+        "destination_id": null
+      },
+      "model": {
+        "intent": "route",
+        "origin_id": "PLACE_PSZ",
+        "destination_id": "PLACE_PSZ"
+      },
+      "model_error": null,
+      "model_wall_seconds": 1.184
+    }
+  ]
+}

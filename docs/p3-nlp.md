@@ -22,6 +22,22 @@ Both missed the P2 macro-F1 target of 0.80. The baseline also marked 12 in-scope
 
 Add peer-checked examples of indirect FAQ, food and routing requests, plus out-of-scope requests with campus terms. Check whether generic phrases and campus aliases outweigh the request itself, and validate clarification and fallback rules on development data. Compare the P2 logistic regression model and the baseline on a separate, peer-reviewed set grouped by question family. This first English-only run is a diagnostic check. Multilingual intent and reply meaning still need separate testing.
 
+## Local model experiment for route questions
+
+Use [Ollama structured output](https://docs.ollama.com/capabilities/structured-outputs) with the pretrained [Qwen2.5 1.5B model](https://ollama.com/library/qwen2.5:1.5b). With Ollama running locally, run these commands from the repository root:
+
+```sh
+ollama pull qwen2.5:1.5b
+python3 -B tests/run_route_model_smoke.py 'Nak pergi library from KDSE'
+python3 -B tests/run_route_model_smoke.py
+```
+
+The script sends the question and its recognized fixture place IDs to the model, then checks the returned intent, origin and destination. The test scores both endpoints in order and includes missing, unknown and ambiguous places. The model download is about 1 GB. Inference runs on the machine hosting Ollama. The prototype's route calculation and campus records are separate from this standalone experiment.
+
+In the [11-question smoke run](../evidence/p3_route_model_smoke.json), the model got 8/11 cases exactly right versus 5/11 for the current parser. On complete routes it got 6/7 right versus 3/7. It corrected “Nak pergi library from KDSE” but reversed the endpoints in “Saya di library, mau ke Arked Cengal.” It also treated a coffee question as a route. Validation rejected an endpoint that the model invented for an unknown destination. The smoke command writes the full comparison and exits with a failure status when a model response is rejected.
+
+With the model already loaded, individual calls took 0.89–1.74 seconds on an Apple M2 Mac. This hand-written set is a diagnostic check. Before connecting the model to the app, test more mixed-language questions and check fallback behavior and latency on the machine that will host the demo.
+
 ## Optional offline reply translation
 
 The experiment uses Meta's pretrained [NLLB-200 distilled 600M model](https://huggingface.co/facebook/nllb-200-distilled-600M), in a [CTranslate2 int8 conversion](https://huggingface.co/mydubber-org/nllb-200-distilled-600M-ct2-int8). The model card lists CC BY-NC 4.0. Keep this experiment within the research prototype and keep the model files out of Git.
