@@ -82,7 +82,9 @@ class TestUnderstanding(unittest.TestCase):
         cases = (
             ("Nak pergi PSZ from Stadium Azman Hashim", None, "PLACE_PSZ"),
             ("How do I get to Arked Cengal?", None, "PLACE_ARKED_CENGAL"),
-            ("Nak pergi library from KDSE or KTDI", None, None),
+            ("Nak pergi library from KDSE or KTDI", None, "PLACE_PSZ"),
+            ("Nak pergi PSZ dari KDSE atau N28A", None, "PLACE_PSZ"),
+            ("Walk from PSZ to KDSE or KTDI", "PLACE_PSZ", None),
             ("Can I walk from Kolej Perdana to KTDI via N28A?", None, None),
         )
         for question, origin, destination in cases:
@@ -91,6 +93,20 @@ class TestUnderstanding(unittest.TestCase):
                 self.assertEqual(result["intent"], "route")
                 self.assertEqual((result["origin_id"], result["destination_id"]), (origin, destination))
                 self.assertTrue(result["clarification_needed"])
+
+    def test_clear_routes_do_not_need_confirmation(self) -> None:
+        cases = (
+            ("How do I get to Arked Meranti from the main library?", "PLACE_PSZ", "PLACE_ARKED_MERANTI"),
+            ("KDSE to Arked Cengal by bus", "PLACE_KDSE", "PLACE_ARKED_CENGAL"),
+            ("Arked Cengal is my starting point, main library is my destination",
+             "PLACE_ARKED_CENGAL", "PLACE_PSZ"),
+        )
+        for question, origin, destination in cases:
+            with self.subTest(question=question):
+                result = understand(question)
+                self.assertEqual(result["intent"], "route")
+                self.assertEqual((result["origin_id"], result["destination_id"]), (origin, destination))
+                self.assertFalse(result["clarification_needed"])
 
     def test_indonesian_route(self) -> None:
         res = understand("Mau pergi dari KDSE ke Fakulti Komputeran.")

@@ -27,12 +27,17 @@ class TestService(unittest.TestCase):
     def test_route_with_unknown_destination_asks_for_clarification(self):
         result = answer_question("How do I go from KDSE to the aquarium?")
         self.assertEqual(result["status"], "clarify")
-        self.assertIn("where do you want to go", result["answer"])
+        self.assertEqual(result["answer"], "Where do you want to go?")
         self.assertIsNone(result["route"])
         self.assertIsNone(result["gap_task_id"])
 
     def test_mandarin_route_is_understood_and_reply_language_is_english(self):
         result = answer_question("怎么从计算机学院去图书馆？")
-        self.assertEqual(result["status"], "clarify")
-        self.assertIn("starting point and destination", result["answer"])
+        self.assertEqual(result["status"], "fallback")
+        self.assertIn("directions are unavailable", result["answer"])
         self.assertEqual(result["reply_language"], "en")
+
+    def test_route_with_alternative_origins_asks_only_for_the_start(self):
+        result = answer_question("Nak pergi library from KDSE or KTDI")
+        self.assertEqual(result["status"], "clarify")
+        self.assertEqual(result["answer"], "Which UTM place are you starting from?")

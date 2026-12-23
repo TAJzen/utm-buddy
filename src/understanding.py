@@ -288,13 +288,32 @@ def _fallback_bridge_to_english(normalised_text: str, source_lang: str) -> str:
 
 _PLACE_ID = r"\b(?:PLACE|DEMO)_[A-Z0-9_]+\b"
 _ORIGIN = re.compile(
-    rf"(?:\b(?:from|di|starting at|i am at|i m at)\b|在)\s+(?:the\s+)?({_PLACE_ID})"
+    rf"(?:\b(?:from|di|starting at|i am at|i m at|(?:my )?starting point is)\b|在)"
+    rf"\s+(?:either\s+)?(?:the\s+)?({_PLACE_ID})"
+    rf"|({_PLACE_ID})\s+is\s+(?:my|the)\s+starting point\b"
 )
 _DESTINATION = re.compile(
-    rf"(?:\b(?:to|go|pergi)\b|去)\s+(?:the\s+)?({_PLACE_ID})"
+    rf"(?:\b(?:to|go|pergi|(?:my )?destination is)\b|去)"
+    rf"\s+(?:either\s+)?(?:the\s+)?({_PLACE_ID})"
+    rf"|({_PLACE_ID})\s+is\s+(?:my|the)\s+destination\b"
 )
 _DIRECTION = re.compile(r"\b(?:go|walk|get to|directions?|pergi)\b|去")
 _SOURCE_MARKER = re.compile(r"\bfrom\b")
+_ALTERNATIVE = re.compile(r"\s*(?:\b(?:or|atau)\b|或者|或)")
+_WAYPOINT = re.compile(r"\b(?:via|with a stop at)\b")
+_SCHEDULE_QUESTION = re.compile(
+    r"^(?:what time|when)\b.+\b(?:shuttle|bus(?:_[a-z0-9]+)?)\b"
+    r".+\b(?:leave|depart|arrive|start)\w*\b", re.IGNORECASE
+)
+
+
+def _endpoint_candidates(pattern: re.Pattern, text: str) -> Tuple[set[str], bool]:
+    candidates = set()
+    has_alternative = False
+    for match in pattern.finditer(text):
+        candidates.add(match[1] or match[2])
+        has_alternative |= bool(_ALTERNATIVE.match(text, match.end()))
+    return candidates, has_alternative
 
 
 def _extract_entities(
@@ -306,8 +325,11 @@ def _extract_entities(
         "PLACE_N28" in ids and bool(re.search(r"\bn28\b", raw_lower))
     )
 
-    origins = dict.fromkeys(_ORIGIN.findall(internal_en))
-    destinations = dict.fromkeys(_DESTINATION.findall(internal_en))
+    origins, alternative_origin = _endpoint_candidates(_ORIGIN, internal_en)
+    destinations, alternative_destination = _endpoint_candidates(_DESTINATION, internal_en)
+    shorthand = re.match(rf"^({_PLACE_ID})\s+to\b", internal_en)
+    if shorthand and destinations and not origins and not _SOURCE_MARKER.search(internal_en):
+        origins.add(shorthand[1])
     explicit_route = bool(
         (destinations and (origins or _SOURCE_MARKER.search(internal_en)))
         or ((origins or destinations) and _DIRECTION.search(internal_en))
@@ -315,16 +337,17 @@ def _extract_entities(
     if not explicit_route and intent != "route":
         return None, None, ids[0] if len(ids) == 1 else None, ambiguous, False
 
-    origin_id = next(iter(origins)) if len(origins) == 1 else None
-    destination_id = next(iter(destinations)) if len(destinations) == 1 else None
-    if len(origins) > 1 or len(destinations) > 1:
-        ambiguous = True
-    if len(ids) > 2:
-        # The two-endpoint interface cannot represent alternatives or waypoints.
+    origin_id = next(iter(origins)) if len(origins) == 1 and not alternative_origin else None
+    destination_id = (
+        next(iter(destinations)) if len(destinations) == 1 and not alternative_destination else None
+    )
+    # Preserve the other endpoint when a role is ambiguous. Unassigned extra
+    # places otherwise need clarification because they could be waypoints.
+    if _WAYPOINT.search(internal_en) or (
+        len(ids) > 2 and set(ids) - origins - destinations
+        and not (alternative_origin or alternative_destination)
+    ):
         return None, None, None, True, explicit_route
-    if len(ids) == 2 and destination_id and not origins:
-        if not _SOURCE_MARKER.search(internal_en) and re.match(rf"^{_PLACE_ID}\s+to\b", internal_en):
-            origin_id = ids[0]  # Explicit "A to B" shorthand.
     if origin_id and origin_id == destination_id:
         ambiguous = True
 
@@ -347,19 +370,27 @@ def understand(text: str, language: str = "auto") -> Dict[str, Any]:
     ranked = sorted(probs.items(), key=lambda kv: kv[1], reverse=True)
     intent, confidence = ranked[0][0], float(ranked[0][1])
     second_conf = float(ranked[1][1]) if len(ranked) > 1 else 0.0
+    if _SCHEDULE_QUESTION.search(internal_en):
+        intent = "faq"
+        place_ids = set(re.findall(_PLACE_ID, normalised))
+        origin_id, destination_id, place_id, ambiguous_entity, explicit_route = (
+            None, None, next(iter(place_ids)) if len(place_ids) == 1 else None, False, False
+        )
+    else:
+        origin_id, destination_id, place_id, ambiguous_entity, explicit_route = _extract_entities(
+            text.strip().lower(), normalised, internal_en, intent
+        )
 
-    origin_id, destination_id, place_id, ambiguous_entity, explicit_route = _extract_entities(
-        text.strip().lower(), normalised, internal_en, intent
-    )
-
-    if explicit_route and intent in {"place", "faq", "food"}:
+    if explicit_route and intent != "unsupported":
         intent = "route"
 
+    # The classifier score measures the label prediction, not the certainty
+    # of independently identified endpoints.
+    low_confidence = confidence < CONFIDENCE_THRESHOLD or confidence - second_conf < AMBIGUITY_MARGIN
     clarification_needed = bool(
         intent != "unsupported"
         and (
-            confidence < CONFIDENCE_THRESHOLD
-            or (confidence - second_conf) < AMBIGUITY_MARGIN
+            (low_confidence and not (explicit_route and origin_id and destination_id))
             or ambiguous_entity
             or (intent == "route" and not (origin_id and destination_id))
             or (detect_uncertain and not (origin_id or destination_id or place_id))

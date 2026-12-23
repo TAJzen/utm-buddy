@@ -25,7 +25,13 @@ def _answer_question(text, language, faq):
 
     understood = understand(text, language)
     if understood["intent"] == "route":
-        if not understood["origin_id"] or not understood["destination_id"]:
+        origin = understood["origin_id"]
+        destination = understood["destination_id"]
+        if destination and not origin:
+            return _without_evidence("clarify", "Which UTM place are you starting from?")
+        if origin and not destination:
+            return _without_evidence("clarify", "Where do you want to go?")
+        if not origin and not destination:
             return _without_evidence(
                 "clarify", "Which UTM place are you starting from, and where do you want to go?"
             )
