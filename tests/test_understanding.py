@@ -65,6 +65,19 @@ class TestUnderstanding(unittest.TestCase):
         self.assertEqual(res["intent"], "food")
         self.assertEqual(res["place_id"], "PLACE_FC")
 
+    def test_pickup_and_dropoff_phrasing(self) -> None:
+        result = understand("Which route takes me out of KTDI and drops me at the library?")
+        self.assertEqual(result["intent"], "route")
+        self.assertEqual((result["origin_id"], result["destination_id"]), ("PLACE_KTDI", "PLACE_PSZ"))
+        self.assertFalse(result["clarification_needed"])
+
+    def test_food_comparison_does_not_ask_the_student_to_choose_a_place(self) -> None:
+        result = understand("Are there vegetarian meals at Arked Cengal and Arked Meranti?")
+        self.assertEqual(result["intent"], "food")
+        self.assertIsNone(result["origin_id"])
+        self.assertIsNone(result["destination_id"])
+        self.assertFalse(result["clarification_needed"])
+
     def test_destination_first_mixed_routes(self) -> None:
         cases = (
             ("Nak pergi library from KDSE", "PLACE_KDSE", "PLACE_PSZ"),

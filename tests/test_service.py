@@ -41,3 +41,8 @@ class TestService(unittest.TestCase):
         result = answer_question("Nak pergi library from KDSE or KTDI")
         self.assertEqual(result["status"], "clarify")
         self.assertEqual(result["answer"], "Which UTM place are you starting from?")
+
+    def test_unverified_food_comparison_returns_a_fallback(self):
+        result = answer_question("Are there vegetarian meals at Arked Cengal and Arked Meranti?")
+        self.assertEqual(result["status"], "fallback")
+        self.assertEqual(result["sources"], [])

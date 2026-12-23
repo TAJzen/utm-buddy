@@ -287,23 +287,33 @@ def _fallback_bridge_to_english(normalised_text: str, source_lang: str) -> str:
 
 
 _PLACE_ID = r"\b(?:PLACE|DEMO)_[A-Z0-9_]+\b"
+_PICKUP = r"(?:takes?|gets?) me out of|picks? me up (?:at|from)"
+_DROPOFF = r"drops? me (?:off )?at"
 _ORIGIN = re.compile(
-    rf"(?:\b(?:from|di|starting at|i am at|i m at|(?:my )?starting point is)\b|在)"
+    rf"(?:\b(?:from|di|starting at|i am at|i m at|(?:my )?starting point is|{_PICKUP})\b|在)"
     rf"\s+(?:either\s+)?(?:the\s+)?({_PLACE_ID})"
     rf"|({_PLACE_ID})\s+is\s+(?:my|the)\s+starting point\b"
 )
 _DESTINATION = re.compile(
-    rf"(?:\b(?:to|go|pergi|(?:my )?destination is)\b|去)"
+    rf"(?:\b(?:to|go|pergi|(?:my )?destination is|{_DROPOFF})\b|去)"
     rf"\s+(?:either\s+)?(?:the\s+)?({_PLACE_ID})"
     rf"|({_PLACE_ID})\s+is\s+(?:my|the)\s+destination\b"
 )
-_DIRECTION = re.compile(r"\b(?:go|walk|get to|directions?|pergi)\b|去")
+_DIRECTION = re.compile(rf"\b(?:go|walk|get to|directions?|pergi|{_PICKUP}|{_DROPOFF})\b|去")
 _SOURCE_MARKER = re.compile(r"\bfrom\b")
 _ALTERNATIVE = re.compile(r"\s*(?:\b(?:or|atau)\b|或者|或)")
 _WAYPOINT = re.compile(r"\b(?:via|with a stop at)\b")
 _SCHEDULE_QUESTION = re.compile(
     r"^(?:what time|when)\b.+\b(?:shuttle|bus(?:_[a-z0-9]+)?)\b"
     r".+\b(?:leave|depart|arrive|start)\w*\b", re.IGNORECASE
+)
+_FOOD_CUE = re.compile(
+    r"\b(?:food|makanan|eat|caf[eé]s?|cafeterias?|meals?|restaurants?|"
+    r"lunch(?:es)?|dinner|breakfast|halal|vegetarian|vegan)\b"
+)
+_FOOD_SERVICE_DETAIL = re.compile(r"\b(?:opening|hours?|closes?|what time|when)\b")
+_PLACE_LIST = re.compile(
+    rf"({_PLACE_ID})\s+(?:and|or|dan|atau)\s+(?:the\s+)?({_PLACE_ID})"
 )
 
 
@@ -384,11 +394,22 @@ def understand(text: str, language: str = "auto") -> Dict[str, Any]:
     if explicit_route and intent != "unsupported":
         intent = "route"
 
+    # A food question can compare two known places without choosing one.
+    comparison = _PLACE_LIST.search(internal_en)
+    clear_food_comparison = bool(
+        intent not in {"route", "unsupported"}
+        and comparison and comparison[1] != comparison[2]
+        and _FOOD_CUE.search(internal_en)
+        and not _FOOD_SERVICE_DETAIL.search(internal_en)
+    )
+    if clear_food_comparison:
+        intent = "food"
+
     # The classifier score measures the label prediction, not the certainty
     # of independently identified endpoints.
     low_confidence = confidence < CONFIDENCE_THRESHOLD or confidence - second_conf < AMBIGUITY_MARGIN
     clarification_needed = bool(
-        intent != "unsupported"
+        intent != "unsupported" and not (clear_food_comparison and not ambiguous_entity)
         and (
             (low_confidence and not (explicit_route and origin_id and destination_id))
             or ambiguous_entity
