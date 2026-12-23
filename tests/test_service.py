@@ -1,0 +1,38 @@
+import unittest
+
+from src.service import answer_question
+
+
+class TestService(unittest.TestCase):
+    def test_source_backed_faq_uses_the_shared_response_contract(self):
+        result = answer_question("Who manages the campus shuttle service?")
+        self.assertEqual(set(result), {
+            "status", "answer", "reply_language", "sources", "knowledge_status",
+            "route", "gap_task_id",
+        })
+        self.assertEqual(result["status"], "answered")
+        self.assertIn("UTM Fleet", result["answer"])
+        self.assertEqual(result["knowledge_status"], "official")
+        self.assertEqual(set(result["sources"][0]), {"title", "url", "checked_at"})
+
+    def test_route_with_two_places_reports_unavailable_directions(self):
+        for question in ("Kolej Perdana to library by bus", "Nak pergi library from KDSE"):
+            with self.subTest(question=question):
+                result = answer_question(question)
+                self.assertEqual(result["status"], "fallback")
+                self.assertIn("directions are unavailable", result["answer"])
+                self.assertIsNone(result["route"])
+                self.assertEqual(result["sources"], [])
+
+    def test_route_with_unknown_destination_asks_for_clarification(self):
+        result = answer_question("How do I go from KDSE to the aquarium?")
+        self.assertEqual(result["status"], "clarify")
+        self.assertIn("where do you want to go", result["answer"])
+        self.assertIsNone(result["route"])
+        self.assertIsNone(result["gap_task_id"])
+
+    def test_mandarin_route_is_understood_and_reply_language_is_english(self):
+        result = answer_question("怎么从计算机学院去图书馆？")
+        self.assertEqual(result["status"], "clarify")
+        self.assertIn("starting point and destination", result["answer"])
+        self.assertEqual(result["reply_language"], "en")
