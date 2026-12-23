@@ -65,6 +65,33 @@ class TestUnderstanding(unittest.TestCase):
         self.assertEqual(res["intent"], "food")
         self.assertEqual(res["place_id"], "PLACE_FC")
 
+    def test_destination_first_mixed_routes(self) -> None:
+        cases = (
+            ("Nak pergi library from KDSE", "PLACE_KDSE", "PLACE_PSZ"),
+            ("Nak pergi FC by bus from Kolej Perdana", "PLACE_KP", "PLACE_FC"),
+            ("Saya di library, mau ke Arked Cengal", "PLACE_PSZ", "PLACE_ARKED_CENGAL"),
+            ("要去图书馆，from N28A", "PLACE_N28A", "PLACE_PSZ"),
+        )
+        for question, origin, destination in cases:
+            with self.subTest(question=question):
+                result = understand(question)
+                self.assertEqual(result["intent"], "route")
+                self.assertEqual((result["origin_id"], result["destination_id"]), (origin, destination))
+
+    def test_incomplete_or_ambiguous_route_does_not_guess(self) -> None:
+        cases = (
+            ("Nak pergi PSZ from Stadium Azman Hashim", None, "PLACE_PSZ"),
+            ("How do I get to Arked Cengal?", None, "PLACE_ARKED_CENGAL"),
+            ("Nak pergi library from KDSE or KTDI", None, None),
+            ("Can I walk from Kolej Perdana to KTDI via N28A?", None, None),
+        )
+        for question, origin, destination in cases:
+            with self.subTest(question=question):
+                result = understand(question)
+                self.assertEqual(result["intent"], "route")
+                self.assertEqual((result["origin_id"], result["destination_id"]), (origin, destination))
+                self.assertTrue(result["clarification_needed"])
+
     def test_indonesian_route(self) -> None:
         res = understand("Mau pergi dari KDSE ke Fakulti Komputeran.")
         self.assertContract(res)

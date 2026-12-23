@@ -286,41 +286,49 @@ def _fallback_bridge_to_english(normalised_text: str, source_lang: str) -> str:
     return re.sub(r"\s+", " ", bridged).strip()
 
 
-def _extract_entities(
-    raw_lower: str, normalised: str, internal_en: str
-) -> Tuple[Optional[str], Optional[str], Optional[str], bool]:
-    ids: List[str] = []
-    for match in re.findall(r"\b(?:PLACE|DEMO)_[A-Z0-9_]+\b", normalised):
-        if match not in ids:
-            ids.append(match)
+_PLACE_ID = r"\b(?:PLACE|DEMO)_[A-Z0-9_]+\b"
+_ORIGIN = re.compile(
+    rf"(?:\b(?:from|di|starting at|i am at|i m at)\b|在)\s+(?:the\s+)?({_PLACE_ID})"
+)
+_DESTINATION = re.compile(
+    rf"(?:\b(?:to|go|pergi)\b|去)\s+(?:the\s+)?({_PLACE_ID})"
+)
+_DIRECTION = re.compile(r"\b(?:go|walk|get to|directions?|pergi)\b|去")
+_SOURCE_MARKER = re.compile(r"\bfrom\b")
 
+
+def _extract_entities(
+    raw_lower: str, normalised: str, internal_en: str, intent: str
+) -> Tuple[Optional[str], Optional[str], Optional[str], bool, bool]:
+    ids = list(dict.fromkeys(re.findall(_PLACE_ID, normalised)))
     raw_tokens = set(re.findall(r"[a-z0-9_]+", raw_lower))
     ambiguous = (not ids and bool(raw_tokens & FIXTURE_AMBIGUOUS_WORDS)) or (
         "PLACE_N28" in ids and bool(re.search(r"\bn28\b", raw_lower))
     )
 
-    origin_id: Optional[str] = None
-    destination_id: Optional[str] = None
-    place_id: Optional[str] = None
+    origins = dict.fromkeys(_ORIGIN.findall(internal_en))
+    destinations = dict.fromkeys(_DESTINATION.findall(internal_en))
+    explicit_route = bool(
+        (destinations and (origins or _SOURCE_MARKER.search(internal_en)))
+        or ((origins or destinations) and _DIRECTION.search(internal_en))
+    )
+    if not explicit_route and intent != "route":
+        return None, None, ids[0] if len(ids) == 1 else None, ambiguous, False
 
-    if len(ids) >= 2:
-        to_from = re.search(
-            r"\bto\s+((?:PLACE|DEMO)_[A-Z0-9_]+)\s+from\s+((?:PLACE|DEMO)_[A-Z0-9_]+)\b",
-            internal_en,
-        )
-        if to_from:
-            destination_id, origin_id = to_from.group(1), to_from.group(2)
-        else:
-            origin_id, destination_id = ids[0], ids[1]
-    elif len(ids) == 1:
-        if re.search(rf"\bfrom\s+{re.escape(ids[0])}\b", internal_en):
-            origin_id = ids[0]
-        elif re.search(rf"\bto\s+{re.escape(ids[0])}\b", internal_en):
-            destination_id = ids[0]
-        else:
-            place_id = ids[0]
+    origin_id = next(iter(origins)) if len(origins) == 1 else None
+    destination_id = next(iter(destinations)) if len(destinations) == 1 else None
+    if len(origins) > 1 or len(destinations) > 1:
+        ambiguous = True
+    if len(ids) > 2:
+        # The two-endpoint interface cannot represent alternatives or waypoints.
+        return None, None, None, True, explicit_route
+    if len(ids) == 2 and destination_id and not origins:
+        if not _SOURCE_MARKER.search(internal_en) and re.match(rf"^{_PLACE_ID}\s+to\b", internal_en):
+            origin_id = ids[0]  # Explicit "A to B" shorthand.
+    if origin_id and origin_id == destination_id:
+        ambiguous = True
 
-    return origin_id, destination_id, place_id, ambiguous
+    return origin_id, destination_id, None, ambiguous, explicit_route
 
 
 def understand(text: str, language: str = "auto") -> Dict[str, Any]:
@@ -340,11 +348,11 @@ def understand(text: str, language: str = "auto") -> Dict[str, Any]:
     intent, confidence = ranked[0][0], float(ranked[0][1])
     second_conf = float(ranked[1][1]) if len(ranked) > 1 else 0.0
 
-    origin_id, destination_id, place_id, ambiguous_entity = _extract_entities(
-        text.strip().lower(), normalised, internal_en
+    origin_id, destination_id, place_id, ambiguous_entity, explicit_route = _extract_entities(
+        text.strip().lower(), normalised, internal_en, intent
     )
 
-    if origin_id and destination_id and intent in {"place", "faq"}:
+    if explicit_route and intent in {"place", "faq", "food"}:
         intent = "route"
 
     clarification_needed = bool(

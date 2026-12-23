@@ -22,6 +22,12 @@ Both missed the P2 macro-F1 target of 0.80. The baseline also marked 12 in-scope
 
 Add peer-checked examples of indirect FAQ, food and routing requests, plus out-of-scope requests with campus terms. Check whether generic phrases and campus aliases outweigh the request itself, and validate clarification and fallback rules on development data. Compare the P2 logistic regression model and the baseline on a separate, peer-reviewed set grouped by question family. This first English-only run is a diagnostic check. Multilingual intent and reply meaning still need separate testing.
 
+## Mixed-language endpoint fix
+
+The shared parser now assigns route endpoints using direction cues such as `from`, `dari`, `pergi`, `从` and `去`. “Nak pergi library from KDSE” now returns KDSE as the origin and the library as the destination. When a route has three or more recognized places, the parser asks for clarification because the interface supports two endpoints.
+
+On [18 fresh hand-written questions](../evidence/p3_route_endpoint_regression.json), the correct route intent and ordered endpoints improved from 7/10 to 9/10 for complete routes. Matching intent, both endpoint fields and the expected clarification flag improved from 7/18 to 13/18 overall. Two complete routes still triggered extra confirmation, and an indirect “is my starting point” question was classified as a place lookup. An alternative-origin question correctly triggered clarification but lost the known destination. A food question about two locations also triggered unnecessary clarification.
+
 ## Local model experiment for route questions
 
 Use [Ollama structured output](https://docs.ollama.com/capabilities/structured-outputs) with the pretrained [Qwen2.5 1.5B model](https://ollama.com/library/qwen2.5:1.5b). With Ollama running locally, run these commands from the repository root:
