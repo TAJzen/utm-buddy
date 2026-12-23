@@ -5,8 +5,22 @@ Run `python3 -B -m unittest discover -s tests -v` from the repository root.
 - `understand(text, language="auto")` keeps the P2 response fields. An explicit language selects the intended reply language without changing how the question is parsed.
 - Tests cover English, Malay, Mandarin, Indonesian and mixed input. They also check that phrase replacement leaves place IDs and unrelated words intact.
 - The current module uses language heuristics, a limited phrase dictionary and fixture-trained TF-IDF. The reply language field is a preference for the service. The module does not translate replies.
-- The test cases are functional examples. Measure macro-F1 and language accuracy separately on fresh held-out questions.
 - Next, use the team's verified place IDs and aliases.
+
+## First intent evaluation
+
+Run `python3 -B tests/run_intent_eval.py` from the repository root. The [question set](../data/p3_intent_fresh.csv) has 40 newly written English queries with eight per intent. The [JSON report](../evidence/p3_intent_eval.json) contains every prediction, per-intent precision and recall, and both confusion matrices.
+
+This run scores the final intent from `understand()`, including its route rule, and counts clarification flags separately. The keyword baseline uses the same alias normalization, ordered keyword rules and an unsupported default. The questions and rules were set before scoring. The current classifier uses TF-IDF and cosine similarity over 20 examples. The logistic regression comparison specified in P2 is pending.
+
+| Method | Accuracy | Macro-F1 | Route recall | Unsupported recall |
+| --- | --- | --- | --- | --- |
+| Current classifier | 22/40 (55%) | 0.535 | 7/8 | 3/8 |
+| Keyword baseline | 26/40 (65%) | 0.661 | 4/8 | 8/8 |
+
+Both missed the P2 macro-F1 target of 0.80. The baseline also marked 12 in-scope questions as unsupported. The classifier mislabelled a library coffee query as a place request and flights to Tokyo as a campus location. It flagged 11 of 18 wrong predictions and 8 of 22 correct predictions for clarification.
+
+Add peer-checked examples of indirect FAQ, food and routing requests, plus out-of-scope requests with campus terms. Check whether generic phrases and campus aliases outweigh the request itself, and validate clarification and fallback rules on development data. Compare the P2 logistic regression model and the baseline on a separate, peer-reviewed set grouped by question family. This first English-only run is a diagnostic check. Multilingual intent and reply meaning still need separate testing.
 
 ## Optional offline reply translation
 
