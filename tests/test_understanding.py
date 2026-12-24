@@ -40,6 +40,17 @@ class TestUnderstanding(unittest.TestCase):
         self.assertEqual(res["place_id"], "PLACE_PSZ")
         self.assertFalse(res["clarification_needed"])
 
+    def test_parking_charges_are_general_faq(self) -> None:
+        for question in (
+            "How much is the parking fee at Arked Meranti?",
+            "Is parking free near the library?",
+            "Berapa bayaran parkir di Kolej Perdana?",
+        ):
+            with self.subTest(question=question):
+                result = understand(question)
+                self.assertEqual(result["intent"], "faq")
+                self.assertFalse(result["clarification_needed"])
+
     def test_malay_place(self) -> None:
         res = understand("Di mana lokasi Fakulti Komputeran?")
         self.assertContract(res)

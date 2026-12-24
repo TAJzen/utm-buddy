@@ -313,6 +313,10 @@ _FOOD_CUE = re.compile(
 )
 _FOOD_SERVICE_DETAIL = re.compile(r"\b(?:opening|hours?|closes?|what time|when)\b")
 _FOOD_TRANSACTION = re.compile(r"\b(?:order|buy|pay for)\s+(?:me|for me)\b")
+_PARKING = re.compile(r"\b(?:parking|parkir|tempat letak kereta)\b")
+_PARKING_CHARGE = re.compile(
+    r"\b(?:fees?|charges?|costs?|price|pay|free|how much|bayaran|berapa|biaya|tarif)\b"
+)
 _MEAL_PRICE = re.compile(r"\b(?:price|cost|how much|cheap|affordable|murah|harga)\b")
 _FOOD_AT_KNOWN_PLACE = re.compile(
     rf"\b(?:at|near|around|in|di|dekat)\s+(?:the\s+)?{_PLACE_ID}"
@@ -441,11 +445,19 @@ def understand(text: str, language: str = "auto") -> Dict[str, Any]:
             ambiguous_entity |= unresolved_location
             clear_food_request = not ambiguous_entity
 
+    parking_faq = bool(
+        not explicit_route and _PARKING.search(internal_en) and _PARKING_CHARGE.search(internal_en)
+        and not re.search(r"\b(?:pay (?:my|for me)|book|reserve)\b", internal_en)
+    )
+    if parking_faq:
+        intent = "faq"
+        origin_id = destination_id = None
+
     # The classifier score measures the label prediction, not the certainty
     # of independently identified endpoints.
     low_confidence = confidence < CONFIDENCE_THRESHOLD or confidence - second_conf < AMBIGUITY_MARGIN
     clarification_needed = bool(
-        intent != "unsupported" and not clear_food_request
+        intent != "unsupported" and not clear_food_request and not parking_faq
         and (
             (low_confidence and not (explicit_route and origin_id and destination_id))
             or ambiguous_entity

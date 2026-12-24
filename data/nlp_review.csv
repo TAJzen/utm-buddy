@@ -1,0 +1,26 @@
+language,question,intent,origin,destination,clarify
+en,Does the permit for parking near the library have a charge?,faq,,,0
+en,Where exactly on campus is Arked Cengal situated?,place,,,0
+en,Take me from KTDI to the main library for study,route,PLACE_KTDI,PLACE_PSZ,0
+en,Do vendors near KTDI sell vegetarian breakfasts?,food,,,0
+en,Please upload my assignment before midnight,unsupported,,,0
+ms,Berapa bayaran parkir di Kolej Perdana?,faq,,,0
+ms,Di mana letaknya Arked Meranti?,place,,,0
+ms,Nak pergi KTDI dari Arked Cengal hari ini,route,PLACE_ARKED_CENGAL,PLACE_KTDI,0
+ms,Ada makanan halal dekat N28A untuk sarapan?,food,,,0
+ms,Tolong daftarkan saya untuk kelas esok,unsupported,,,0
+zh,周末图书馆几点开门？,faq,,,0
+zh,计算机学院的入口在哪里？,place,,,0
+zh,请问从计算机学院到图书馆要怎么走？,route,PLACE_FC,PLACE_PSZ,0
+zh,图书馆附近有素食早餐吗？,food,,,0
+zh,请帮我交宿舍费。,unsupported,,,0
+id,Jam berapa perpustakaan tutup hari Jumat?,faq,,,0
+id,Dimana letak Arked Cengal di kampus?,place,,,0
+id,Mau pergi ke PSZ dari KTDI setelah kelas,route,PLACE_KTDI,PLACE_PSZ,0
+id,Ada makanan vegetarian dekat Kolej Perdana?,food,,,0
+id,Tolong kirim tugas saya ke dosen,unsupported,,,0
+mixed,How much is parkir at N28A?,faq,,,0
+mixed,Di mana exactly is the library entrance?,place,,,0
+mixed,Nak pergi N28A from KTDI or KDSE after lunch,route,,PLACE_N28A,1
+mixed,Halal meals near Arked Meranti dan the ice rink?,food,,,1
+mixed,Can you submit my tugasan for me?,unsupported,,,0

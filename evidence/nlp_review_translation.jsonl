@@ -1,0 +1,9 @@
+{"case": "faq", "requested": "ms", "seconds": 1.856, "text": "UTM Fleet menguruskan bas ulang-alik kampus.", "language": "ms", "status": "translated"}
+{"case": "faq", "requested": "id", "seconds": 0.48, "text": "UTM Fleet mengelola bus ulang-alik kampus.", "language": "id", "status": "translated"}
+{"case": "faq", "requested": "zh", "seconds": 0.586, "text": "UTM Fleet manages the campus shuttle buses.", "language": "en", "status": "translation_rejected"}
+{"case": "fallback", "requested": "ms", "seconds": 0.459, "text": "Saya tidak mempunyai jawapan yang pasti untuk soalan itu.", "language": "ms", "status": "translated"}
+{"case": "fallback", "requested": "id", "seconds": 0.475, "text": "Saya tidak memiliki jawaban yang terverifikasi untuk pertanyaan itu.", "language": "id", "status": "translated"}
+{"case": "fallback", "requested": "zh", "seconds": 0.382, "text": "我没有证实的答案.", "language": "zh", "status": "translated"}
+{"case": "route_fixture", "requested": "ms", "seconds": 0.683, "text": "Take BUS-01 for 6 minutes. Change buses at stop C.", "language": "en", "status": "translation_rejected"}
+{"case": "route_fixture", "requested": "id", "seconds": 0.384, "text": "Take BUS-01 for 6 minutes. Change buses at stop C.", "language": "en", "status": "translation_rejected"}
+{"case": "route_fixture", "requested": "zh", "seconds": 0.693, "text": "Take BUS-01 for 6 minutes. Change buses at stop C.", "language": "en", "status": "translation_rejected"}
