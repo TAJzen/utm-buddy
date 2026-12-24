@@ -1,0 +1,123 @@
+{
+  "tested_commit": "ebf423ce70bc341a95ba789db348f54f4b66d403",
+  "test_command": "python3 -B -m unittest discover -s tests",
+  "test_output": "..........................................\n----------------------------------------------------------------------\nRan 42 tests in 0.028s\n\nOK",
+  "execution_boundary": "The complete route returns from src.service._answer_question at the directions-unavailable fallback before any planner call. The ambiguous route returns at the missing-origin check. The other three return a fallback from FaqService._answer. The service returns its response to the caller. No browser UI is connected.",
+  "cases": [
+    {
+      "question": "Nak pergi library from KDSE",
+      "understanding": {
+        "normalised_text": "nak pergi PLACE_PSZ from PLACE_KDSE",
+        "detected_language": "ms",
+        "reply_language": "ms",
+        "intent": "route",
+        "confidence": 0.7235,
+        "origin_id": "PLACE_KDSE",
+        "destination_id": "PLACE_PSZ",
+        "place_id": null,
+        "clarification_needed": false
+      },
+      "response": {
+        "status": "fallback",
+        "answer": "Walking and bus directions are unavailable in this build.",
+        "reply_language": "en",
+        "sources": [],
+        "knowledge_status": null,
+        "route": null,
+        "gap_task_id": null
+      }
+    },
+    {
+      "question": "Nak pergi library from KDSE or KTDI",
+      "understanding": {
+        "normalised_text": "nak pergi PLACE_PSZ from PLACE_KDSE or PLACE_KTDI",
+        "detected_language": "ms",
+        "reply_language": "ms",
+        "intent": "route",
+        "confidence": 0.6991,
+        "origin_id": null,
+        "destination_id": "PLACE_PSZ",
+        "place_id": null,
+        "clarification_needed": true
+      },
+      "response": {
+        "status": "clarify",
+        "answer": "Which UTM place are you starting from?",
+        "reply_language": "en",
+        "sources": [],
+        "knowledge_status": null,
+        "route": null,
+        "gap_task_id": null
+      }
+    },
+    {
+      "question": "Are halal and vegetarian meals available at Arked Cengal?",
+      "understanding": {
+        "normalised_text": "are halal and vegetarian meals available at PLACE_ARKED_CENGAL",
+        "detected_language": "unknown",
+        "reply_language": "en",
+        "intent": "food",
+        "confidence": 0.3017,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_ARKED_CENGAL",
+        "clarification_needed": false
+      },
+      "response": {
+        "status": "fallback",
+        "answer": "I don’t have a verified answer for that in the FAQ demo.",
+        "reply_language": "en",
+        "sources": [],
+        "knowledge_status": null,
+        "route": null,
+        "gap_task_id": null
+      }
+    },
+    {
+      "question": "Are there vegan lunches at Arked Cengal and are they cheap?",
+      "understanding": {
+        "normalised_text": "are there vegan lunches at PLACE_ARKED_CENGAL and are they cheap",
+        "detected_language": "unknown",
+        "reply_language": "en",
+        "intent": "food",
+        "confidence": 0.3095,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_ARKED_CENGAL",
+        "clarification_needed": false
+      },
+      "response": {
+        "status": "fallback",
+        "answer": "I don’t have a verified answer for that in the FAQ demo.",
+        "reply_language": "en",
+        "sources": [],
+        "knowledge_status": null,
+        "route": null,
+        "gap_task_id": null
+      }
+    },
+    {
+      "question": "How much is the parking fee at Arked Meranti?",
+      "understanding": {
+        "normalised_text": "how much is the parking fee at PLACE_ARKED_MERANTI",
+        "detected_language": "en",
+        "reply_language": "en",
+        "intent": "faq",
+        "confidence": 0.422,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_ARKED_MERANTI",
+        "clarification_needed": false
+      },
+      "response": {
+        "status": "fallback",
+        "answer": "I don’t have a verified answer for that in the FAQ demo.",
+        "reply_language": "en",
+        "sources": [],
+        "knowledge_status": null,
+        "route": null,
+        "gap_task_id": null
+      }
+    }
+  ]
+}
