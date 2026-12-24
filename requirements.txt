@@ -1,0 +1,3 @@
+# Shared backend and terminal demo use the Python standard library only.
+# Evaluation: requirements-evaluation.txt (Python 3.12).
+# Optional translation experiment: requirements-translation.txt.

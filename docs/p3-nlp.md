@@ -1,5 +1,9 @@
 # P3 NLP handoff
 
+Read [NLP completion review](nlp-review.md) for the current shared state and
+reproduction commands. The measurements and intermediate failures below are
+historical snapshots; later fixes and the held-out comparison are recorded there.
+
 Run `python3 -B -m unittest discover -s tests -v` from the repository root.
 
 - `understand(text, language="auto")` keeps the P2 response fields. An explicit language selects the intended reply language without changing how the question is parsed.

@@ -2,6 +2,23 @@
 
 ## P3 shared backend
 
+For the current results and team handoff, read [NLP completion review](docs/nlp-review.md) first.
+
+No packages or model downloads are needed for the shared backend. Its runtime
+dependencies are documented in `requirements.txt`. Tests have passed on Python
+3.9.6 and 3.12; use Python 3.12 for the separate evaluation environment.
+
+Run the prepared questions, NLP fields and actual student replies:
+
+```sh
+python3 -B -m src.demo
+python3 -B -m src.demo "Nak pergi library from KDSE"
+```
+
+The demo calls `src.service.answer_question`. Its handoff trace explicitly shows
+that no planner receives a request yet. The trace is for explaining integration;
+UI code should continue to call the service and display its normal answer fields.
+
 Run from the project folder with Python 3:
 
 ```sh
@@ -31,8 +48,10 @@ models are separate experiments documented in [the NLP handoff](docs/p3-nlp.md).
 ## Repository Layout
 ```text
 utm-buddy/
-├── src/
-│   └── understanding.py
-├── tests/
-│   └── test_understanding.py
-└── README.md
+├── src/             # understanding, shared service, FAQ, demo, translation experiment
+├── tests/           # unit tests and separate evaluation scripts
+├── data/            # sourced knowledge and labelled questions
+├── evidence/        # measured outputs
+├── docs/            # handoff, findings and provenance
+└── requirements*.txt
+```
