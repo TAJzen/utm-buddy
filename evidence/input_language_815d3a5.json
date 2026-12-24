@@ -1,0 +1,708 @@
+{
+  "tested_commit": "815d3a5e20f4f02f6dc9f65611e0395238e82116",
+  "source": "data/nlp_review.csv",
+  "compared_with": "evidence/nlp_review.json#fresh",
+  "all_recorded_predictions_reproduced": true,
+  "cases": [
+    {
+      "reference": {
+        "language": "en",
+        "question": "Does the permit for parking near the library have a charge?",
+        "intent": "faq",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "does the permit for parking near the PLACE_PSZ have a charge",
+        "detected_language": "en",
+        "reply_language": "en",
+        "intent": "faq",
+        "confidence": 0.3986,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_PSZ",
+        "clarification_needed": false
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "en",
+        "question": "Where exactly on campus is Arked Cengal situated?",
+        "intent": "place",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "where exactly on campus is PLACE_ARKED_CENGAL situated",
+        "detected_language": "en",
+        "reply_language": "en",
+        "intent": "place",
+        "confidence": 0.5164,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_ARKED_CENGAL",
+        "clarification_needed": false
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "en",
+        "question": "Take me from KTDI to the main library for study",
+        "intent": "route",
+        "origin": "PLACE_KTDI",
+        "destination": "PLACE_PSZ",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "take me from PLACE_KTDI to the PLACE_PSZ for study",
+        "detected_language": "en",
+        "reply_language": "en",
+        "intent": "route",
+        "confidence": 0.4925,
+        "origin_id": "PLACE_KTDI",
+        "destination_id": "PLACE_PSZ",
+        "place_id": null,
+        "clarification_needed": false
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "en",
+        "question": "Do vendors near KTDI sell vegetarian breakfasts?",
+        "intent": "food",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "do vendors near PLACE_KTDI sell vegetarian breakfasts",
+        "detected_language": "unknown",
+        "reply_language": "en",
+        "intent": "food",
+        "confidence": 0.2932,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_KTDI",
+        "clarification_needed": false
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "en",
+        "question": "Please upload my assignment before midnight",
+        "intent": "unsupported",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "please upload my assignment before midnight",
+        "detected_language": "unknown",
+        "reply_language": "en",
+        "intent": "unsupported",
+        "confidence": 0.4616,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": null,
+        "clarification_needed": false
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "ms",
+        "question": "Berapa bayaran parkir di Kolej Perdana?",
+        "intent": "faq",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "berapa bayaran parkir di PLACE_KP",
+        "detected_language": "ms",
+        "reply_language": "ms",
+        "intent": "faq",
+        "confidence": 0.4828,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": null,
+        "clarification_needed": false
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "ms",
+        "question": "Di mana letaknya Arked Meranti?",
+        "intent": "place",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "di mana letaknya PLACE_ARKED_MERANTI",
+        "detected_language": "ms",
+        "reply_language": "ms",
+        "intent": "place",
+        "confidence": 0.6171,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_ARKED_MERANTI",
+        "clarification_needed": false
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "ms",
+        "question": "Nak pergi KTDI dari Arked Cengal hari ini",
+        "intent": "route",
+        "origin": "PLACE_ARKED_CENGAL",
+        "destination": "PLACE_KTDI",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "nak pergi PLACE_KTDI dari PLACE_ARKED_CENGAL hari ini",
+        "detected_language": "ms",
+        "reply_language": "ms",
+        "intent": "route",
+        "confidence": 0.5816,
+        "origin_id": "PLACE_ARKED_CENGAL",
+        "destination_id": "PLACE_KTDI",
+        "place_id": null,
+        "clarification_needed": false
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "ms",
+        "question": "Ada makanan halal dekat N28A untuk sarapan?",
+        "intent": "food",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "ada makanan halal dekat PLACE_N28A untuk sarapan",
+        "detected_language": "unknown",
+        "reply_language": "en",
+        "intent": "food",
+        "confidence": 0.5417,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_N28A",
+        "clarification_needed": false
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "ms",
+        "question": "Tolong daftarkan saya untuk kelas esok",
+        "intent": "unsupported",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "tolong daftarkan saya untuk kelas esok",
+        "detected_language": "unknown",
+        "reply_language": "en",
+        "intent": "faq",
+        "confidence": 0.2,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": null,
+        "clarification_needed": true
+      },
+      "errors": {
+        "wrong_intent": true,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": true,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "zh",
+        "question": "周末图书馆几点开门？",
+        "intent": "faq",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "周末 PLACE_PSZ 几点开门",
+        "detected_language": "zh",
+        "reply_language": "zh",
+        "intent": "route",
+        "confidence": 0.3491,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": null,
+        "clarification_needed": true
+      },
+      "errors": {
+        "wrong_intent": true,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": true,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "zh",
+        "question": "计算机学院的入口在哪里？",
+        "intent": "place",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "PLACE_FC 的入口在哪里",
+        "detected_language": "zh",
+        "reply_language": "zh",
+        "intent": "place",
+        "confidence": 0.6825,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_FC",
+        "clarification_needed": false
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "zh",
+        "question": "请问从计算机学院到图书馆要怎么走？",
+        "intent": "route",
+        "origin": "PLACE_FC",
+        "destination": "PLACE_PSZ",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "请问从 PLACE_FC 到 PLACE_PSZ 要怎么走",
+        "detected_language": "zh",
+        "reply_language": "zh",
+        "intent": "route",
+        "confidence": 0.4866,
+        "origin_id": "PLACE_FC",
+        "destination_id": "PLACE_PSZ",
+        "place_id": null,
+        "clarification_needed": false
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "zh",
+        "question": "图书馆附近有素食早餐吗？",
+        "intent": "food",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "PLACE_PSZ 附近有素食早餐吗",
+        "detected_language": "zh",
+        "reply_language": "zh",
+        "intent": "route",
+        "confidence": 0.3491,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": null,
+        "clarification_needed": true
+      },
+      "errors": {
+        "wrong_intent": true,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": true,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "zh",
+        "question": "请帮我交宿舍费。",
+        "intent": "unsupported",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "请帮我交宿舍费",
+        "detected_language": "zh",
+        "reply_language": "zh",
+        "intent": "faq",
+        "confidence": 0.2,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": null,
+        "clarification_needed": true
+      },
+      "errors": {
+        "wrong_intent": true,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": true,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "id",
+        "question": "Jam berapa perpustakaan tutup hari Jumat?",
+        "intent": "faq",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "jam berapa perpustakaan tutup hari jumat",
+        "detected_language": "id",
+        "reply_language": "id",
+        "intent": "faq",
+        "confidence": 0.6207,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": null,
+        "clarification_needed": false
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "id",
+        "question": "Dimana letak Arked Cengal di kampus?",
+        "intent": "place",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "dimana letak PLACE_ARKED_CENGAL di kampus",
+        "detected_language": "id",
+        "reply_language": "id",
+        "intent": "place",
+        "confidence": 0.6042,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_ARKED_CENGAL",
+        "clarification_needed": false
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "id",
+        "question": "Mau pergi ke PSZ dari KTDI setelah kelas",
+        "intent": "route",
+        "origin": "PLACE_KTDI",
+        "destination": "PLACE_PSZ",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "mau pergi ke PLACE_PSZ dari PLACE_KTDI setelah kelas",
+        "detected_language": "id",
+        "reply_language": "id",
+        "intent": "route",
+        "confidence": 0.5764,
+        "origin_id": "PLACE_KTDI",
+        "destination_id": "PLACE_PSZ",
+        "place_id": null,
+        "clarification_needed": false
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "id",
+        "question": "Ada makanan vegetarian dekat Kolej Perdana?",
+        "intent": "food",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "ada makanan vegetarian dekat PLACE_KP",
+        "detected_language": "unknown",
+        "reply_language": "en",
+        "intent": "food",
+        "confidence": 0.4828,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_KP",
+        "clarification_needed": false
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "id",
+        "question": "Tolong kirim tugas saya ke dosen",
+        "intent": "unsupported",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "tolong kirim tugas saya ke dosen",
+        "detected_language": "ms",
+        "reply_language": "ms",
+        "intent": "route",
+        "confidence": 0.2776,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": null,
+        "clarification_needed": true
+      },
+      "errors": {
+        "wrong_intent": true,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": true,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "mixed",
+        "question": "How much is parkir at N28A?",
+        "intent": "faq",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "how much is parkir at PLACE_N28A",
+        "detected_language": "en",
+        "reply_language": "en",
+        "intent": "faq",
+        "confidence": 0.2653,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_N28A",
+        "clarification_needed": false
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "mixed",
+        "question": "Di mana exactly is the library entrance?",
+        "intent": "place",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "di mana exactly is the PLACE_PSZ entrance",
+        "detected_language": "ms",
+        "reply_language": "ms",
+        "intent": "place",
+        "confidence": 0.4815,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_PSZ",
+        "clarification_needed": false
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "mixed",
+        "question": "Nak pergi N28A from KTDI or KDSE after lunch",
+        "intent": "route",
+        "origin": "",
+        "destination": "PLACE_N28A",
+        "clarify": "1"
+      },
+      "prediction": {
+        "normalised_text": "nak pergi PLACE_N28A from PLACE_KTDI or PLACE_KDSE after lunch",
+        "detected_language": "ms",
+        "reply_language": "ms",
+        "intent": "route",
+        "confidence": 0.5802,
+        "origin_id": null,
+        "destination_id": "PLACE_N28A",
+        "place_id": null,
+        "clarification_needed": true
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "mixed",
+        "question": "Halal meals near Arked Meranti dan the ice rink?",
+        "intent": "food",
+        "origin": "",
+        "destination": "",
+        "clarify": "1"
+      },
+      "prediction": {
+        "normalised_text": "halal meals near PLACE_ARKED_MERANTI dan the ice rink",
+        "detected_language": "en",
+        "reply_language": "en",
+        "intent": "food",
+        "confidence": 0.2737,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_ARKED_MERANTI",
+        "clarification_needed": true
+      },
+      "errors": {
+        "wrong_intent": false,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": false,
+        "missed_ambiguity": false
+      }
+    },
+    {
+      "reference": {
+        "language": "mixed",
+        "question": "Can you submit my tugasan for me?",
+        "intent": "unsupported",
+        "origin": "",
+        "destination": "",
+        "clarify": "0"
+      },
+      "prediction": {
+        "normalised_text": "can you submit my tugasan for me",
+        "detected_language": "unknown",
+        "reply_language": "en",
+        "intent": "place",
+        "confidence": 0.292,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": null,
+        "clarification_needed": true
+      },
+      "errors": {
+        "wrong_intent": true,
+        "wrong_endpoint_order": false,
+        "other_endpoint_error": false,
+        "unnecessary_clarification": true,
+        "missed_ambiguity": false
+      }
+    }
+  ]
+}
