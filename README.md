@@ -47,6 +47,9 @@ documents, Review and Progress.
   Stops between the named ones come from its 2023 shuttle map. AI read both from
   pictures, so a person should check `data/route_links.json`. It cannot tell when a
   public holiday or semester break is on. The A to E links are the design example.
+  Walks were measured along OpenStreetMap paths (© OpenStreetMap contributors, ODbL)
+  at 4.5 km/h, so minutes are estimates. KDOJ, V01 and L51 were not on that map, so
+  they have buses but no walks. The planner joins walks and buses in one trip.
 - `src/documents.py`: staff can upload Word or text files. After moderator approval the
   chat quotes the best matching passage. It does not rewrite or translate it, and it
   cannot read PDF files. This feature is not in the design document yet.
@@ -68,7 +71,7 @@ Try it in the terminal: `python3 -B -m src.chat`. Add `--real-only` to turn off 
   Replies follow the question's language, or the `language` argument if set.
   Use `language="en"` for the English original. Short Indonesian questions that
   read the same in Malay get a Malay reply unless the student picks Indonesian.
-- `data/intent_training.csv`: 806 questions in English, Malay, Mandarin and
+- `data/intent_training.csv`: 830 questions in English, Malay, Mandarin and
   Indonesian. AI drafted most of them. Fluent reviewers still need to check them.
 - `src/intent_model.py`: standard-library logistic regression. Retrain with
   `python3 -B -m src.intent_model`.
@@ -77,8 +80,8 @@ Try it in the terminal: `python3 -B -m src.chat`. Add `--real-only` to turn off 
 
 Limits: the four comparison sets were visible while the training questions were
 written. Questions close to a test question were removed, but these scores are
-not an independent test. On the 10-question English test the new score is 0.733,
-below the 0.80 target. `data/english_holdout_v2_review.csv` has not been scored.
+not an independent test. On the 10-question English test the new score is 0.893.
+Ten questions are too few to claim the 0.80 target. `data/english_holdout_v2_review.csv` has not been scored.
 Its questions were also visible, so use fresh student questions for the final test.
 
 `docs/nlp-review.md` and the section below describe the earlier classifier.

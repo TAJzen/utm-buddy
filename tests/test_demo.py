@@ -15,7 +15,7 @@ class TestDemo(unittest.TestCase):
         self.assertFalse(handoff["planner_called"])
         self.assertIsNone(handoff["received_by_planner"])
         self.assertEqual(result["service_response"]["status"], "answered")
-        self.assertEqual(result["student_sees"], say("use_maps", "ms"))
+        self.assertIn("Jalan kaki ke PSZ library", result["student_sees"])
 
     def test_ambiguous_origin_retains_destination_and_blocks_handoff(self):
         result = demonstrate("Nak pergi library from KDSE or KTDI")

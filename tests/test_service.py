@@ -16,14 +16,14 @@ class TestService(unittest.TestCase):
         self.assertEqual(result["knowledge_status"], "official")
         self.assertEqual(set(result["sources"][0]), {"title", "url", "checked_at"})
 
-    def test_route_without_a_bus_link_offers_maps(self):
+    def test_route_joins_bus_and_walk(self):
         for question, language in (("Kolej Perdana to library by bus", "en"), ("Nak pergi library from KDSE", "ms")):
             with self.subTest(question=question):
                 result = answer_question(question)
                 self.assertEqual(result["status"], "answered")
-                self.assertEqual(result["answer"], say("use_maps", language))
-                self.assertEqual(result["route"]["status"], "no_route")
-                self.assertEqual([s["title"] for s in result["sources"]], ["Google Maps"])
+                self.assertIn(say("route_walk", language).format(to="PSZ library", minutes=5), result["answer"])
+                self.assertEqual({leg["mode"] for leg in result["route"]["legs"]}, {"bus", "walk"})
+                self.assertEqual(result["sources"][-1]["title"], "Google Maps")
 
     def test_route_with_unknown_destination_asks_for_clarification(self):
         result = answer_question("How do I go from KDSE to the aquarium?")
@@ -35,7 +35,7 @@ class TestService(unittest.TestCase):
     def test_mandarin_route_is_understood_and_answered_in_mandarin(self):
         result = answer_question("怎么从计算机学院去图书馆？")
         self.assertEqual(result["status"], "answered")
-        self.assertEqual(result["answer"], say("use_maps", "zh"))
+        self.assertTrue(result["answer"].startswith("步行到 PSZ library"))
         self.assertEqual(result["reply_language"], "zh")
 
     def test_route_with_alternative_origins_asks_only_for_the_start(self):

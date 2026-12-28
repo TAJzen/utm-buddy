@@ -2,19 +2,14 @@
   "labelled test, English": {
     "questions": 10,
     "old": {
-      "correct": 5,
-      "macro_f1": 0.422
+      "correct": 6,
+      "macro_f1": 0.5
     },
     "new": {
-      "correct": 8,
-      "macro_f1": 0.733
+      "correct": 9,
+      "macro_f1": 0.893
     },
     "new_mistakes": [
-      {
-        "question": "How can I find the official website for the Faculty of Electrical Engineering?",
-        "expected": "faq",
-        "predicted": "place"
-      },
       {
         "question": "Where can I find the University Health Centre's contact number?",
         "expected": "faq",
@@ -29,14 +24,19 @@
       "macro_f1": 0.363
     },
     "new": {
-      "correct": 13,
-      "macro_f1": 0.867
+      "correct": 12,
+      "macro_f1": 0.808
     },
     "new_mistakes": [
       {
         "question": "我怎样才能找到电气工程学院的官方网站？",
         "expected": "faq",
         "predicted": "unsupported"
+      },
+      {
+        "question": "Di manakah saya boleh mendapatkan sarapan berhampiran Kolej Tun Fatimah?",
+        "expected": "food",
+        "predicted": "faq"
       },
       {
         "question": "Bolehkah anda mengakses jadual kelas peribadi saya?",
@@ -52,15 +52,10 @@
       "macro_f1": 0.564
     },
     "new": {
-      "correct": 36,
-      "macro_f1": 0.896
+      "correct": 37,
+      "macro_f1": 0.92
     },
     "new_mistakes": [
-      {
-        "question": "Can I bring drinks into PSZ?",
-        "expected": "faq",
-        "predicted": "food"
-      },
       {
         "question": "Write my lab report about shuttle scheduling.",
         "expected": "unsupported",

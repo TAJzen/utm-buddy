@@ -3,15 +3,19 @@
 import heapq
 import json
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from itertools import count
 from pathlib import Path
 from urllib.parse import urlencode
 
 LINKS = Path(__file__).resolve().parents[1] / "data" / "route_links.json"
 TRANSFER_PENALTY = 3
+WAIT = 7  # Rough wait for each real bus, so short trips are walked.
+WALK_EFFORT = 1.5  # A minute on foot counts more than a minute on the bus.
 _DATA = json.loads(LINKS.read_text(encoding="utf-8"))
 VERIFIED = {"official", "community_approved"}
 MAP_SOURCE = _DATA["source"]
+WALK_SOURCE = _DATA["walk_source"]
 
 
 def place_name(place_id):
@@ -103,23 +107,48 @@ def bus_departures(letter, now, count=3):
     return [(place, sorted(times)[:count]) for place, times in ends.items() if times]
 
 
+def _load_links():
+    """Bus and foot links, plus the measured walks in both directions."""
+    links = list(_DATA["links"])
+    for number, (a, b, minutes, a_stop, b_stop) in enumerate(_DATA["walks"], 1):
+        for start, end, start_stop, end_stop, way in ((a, b, a_stop, b_stop, "A"), (b, a, b_stop, a_stop, "B")):
+            links.append({
+                "link_id": f"WALK-{number:04}{way}", "from_id": start, "to_id": end, "mode": "walk",
+                "service_id": None, "weight": minutes, "cost_basis": "estimated_minutes", "status": "official",
+                "source_url": WALK_SOURCE["url"], "checked_at": WALK_SOURCE["checked_at"],
+                "from_stop": start_stop, "to_stop": end_stop, "measured": True,
+            })
+    return links
+
+
+def _graph(links, demo, day):
+    wanted = {"synthetic_demo"} if demo else VERIFIED
+    graph = {}
+    for link in links:
+        if link["status"] in wanted and link.get("days") in (None, day):
+            if link["weight"] < 0:
+                raise ValueError(f"Negative route cost: {link['link_id']}")
+            graph.setdefault(link["from_id"], []).append(link)
+    return graph
+
+
+@lru_cache(maxsize=4)
+def _saved_graph(demo, day):
+    return _graph(_load_links(), demo, day)
+
+
 def plan_route(origin_id, destination_id, demo=False, links=None, day="weekday"):
     """Return status, legs, transfer_count and cost_basis.
 
     Uses verified links only, or sample links only when `demo` is true; the two
     are never mixed. Returns None when there is no route data to search.
     """
-    wanted = {"synthetic_demo"} if demo else VERIFIED
-    graph = {}
-    for link in _DATA["links"] if links is None else links:
-        if link["status"] in wanted and link.get("days") in (None, day):
-            if link["weight"] < 0:
-                raise ValueError(f"Negative route cost: {link['link_id']}")
-            graph.setdefault(link["from_id"], []).append(link)
+    graph = _saved_graph(demo, day) if links is None else _graph(links, demo, day)
     if not graph:
         return None
 
-    # State is (place, last bus service), so a change of bus is counted even after a walk.
+    # State is (place, last bus service, arrived by a measured walk). Keeping the service means
+    # a change of bus is counted even after a walk.
     order = count()
     queue = [(0, 0, next(order), origin_id, None, ())]
     done = set()
@@ -129,20 +158,26 @@ def plan_route(origin_id, destination_id, demo=False, links=None, day="weekday")
             return {
                 "status": "ok",
                 "legs": [{**{k: link[k] for k in ("from_id", "to_id", "mode", "service_id")},
-                          "minutes": link["weight"]} for link in path],
+                          "minutes": link["weight"], "measured": link.get("measured", False),
+                          "from_stop": link.get("from_stop"), "to_stop": link.get("to_stop")} for link in path],
                 "transfer_count": transfers,
-                "cost_basis": path[0]["cost_basis"] if path else "map_stops",
+                "cost_basis": "estimated_minutes",
                 "total_cost": cost,
             }
-        if (place, service) in done:
+        walked = bool(path) and path[-1].get("measured", False)
+        if (place, service, walked) in done:
             continue
-        done.add((place, service))
+        done.add((place, service, walked))
         for link in graph.get(place, ()):
-            riding = link["service_id"] if link["mode"] == "bus" else service
+            if walked and link.get("measured"):
+                continue  # A measured walk already goes the whole way.
+            bus = link["mode"] == "bus"
+            riding = link["service_id"] if bus else service
             change = service is not None and riding != service
+            boards = bus and not demo and (not path or path[-1]["service_id"] != riding)
             heapq.heappush(queue, (
-                cost + link["weight"] + (TRANSFER_PENALTY if change else 0),
+                cost + link["weight"] * (WALK_EFFORT if link.get("measured") else 1) + (TRANSFER_PENALTY if change else 0) + (WAIT if boards else 0),
                 transfers + change, next(order), link["to_id"], riding, path + (link,),
             ))
     return {"status": "no_route", "legs": [], "transfer_count": 0,
-            "cost_basis": "estimated_minutes" if demo else "map_stops", "total_cost": None}
+            "cost_basis": "estimated_minutes", "total_cost": None}

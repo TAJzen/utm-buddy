@@ -3,11 +3,12 @@
 import argparse
 import json
 import re
+from datetime import timedelta
 
 from src.faq import FaqService
 from src.replies import say
 from src.routing import (
-    MAP_SOURCE, bus_departures, bus_stop, buses_for, day_type, first_bus, malaysia_now, maps_link, next_buses,
+    MAP_SOURCE, WALK_SOURCE, bus_departures, bus_stop, buses_for, day_type, first_bus, malaysia_now, maps_link, next_buses,
     place_link, place_name, plan_route,
 )
 from src.spelling import correct
@@ -92,28 +93,42 @@ def _route_answer(origin, destination, language, demo):
             rides[-1] = dict(leg, from_id=rides[-1]["from_id"], stops=rides[-1]["stops"] + 1)
         else:
             rides.append(dict(leg, stops=1))
+    def stop_name(place, stop):
+        # Jalan Amal and the Cluster have several stops, so name the one nearest the walk.
+        return f"{place_name(place)} ({stop})" if stop and stop != place_name(place) else place_name(place)
+
     lines = [say("weekday_only", language)] if not_today else []
-    for ride in rides:
+    for before, ride, after in zip([{}] + rides, rides, rides[1:] + [{}]):
         if ride["mode"] == "bus":
             # Name every direct bus, unless it goes much further round.
             names = buses_for(ride["from_id"], ride["to_id"], day, ride["stops"] + 1) or [ride["service_id"]]
             lines.append(say("official_bus", language).format(
                 service=say("or", language).join(names),
-                from_=place_name(ride["from_id"]), to=place_name(ride["to_id"])))
+                from_=stop_name(ride["from_id"], before.get("to_stop")),
+                to=stop_name(ride["to_id"], after.get("from_stop"))))
         else:
-            lines.append(say("official_walk", language).format(to=place_name(ride["to_id"])))
-    if rides[0]["mode"] == "bus" and not not_today:
-        ride = (rides[0]["from_id"], rides[0]["to_id"])
-        terminal, times = next_buses(*ride, now, rides[0]["stops"] + 1)
-        first = first_bus(*ride, rides[0]["stops"] + 1)
-        if times:
-            lines.append(say("next_bus", language).format(place=place_name(terminal), times=", ".join(times)))
-        elif first:
-            lines.append(say("no_more_buses", language).format(place=place_name(first[1]), times=first[0]))
-    if any(ride["mode"] == "bus" for ride in rides):
+            lines.append(say("route_walk" if ride["measured"] else "official_walk", language).format(
+                to=stop_name(ride["to_id"], ride["to_stop"] if after else None), minutes=ride["minutes"]))
+    first_ride = next((ride for ride in rides if ride["mode"] == "bus"), None)
+    if first_ride:
+        if not not_today:
+            trip = (first_ride["from_id"], first_ride["to_id"])
+            reach_stop = now + timedelta(minutes=rides[0]["minutes"] if rides[0]["mode"] == "walk" else 0)
+            if reach_stop.date() != now.date():
+                reach_stop = now
+            terminal, times = next_buses(*trip, reach_stop, first_ride["stops"] + 1)
+            first = first_bus(*trip, first_ride["stops"] + 1)
+            if times:
+                lines.append(say("next_bus", language).format(place=place_name(terminal), times=", ".join(times)))
+            elif first:
+                lines.append(say("no_more_buses", language).format(place=place_name(first[1]), times=first[0]))
         lines.append(say("bus_note", language))
+    sources = [MAP_SOURCE] if first_ride else []
+    if any(ride["measured"] for ride in rides):
+        sources.append(WALK_SOURCE)
     return dict(_without_evidence("answered", "bus_note", language), answer="\n".join(lines),
-                knowledge_status="official", sources=[MAP_SOURCE, *maps], route=_public_route(route))
+                knowledge_status="official" if first_ride else None, sources=sources + maps,
+                route=_public_route(route))
 
 
 BUS_LETTER = re.compile(r"(?:\b(?:bus|bas)|巴士|班车)\s?([a-h])\s?\d?(?![a-z0-9])")
@@ -138,7 +153,7 @@ def _bus_times(text, language):
 
 
 def _public_route(route):
-    return dict(route, legs=[{k: v for k, v in leg.items() if k != "minutes"} for leg in route["legs"]])
+    return dict(route, legs=[{k: leg[k] for k in ("from_id", "to_id", "mode", "service_id")} for leg in route["legs"]])
 
 
 def _sample_route_answer(origin, destination, language):

@@ -3,7 +3,7 @@ from datetime import datetime
 from unittest.mock import patch
 
 from src.replies import say
-from src.routing import _DATA, plan_route
+from src.routing import _DATA, bus_stop, plan_route
 from src.service import answer_follow_up, answer_question
 
 
@@ -19,21 +19,35 @@ class TestRouting(unittest.TestCase):
         self.assertEqual(plan_route("E", "D", demo=True)["status"], "no_route")
         self.assertEqual(plan_route("D", "A", demo=True)["status"], "no_route")
 
-    def test_twelve_journeys_on_the_official_map(self):
-        # (from, to, bus changes), read by hand from UTM Fleet's shuttle map. None means no route.
+    def test_twelve_journeys_by_bus_and_on_foot(self):
+        # (from, to, steps, bus changes), checked by hand against the timetable and walking map.
         cases = (
-            ("CP", "UTMI", 0), ("KP", "CP", 0), ("KTDI", "N28", 0), ("KDSE", "CP", 0),
-            ("K910", "KTC", 0), ("KDOJ", "CLUSTER", 0), ("CP", "V01", 0),
-            ("KDSE", "KTDI", 1), ("KTC", "KDSE", 0), ("CP", "FKT", 0), ("KP", "KTR", 1), ("KTHO", "K910", 1),
-            ("KDSE", "PSZ", None), ("PSZ", "CP", None),
+            ("KDSE", "PSZ", ["Bus E", "walk"], 0), ("PSZ", "KDSE", ["walk", "Bus E"], 0),
+            ("CP", "PSZ", ["walk"], 0), ("CP", "UTMI", ["Bus A"], 0), ("K910", "CP", ["Bus C"], 0),
+            ("KDSE", "N28A", ["Bus E", "walk"], 0), ("KTC", "KDSE", ["Bus E"], 0), ("CP", "V01", ["Bus H"], 0),
+            ("KDOJ", "CLUSTER", ["Bus E"], 0), ("V01", "KDSE", ["Bus H", "Bus E"], 1),
+            ("KDOJ", "V01", ["Bus E", "Bus H"], 1), ("CLUSTER", "KTR", ["Bus E", "Bus F"], 1),
+            ("DEMO_LIBRARY", "PSZ", None, 0), ("FC", "CP", ["walk"], 0),
         )
-        for origin, destination, changes in cases:
+        for origin, destination, steps, changes in cases:
             with self.subTest(origin=origin, destination=destination):
-                status, legs, transfers = journey("PLACE_" + origin, "PLACE_" + destination)
-                self.assertEqual(status, "no_route" if changes is None else "ok")
-                self.assertEqual(transfers, changes or 0)
-                if changes is not None:
-                    self.assertEqual(len({x for x in legs if x != "walk"}), changes + 1)
+                start = origin if origin.startswith("DEMO") else bus_stop("PLACE_" + origin)
+                status, legs, transfers = journey(start, "PLACE_" + destination)
+                self.assertEqual((status, transfers), ("no_route" if steps is None else "ok", changes))
+                short = [leg if leg == "walk" else leg[:5] for leg in legs]
+                self.assertEqual([x for i, x in enumerate(short) if i == 0 or x != short[i - 1]], steps or [])
+
+    def test_bus_then_walk_to_the_library(self):
+        answer = self.at("2026-12-28T10:00", "kdse to library").splitlines()
+        self.assertEqual(answer[0], "Take Bus E from Kolej Datin Seri Endon (KDSE) to CP.")
+        self.assertEqual(answer[1], "Walk to PSZ library, about 5 min.")
+        self.assertEqual(self.at("2026-12-28T10:00", "cp to library"), "Walk to PSZ library, about 5 min.")
+
+    def test_measured_walks_are_sensible(self):
+        for a, b, minutes, *_ in _DATA["walks"]:
+            self.assertIn(a, _DATA["places"])
+            self.assertIn(b, _DATA["places"])
+            self.assertTrue(1 <= minutes <= 16)
 
     def test_every_official_link_has_a_source(self):
         for link in _DATA["links"]:
@@ -67,12 +81,12 @@ class TestRouting(unittest.TestCase):
     def test_weekend_uses_only_the_weekend_bus(self):
         saturday = "2027-01-02T09:10"
         self.assertIn("leave Kolej Dato' Onn Jaafar (KDOJ) at 10:00, 11:00, 12:00.", self.at(saturday, "KDSE to K9"))
-        self.assertTrue(self.at(saturday, "KP to CP").startswith("This trip has no bus today. On weekdays:"))
+        self.assertTrue(self.at(saturday, "CP to V01").startswith("This trip has no bus today. On weekdays:"))
         self.assertIn("No more buses today.", self.at(saturday, "when is the next bus C?"))
         self.assertIn("leave KTR", self.at("2026-12-28T08:00", "when is the next bus F?").replace("Kolej Tun Razak (KTR)", "KTR"))
 
-    def test_place_off_the_bus_map_gets_a_maps_link(self):
-        result = answer_question("KDSE to PSZ")
+    def test_same_building_gets_a_maps_link(self):
+        result = answer_question("Faculty of Computing to N28A")
         self.assertEqual(result["answer"], say("use_maps", "en"))
         self.assertTrue(result["sources"][0]["url"].startswith("https://www.google.com/maps/dir/"))
         self.assertIsNone(result["knowledge_status"])

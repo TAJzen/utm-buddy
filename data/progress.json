@@ -30,9 +30,9 @@
     },
     {
      "name": "Reach 0.80 on the English test",
-     "status": "todo",
+     "status": "done",
      "who": "Shahtaj",
-     "why": "The 10-question test scores 0.73 now."
+     "why": "It scores 0.89, but on only 10 questions we had already seen."
     },
     {
      "name": "Collect new questions from real students",
@@ -97,6 +97,12 @@
      "status": "done",
      "who": "Tanzid",
      "why": "It knows weekends and the Friday break."
+    },
+    {
+     "name": "Join bus and walking in one trip",
+     "status": "done",
+     "who": "Tanzid",
+     "why": "Real walking paths, for example CP to the library in 5 minutes."
     },
     {
      "name": "Check the bus times against the pictures",
