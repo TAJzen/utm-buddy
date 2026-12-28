@@ -57,7 +57,45 @@ function showReply(reply, box = addMessage("buddy")) {
     if (source.checked_at) link.title = `Checked ${source.checked_at}`;
     box.append(link);
   }
+  if (reply.ask) {
+    const open = button(reply.ask.question, async () => {
+      try { open.replaceWith(await wayForm(reply.ask)); } catch (error) { open.after(el("p", error.message, "small")); }
+    });
+    open.classList.add("ask-way");
+    open.lang = reply.reply_language;
+    box.append(open);
+  }
   if (reply.gap_task_id) box.append(el("p", "I saved this question so someone can answer it.", "small"));
+}
+// A student teaches the app a quicker way. Two other students and a moderator check it before anyone sees it.
+let places = null;
+async function wayForm(ask) {
+  places = places || await api("/api/places");
+  await loadReview(); // fills the demo student list
+  const form = el("form", null, "card way");
+  const pick = (name, chosen) => {
+    const label = el("label", name), list = el("select");
+    for (const p of places) list.append(new Option(p.name, p.id, false, p.id === chosen));
+    label.append(list);
+    return [label, list];
+  };
+  const [fromLabel, from] = pick("From", ask.from_id), [toLabel, to] = pick("To", ask.to_id);
+  const how = el("textarea"), minutes = el("input"), consent = el("input"), note = el("p", "", "notice");
+  how.required = true; how.maxLength = 500; how.placeholder = "For example: take the stairs behind the block";
+  minutes.type = "number"; minutes.min = 1; minutes.max = 30;
+  consent.type = "checkbox"; consent.required = true;
+  note.setAttribute("role", "status");
+  const howLabel = el("label", "How do you go?"), minutesLabel = el("label", "Minutes on foot (leave empty if your way uses a bus)"), agree = el("label");
+  howLabel.append(how); minutesLabel.append(minutes); agree.append(consent, " You can share my tip with students");
+  form.append(fromLabel, toLabel, howLabel, minutesLabel, agree, note, actions(el("button", "Send my way", "primary")));
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    try {
+      await api("/api/way", { person: $("student").value, from_id: from.value, to_id: to.value, how: how.value, minutes: minutes.value ? Number(minutes.value) : null, consent: consent.checked });
+      form.replaceWith(el("p", "Thank you! Two other students will check it first.", "small"));
+    } catch (error) { note.textContent = error.message; }
+  });
+  return form;
 }
 function toBottom() { $("scroll").scrollTop = $("scroll").scrollHeight; }
 function showHistory() {
@@ -151,6 +189,7 @@ async function act(notice, path, data, done) {
   } catch (error) { $(notice).textContent = error.message; }
 }
 const asked = (gap) => gap.times_asked > 1 ? `Asked ${gap.times_asked} times` : "Asked once";
+const walk = (tip) => tip.minutes && [`${tip.minutes} min on foot. ${tip.map_minutes ? `The map says ${tip.map_minutes} min.` : "The map has no time for this walk."}`, "small"];
 const checks = (tip) => tip.status === "disputed" ? "A student disputed this tip" : `Student checks: ${tip.confirms} of 2`;
 
 function tipForm(gap) {
@@ -183,7 +222,7 @@ async function loadReview() {
   }), "Nothing here yet. Ask a food or route question it can't answer, and it will show up.");
 
   fill("tips-to-check", tips.filter((t) => t.status === "pending").map((tip) => {
-    const box = card([tip.question, "small"], [tip.content], [checks(tip), "small"]);
+    const box = card([tip.question, "small"], [tip.content], walk(tip), [checks(tip), "small"]);
     if (tip.contributor_id === me) box.append(el("p", "This is your tip. Someone else must check it.", "small"));
     else {
       const vote = (decision, done) => () => act("tips-notice", "/api/vote", { tip_id: tip.contribution_id, person: me, decision }, done);
@@ -204,7 +243,7 @@ async function loadReview() {
 
   const moderate = (tip, decision, done) => () => act("review-notice", "/api/moderate", { tip_id: tip.contribution_id, person: MODERATOR, decision }, done);
   fill("waiting", tips.filter((t) => ["pending", "disputed"].includes(t.status)).map((tip) => {
-    const box = card([tip.question, "small"], [tip.content], tip.evidence && [`Link: ${tip.evidence}`, "small"], [checks(tip), "small"]);
+    const box = card([tip.question, "small"], [tip.content], walk(tip), tip.evidence && [`Link: ${tip.evidence}`, "small"], [checks(tip), "small"]);
     const approve = button("Approve", moderate(tip, "approve", "Approved. Students can see it now."), true);
     approve.hidden = tip.status === "disputed" || tip.confirms < 2;
     box.append(actions(approve, button("Reject", moderate(tip, "reject", "Tip rejected."))));
@@ -212,7 +251,7 @@ async function loadReview() {
   }), "Nothing is waiting.");
 
   fill("approved", tips.filter((t) => t.status === "community_approved").map((tip) => {
-    const box = card([tip.question, "small"], [tip.content]);
+    const box = card([tip.question, "small"], [tip.content], walk(tip));
     box.append(actions(button("Take it down", () => act("review-notice", "/api/withdraw", { record_id: tip.record_id, person: MODERATOR }, "Taken down. The question is open again."))));
     return box;
   }), "No approved tips yet.");

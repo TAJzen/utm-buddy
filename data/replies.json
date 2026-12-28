@@ -210,6 +210,24 @@
    "zh": "{gaps} 期间，{place} 没有 {bus}。",
    "id": "Tidak ada {bus} dari {place} antara {gaps}."
   },
+  "trip_tip": {
+   "en": "Student tip: {how}",
+   "ms": "Tip pelajar: {how}",
+   "zh": "学生建议：{how}",
+   "id": "Tips mahasiswa: {how}"
+  },
+  "ask_quicker_walk": {
+   "en": "Do you know a quicker walk from {a} to {b}?",
+   "ms": "Anda tahu jalan kaki yang lebih cepat dari {a} ke {b}?",
+   "zh": "你知道从 {a} 到 {b} 更快的步行路线吗？",
+   "id": "Apakah kamu tahu jalan kaki yang lebih cepat dari {a} ke {b}?"
+  },
+  "ask_quicker_trip": {
+   "en": "Do you know a quicker way?",
+   "ms": "Anda tahu cara yang lebih cepat?",
+   "zh": "你知道更快的走法吗？",
+   "id": "Apakah kamu tahu cara yang lebih cepat?"
+  },
   "trip_other": {
    "en": "Another way: ",
    "ms": "Cara lain: ",

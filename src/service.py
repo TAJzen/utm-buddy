@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+from functools import partial
 
 from src.faq import FaqService
 from src.replies import say
@@ -10,7 +11,7 @@ from src.routing import (
     MAP_SOURCE, WALK_SOURCE, bus_departures, bus_stop, malaysia_now, maps_link, place_link, place_name, plan_route,
 )
 from src.spelling import correct
-from src.trips import NOTES, breaks, find_trip, same_ride, walk_minutes
+from src.trips import NOTES, breaks, find_trip, same_ride, shortcut_walks, walk_minutes
 from src.understanding import SUPPORTED_LANGUAGES, understand
 
 
@@ -31,7 +32,7 @@ def _without_evidence(status, message, language):
     }
 
 
-def _answer_question(text, language, faq):
+def _answer_question(text, language, faq, shortcuts=()):
     if not isinstance(text, str) or not text.strip() or len(text) > 500:
         reply_language = language if language in SUPPORTED_LANGUAGES else "en"
         return _without_evidence("clarify", "invalid", reply_language)
@@ -55,7 +56,7 @@ def _answer_question(text, language, faq):
             return _without_evidence("clarify", "ask_both", reply_language)
         if understood["clarification_needed"]:
             return _without_evidence("clarify", "confirm_route", reply_language)
-        return _route_answer(origin, destination, reply_language, faq.demo_answers)
+        return _route_answer(origin, destination, reply_language, faq.demo_answers, shortcuts)
 
     reply = faq._answer(text, understood)
     link = place_link(understood["place_id"])
@@ -110,8 +111,12 @@ def _trip_lines(steps, destination, weekday, language, short=False):
             lines.append(text(key, to=place_name(destination), minutes=step["minutes"]))
         else:
             lines.append(text("trip_walk_stop", place=_stop_name(step["to"], step["to_stop"]), minutes=step["minutes"]))
-            if step["from"] in NOTES["stop_from"].get(step["to"], ()) and not short:
+            if steps[number + 1]["mode"] == "walk":
+                lines[-1] = text("route_walk", to=_stop_name(step["to"]), minutes=step["minutes"])
+            elif step["from"] in NOTES["stop_from"].get(step["to"], ()) and not short:
                 lines[-1] += ("" if language == "zh" else " ") + NOTES["stops"][step["to"]][language]
+        if step.get("tip"):
+            lines[-1] += ("" if language == "zh" else " ") + text("trip_tip", how=step["tip"])
     return lines + [text("trip_arrive", time=_clock(steps[-1]["arrive"]))]
 
 
@@ -125,7 +130,7 @@ def _break_lines(ride, weekday, language):
         gaps=say("and", language).join(f"{_clock(a)}–{_clock(b)}" for a, b in gaps))]
 
 
-def _route_answer(origin, destination, language, demo):
+def _route_answer(origin, destination, language, demo, shortcuts=()):
     """Directions that follow the clock, from UTM Fleet's timetable and measured walks."""
     link = maps_link(origin, destination)
     maps = [{"title": "Google Maps", "url": link, "checked_at": None}] if link else []
@@ -134,15 +139,19 @@ def _route_answer(origin, destination, language, demo):
         return _sample_route_answer(origin, destination, language)
     now = malaysia_now()
     minute, weekday = now.hour * 60 + now.minute, now.weekday()
-    on_foot = walk_minutes(start, end)
-    steps = find_trip(start, end, minute, weekday) if start != end else None
+    known = shortcut_walks(shortcuts)
+    find_trip_here = partial(find_trip, shortcuts=known)
+    on_foot = walk_minutes(start, end, known)
+    steps = find_trip_here(start, end, minute, weekday) if start != end else None
     walk_only = bool(steps) and all(step["mode"] == "walk" for step in steps)
-    wait_for = find_trip(start, end, minute, weekday, by_bus=True, longest_walk=on_foot // 2) if walk_only and on_foot > 15 else None
+    if walk_only:
+        on_foot = sum(step["minutes"] for step in steps)
+    wait_for = find_trip_here(start, end, minute, weekday, by_bus=True, longest_walk=on_foot // 2) if walk_only and on_foot > 15 else None
     # With no bus left today, show the next weekday's first one instead of a very long walk.
     later = start != end and (not steps or (walk_only and on_foot > 20 and not wait_for))
     if later:
         monday = 0 if weekday >= 4 else weekday + 1
-        again = find_trip(start, end, 6 * 60 + 30, monday, by_bus=True)
+        again = find_trip_here(start, end, 6 * 60 + 30, monday, by_bus=True)
         if again:
             steps, weekday = again, monday
         else:
@@ -155,7 +164,7 @@ def _route_answer(origin, destination, language, demo):
     rides = [step for step in steps if step["mode"] == "bus"]
     walks = [step for step in steps if step["mode"] == "walk"]
     if not rides:
-        lines = [say("route_walk", language).format(to=place_name(destination), minutes=steps[0]["minutes"])]
+        lines = _trip_lines(steps, destination, weekday, language)[:-1]
         if wait_for:
             ride = next(step for step in wait_for if step["mode"] == "bus")
             lines = [say("trip_walk_now", language).format(now=_clock(minute), time=_clock(ride["board"])),
@@ -176,7 +185,7 @@ def _route_answer(origin, destination, language, demo):
         lines += [f"{n}. {line}" for n, line in enumerate(actions, 1)] + [arrival]
         extra = _break_lines(first, weekday, language)
         used = {name[4] for ride in rides for name in same_ride(ride, weekday)[0]}
-        other = None if later else find_trip(start, end, minute, weekday, without=used)
+        other = None if later else find_trip_here(start, end, minute, weekday, without=used)
         def feet(trip):
             return sum(step["minutes"] for step in trip if step["mode"] == "walk")
 
@@ -191,9 +200,14 @@ def _route_answer(origin, destination, language, demo):
             extra.append(say("trip_walk_all", language).format(minutes=on_foot))
         extra.append(say("bus_note", language))
         lines += ["", *extra]
-    sources = ([MAP_SOURCE] if rides else []) + ([WALK_SOURCE] if walks or on_foot else [])
+    sources = ([MAP_SOURCE] if rides else []) + ([WALK_SOURCE] if on_foot and not walk_only or any("tip" not in step for step in walks) else [])
+    from_students = any("tip" in step for step in walks)
+    if from_students:
+        sources.append({"title": "Student shortcut, checked by other students", "url": None,
+                        "checked_at": max(tip["checked_at"] for tip in shortcuts)})
     return dict(_without_evidence("answered", "bus_note", language), answer="\n".join(lines),
-                knowledge_status="official" if rides else None, sources=sources + maps,
+                knowledge_status="official" if rides else "community_approved" if from_students else None,
+                sources=sources + maps,
                 route={"status": "ok", "transfer_count": max(0, sum(step["mode"] == "bus" for step in steps) - 1), "cost_basis": "estimated_minutes",
                        "legs": [{"from_id": step["from"], "to_id": step["to"], "mode": step["mode"],
                                  "service_id": step.get("service")} for step in steps]})
@@ -274,8 +288,17 @@ def _answer_one(text, language="auto", demo_answers=False, store=None):
     """
     if isinstance(text, str):
         text = correct(text)
-    reply = _answer_question(text, language, FaqService(demo_answers=demo_answers))
+    reply = _answer_question(text, language, FaqService(demo_answers=demo_answers),
+                             store.shortcuts() if store else ())
     if store is None or not isinstance(text, str):
+        return reply
+    if reply["route"] and reply["route"]["status"] == "ok" and reply["knowledge_status"] != "synthetic_demo":
+        # A real route stands. Approved advice for the same trip is added to it, clearly marked.
+        advice = store.find_community(understand(text, language), text)
+        if advice and advice["minutes"] is None:
+            reply = dict(reply, answer=reply["answer"] + "\n" + say("trip_tip", reply["reply_language"]).format(how=advice["answer"]),
+                         sources=reply["sources"] + [{"title": advice["title"], "url": advice["source_url"],
+                                                      "checked_at": advice["checked_at"]}])
         return reply
     # An approved upload fills a gap, or replaces a saved answer when it matches the question closely.
     checked = reply["knowledge_status"] == "official"
@@ -307,6 +330,29 @@ def _answer_one(text, language="auto", demo_answers=False, store=None):
         # A storage problem must never block the reply; the ID stays null if nothing was saved.
         return dict(reply, gap_task_id=store.try_save_gap(text, understood))
     return reply
+
+
+def shortcut_question(text, reply, store):
+    """What to ask the student after a route answer, or None. It asks about the longest walk still unimproved."""
+    route = reply["route"]
+    if not route or reply["knowledge_status"] == "synthetic_demo":
+        return None
+    language = reply["reply_language"]
+    if route["legs"]:
+        origin, destination = route["legs"][0]["from_id"], route["legs"][-1]["to_id"]
+    else:
+        understood = understand(correct(text), language)
+        origin, destination = (bus_stop(understood[key]) for key in ("origin_id", "destination_id"))
+        if not origin or not destination or origin == destination:
+            return None
+    known = {frozenset((tip["from_id"], tip["to_id"])) for tip in store.shortcuts()}
+    walks = [(walk_minutes(leg["from_id"], leg["to_id"]) or 0, leg["from_id"], leg["to_id"]) for leg in route["legs"]
+             if leg["mode"] == "walk" and frozenset((leg["from_id"], leg["to_id"])) not in known]
+    minutes, a, b = max(walks, default=(0, None, None))
+    if minutes >= 6:
+        return {"from_id": a, "to_id": b, "question": say("ask_quicker_walk", language).format(
+            a=_stop_name(a), b=_stop_name(b))}
+    return {"from_id": origin, "to_id": destination, "question": say("ask_quicker_trip", language)}
 
 
 def answer_follow_up(previous, text, language="auto", **options):

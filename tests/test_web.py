@@ -44,6 +44,16 @@ class TestWeb(unittest.TestCase):
         self.assertIn("N28A", reply["answer"])
         self.assertEqual(reply["route"]["legs"][0]["from_id"], "PLACE_KDSE")
 
+    def test_student_can_send_a_way_from_the_chat(self):
+        reply = json.loads(self.call("POST", "/api/ask", {"question": "KTDI to N28"})[1])
+        way = dict(person="STUDENT-1", from_id=reply["ask"]["from_id"], to_id=reply["ask"]["to_id"],
+                   how="Use the back stairs", minutes=5, consent=True)
+        self.assertEqual(self.call("POST", "/api/way", way)[0], 200)
+        self.assertEqual(self.call("POST", "/api/way", dict(way, to_id=["x"]))[0], 400)
+        tip = json.loads(self.call("GET", "/api/overview")[1])["tips"][0]
+        self.assertEqual((tip["minutes"], tip["map_minutes"], tip["status"]), (5, 8, "pending"))
+        self.assertIn("PLACE_KDSE", self.call("GET", "/api/places")[1])
+
     def test_bad_input_gets_a_clear_reply(self):
         for question in ("", "   ", "x" * 501, None, 5, ["a"]):
             with self.subTest(question=question):

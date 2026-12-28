@@ -13,6 +13,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from src.documents import DocumentError, best_passage, read_text
+from src.routing import _DATA, bus_stop, place_name
+from src.trips import LAST_WALK, walk_minutes
 
 DEFAULT_DB = Path(__file__).resolve().parents[1] / "var" / "utm_buddy.db"
 CONFIRMATIONS_NEEDED = 2
@@ -32,6 +34,9 @@ CREATE TABLE IF NOT EXISTS contributions (
   place_id TEXT, content TEXT NOT NULL, evidence TEXT, consent_ref TEXT NOT NULL, created_at TEXT NOT NULL,
   status TEXT NOT NULL DEFAULT 'pending'
     CHECK (status IN ('pending','community_approved','disputed','rejected','withdrawn')));
+CREATE TABLE IF NOT EXISTS shortcuts (
+  contribution_id TEXT PRIMARY KEY REFERENCES contributions, from_id TEXT NOT NULL, to_id TEXT NOT NULL,
+  minutes INTEGER CHECK (minutes BETWEEN 1 AND 30));
 CREATE TABLE IF NOT EXISTS confirmations (
   confirmation_id TEXT PRIMARY KEY, contribution_id TEXT NOT NULL REFERENCES contributions,
   contributor_id TEXT NOT NULL REFERENCES profiles, decision TEXT NOT NULL CHECK (decision IN ('confirm','dispute')),
@@ -172,6 +177,41 @@ class Store:
             db.execute("UPDATE gaps SET status='Under review' WHERE gap_task_id=?", (gap_id,))
             return tip
 
+    def suggest_way(self, person, origin, destination, how, minutes=None, consent=False):
+        """Save a student's own way between two places. With `minutes` it is a walk the route planner can use."""
+        how, origin, destination = redact(str(how).strip()), bus_stop(origin), bus_stop(destination)
+        if not consent:
+            raise RuleError("Please agree to share this tip.")
+        if origin not in _DATA["places"] or destination not in _DATA["places"] or origin == destination:
+            raise RuleError("Choose two different places.")
+        if not 5 <= len(how) <= 500:
+            raise RuleError("Describe the way in 5 to 500 characters.")
+        if minutes is not None and (type(minutes) is not int or not 1 <= minutes <= LAST_WALK):
+            raise RuleError(f"Walking minutes must be from 1 to {LAST_WALK}.")
+        question = f"A quicker way from {place_name(origin)} to {place_name(destination)}"
+        with self._db() as db:
+            self._require(db, person, "contributor")
+            gap, tip = _new_id("GAP"), _new_id("TIP")
+            db.execute("INSERT INTO gaps (gap_task_id,question,normalised_text,intent,origin_id,destination_id,"
+                       "reason,created_at,status) VALUES (?,?,?,?,?,?,?,?,?)",
+                       (gap, question, question, "route", origin, destination, "student_shortcut", _now(), "Under review"))
+            db.execute("INSERT INTO contributions (contribution_id,contributor_id,gap_task_id,kind,content,"
+                       "consent_ref,created_at) VALUES (?,?,?,?,?,?,?)",
+                       (tip, person, gap, "route", how, f"in-app {_now()}", _now()))
+            db.execute("INSERT INTO shortcuts VALUES (?,?,?,?)", (tip, origin, destination, minutes))
+            return tip
+
+    def shortcuts(self):
+        """Approved walks from students, for the route planner."""
+        try:
+            with self._db() as db:
+                return [dict(row) for row in db.execute(
+                    "SELECT s.from_id, s.to_id, s.minutes, r.answer AS how, r.checked_at FROM shortcuts s "
+                    "JOIN records r USING (contribution_id) "
+                    "WHERE r.status='community_approved' AND s.minutes IS NOT NULL")]
+        except sqlite3.Error:
+            return []
+
     def vote(self, tip_id, person, decision):
         if decision not in ("confirm", "dispute"):
             raise RuleError("Choose confirm or dispute.")
@@ -247,15 +287,15 @@ class Store:
         try:
             with self._db() as db:
                 rows = db.execute(
-                    "SELECT r.*, g.normalised_text, g.origin_id, g.destination_id FROM records r "
-                    "JOIN gaps g USING (gap_task_id) WHERE r.status='community_approved' AND r.kind=? "
+                    "SELECT r.*, g.normalised_text, g.origin_id, g.destination_id, s.minutes FROM records r "
+                    "JOIN gaps g USING (gap_task_id) LEFT JOIN shortcuts s USING (contribution_id) WHERE r.status='community_approved' AND r.kind=? "
                     "ORDER BY r.checked_at DESC, r.rowid DESC", (understood["intent"],)).fetchall()
         except sqlite3.Error:
             return None
         for row in rows:
             if row["kind"] == "route":
-                match = row["origin_id"] and (row["origin_id"], row["destination_id"]) == (
-                    understood["origin_id"], understood["destination_id"])
+                match = row["origin_id"] and (bus_stop(row["origin_id"]), bus_stop(row["destination_id"])) == (
+                    bus_stop(understood["origin_id"]), bus_stop(understood["destination_id"]))
             else:
                 match = row["place_id"] == understood["place_id"] and _similar(
                     row["normalised_text"], understood["normalised_text"])
@@ -305,15 +345,18 @@ class Store:
             def rows(sql):
                 return [dict(r) for r in db.execute(sql)]
 
+            tips = rows(
+                "SELECT c.*, g.question, r.id AS record_id, s.minutes, s.from_id, s.to_id, "
+                "(SELECT COUNT(*) FROM confirmations v WHERE v.contribution_id=c.contribution_id "
+                "AND decision='confirm') AS confirms "
+                "FROM contributions c JOIN gaps g USING (gap_task_id) LEFT JOIN records r USING (contribution_id) "
+                "LEFT JOIN shortcuts s USING (contribution_id) ORDER BY c.created_at DESC, c.rowid DESC LIMIT 200")
+            for tip in tips:
+                tip["map_minutes"] = walk_minutes(tip["from_id"], tip["to_id"]) if tip["from_id"] else None
             return {
                 "documents": rows("SELECT document_id, title, filename, status, substr(text,1,3000) AS preview, "
                                   "length(text) AS length FROM documents ORDER BY created_at DESC, rowid DESC LIMIT 100"),
                 "profiles": rows("SELECT contributor_id, role FROM profiles ORDER BY role, contributor_id"),
                 "gaps": rows("SELECT * FROM gaps ORDER BY created_at DESC, rowid DESC LIMIT 200"),
-                "tips": rows(
-                    "SELECT c.*, g.question, r.id AS record_id, "
-                    "(SELECT COUNT(*) FROM confirmations v WHERE v.contribution_id=c.contribution_id "
-                    "AND decision='confirm') AS confirms "
-                    "FROM contributions c JOIN gaps g USING (gap_task_id) "
-                    "LEFT JOIN records r USING (contribution_id) ORDER BY c.created_at DESC, c.rowid DESC LIMIT 200"),
+                "tips": tips,
             }

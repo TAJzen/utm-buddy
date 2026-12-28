@@ -634,10 +634,10 @@
     "id": "Keluar dari KDSE ke halte bus di seberang jalan, bukan yang di samping KDSE."
    },
    "PLACE_KTR": {
-    "en": "It is inside KTR, on the road that does not go to CP.",
-    "ms": "Ia di dalam KTR, di jalan yang tidak menuju ke CP.",
-    "zh": "车站在 KTR 里面，在不通往 CP 的那条路上。",
-    "id": "Halte ini di dalam KTR, di jalan yang tidak menuju CP."
+    "en": "It is an easy downhill walk, inside KTR, on the road that does not go to CP.",
+    "ms": "Jalannya menurun dan mudah, di dalam KTR, di jalan yang tidak menuju ke CP.",
+    "zh": "这段是轻松的下坡路，车站在 KTR 里面，在不通往 CP 的那条路上。",
+    "id": "Jalannya menurun dan mudah, di dalam KTR, di jalan yang tidak menuju CP."
    }
   },
   "stop_from": {
@@ -653,6 +653,12 @@
   "terminal_stop": {
    "PLACE_KTR": "K01"
   },
+  "downhill": [
+   [
+    "PLACE_KDSE",
+    "PLACE_KTR"
+   ]
+  ],
   "uphill": [
    [
     "PLACE_N24",
@@ -5376,7 +5382,7 @@
   ["PLACE_FKA", "PLACE_KTDI", 4, "", ""],
   ["PLACE_FKA", "PLACE_KTF", 15, "", ""],
   ["PLACE_FKA", "PLACE_KTHO", 9, "", ""],
-  ["PLACE_FKA", "PLACE_KTR", 17, "", "Bus Station 9"],
+  ["PLACE_FKA", "PLACE_KTR", 17, "", ""],
   ["PLACE_FKA", "PLACE_L50", 7, "", ""],
   ["PLACE_FKA", "PLACE_MALL", 12, "", ""],
   ["PLACE_FKA", "PLACE_MOSQUE", 14, "", ""],
@@ -5425,7 +5431,7 @@
   ["PLACE_KDSE", "PLACE_KTDI", 20, "", ""],
   ["PLACE_KDSE", "PLACE_KTF", 19, "", ""],
   ["PLACE_KDSE", "PLACE_KTHO", 14, "", ""],
-  ["PLACE_KDSE", "PLACE_KTR", 6, "", "Bus Station 9"],
+  ["PLACE_KDSE", "PLACE_KTR", 6, "", ""],
   ["PLACE_KDSE", "PLACE_L50", 19, "", ""],
   ["PLACE_KDSE", "PLACE_MALL", 21, "", ""],
   ["PLACE_KDSE", "PLACE_MOSQUE", 26, "", ""],
@@ -5496,7 +5502,7 @@
   ["PLACE_KTC", "PLACE_UTMI", 5, "", ""],
   ["PLACE_KTDI", "PLACE_KTF", 15, "", ""],
   ["PLACE_KTDI", "PLACE_KTHO", 9, "", ""],
-  ["PLACE_KTDI", "PLACE_KTR", 16, "", "Bus Station 9"],
+  ["PLACE_KTDI", "PLACE_KTR", 16, "", ""],
   ["PLACE_KTDI", "PLACE_L50", 8, "", ""],
   ["PLACE_KTDI", "PLACE_MALL", 12, "", ""],
   ["PLACE_KTDI", "PLACE_MOSQUE", 14, "", ""],
@@ -5527,7 +5533,7 @@
   ["PLACE_KTF", "PLACE_PSZ", 12, "", ""],
   ["PLACE_KTF", "PLACE_SPS", 19, "", ""],
   ["PLACE_KTF", "PLACE_UTMI", 21, "", ""],
-  ["PLACE_KTHO", "PLACE_KTR", 11, "", "Bus Station 9"],
+  ["PLACE_KTHO", "PLACE_KTR", 11, "", ""],
   ["PLACE_KTHO", "PLACE_L50", 10, "", ""],
   ["PLACE_KTHO", "PLACE_MALL", 12, "", ""],
   ["PLACE_KTHO", "PLACE_MOSQUE", 17, "", ""],
@@ -5551,7 +5557,7 @@
   ["PLACE_KTR", "PLACE_N28A", 22, "K01", ""],
   ["PLACE_KTR", "PLACE_P19", 26, "K01", ""],
   ["PLACE_KTR", "PLACE_P19A", 26, "K01", ""],
-  ["PLACE_KTR", "PLACE_PALAPES", 22, "Bus Station 9", ""],
+  ["PLACE_KTR", "PLACE_PALAPES", 22, "", ""],
   ["PLACE_KTR", "PLACE_PKU", 7, "K01", ""],
   ["PLACE_KTR", "PLACE_PSZ", 19, "K01", ""],
   ["PLACE_KTR", "PLACE_SPS", 27, "K01", ""],

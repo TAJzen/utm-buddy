@@ -10,7 +10,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from src.replies import say
-from src.service import answer_follow_up, answer_question
+from src.routing import _DATA, bus_stop
+from src.service import answer_follow_up, answer_question, shortcut_question
 from src.store import DEFAULT_DB, RuleError, Store
 from src.understanding import SUPPORTED_LANGUAGES
 
@@ -40,7 +41,8 @@ def ask(store, data):
     label = say(key or "doc_label", reply["reply_language"])
     if not reply["answer"].startswith(label):
         label = ""
-    return dict(reply, label=label.rstrip(": ："), answer=reply["answer"].removeprefix(label))
+    return dict(reply, label=label.rstrip(": ："), answer=reply["answer"].removeprefix(label),
+                ask=shortcut_question(text, reply, store))
 
 
 def upload(store, data):
@@ -52,6 +54,7 @@ ACTIONS = {
     "/api/document": lambda s, d: s.review_document(d["document_id"], d["person"], d["decision"]),
     "/api/ask": ask,
     "/api/tip": lambda s, d: {"id": s.contribute(d["gap_id"], d["person"], d["content"], d.get("evidence"), d.get("consent") is True)},
+    "/api/way": lambda s, d: {"id": s.suggest_way(d["person"], d["from_id"], d["to_id"], d["how"], d.get("minutes"), d.get("consent") is True)},
     "/api/vote": lambda s, d: s.vote(d["tip_id"], d["person"], d["decision"]),
     "/api/moderate": lambda s, d: {"id": s.moderate(d["tip_id"], d["person"], d["decision"])},
     "/api/withdraw": lambda s, d: s.withdraw(d["record_id"], d["person"]),
@@ -89,6 +92,9 @@ def make_server(port=8765, db=DEFAULT_DB):
             path = self.path.split("?")[0]
             if path == "/api/overview":
                 self._send(200, store.overview())
+            elif path == "/api/places":
+                self._send(200, sorted(({"id": key, "name": place["name"]} for key, place in _DATA["places"].items()
+                                        if bus_stop(key) == key), key=lambda place: place["name"]))
             elif path in FILES:
                 name, kind = FILES[path]
                 self._send(200, (ROOT / name).read_bytes(), kind)

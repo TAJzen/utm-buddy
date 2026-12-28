@@ -89,6 +89,8 @@ class TestRouting(unittest.TestCase):
         afternoon = self.at("2026-12-28T14:20", "kdse to n28")
         for part in ("Bus G. It leaves KTR (K01) at 14:30", "Get off at FKT (N01)", "Another way: Take Bus E1/E3/E5"):
             self.assertIn(part, afternoon)
+        # When both are close, the downhill walk to Bus G beats the uphill walk from N24.
+        self.assertIn("easy downhill walk", self.at("2026-12-28T07:15", "kdse to n28"))
         in_the_break = self.at("2026-12-28T15:20", "kdse to n28")
         self.assertIn("so walking is quicker", in_the_break)
         self.assertIn("If you would rather take the bus: Take Bus E", in_the_break)

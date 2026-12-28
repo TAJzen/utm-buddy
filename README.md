@@ -54,6 +54,10 @@ documents, Review and Progress.
   at stops between terminals are estimates, because UTM only prints terminal times.
   A student described the KDSE and KTR stops and the short walk from N01 to N28
   (`student_notes` in `data/route_links.json`). Those are not from UTM.
+- Student shortcuts: after a route answer the chat asks if the student knows a quicker
+  way. With walking minutes, an approved tip becomes a new link in the planner and can
+  join any trip. Without minutes, it is shown as advice on that one trip. Two student
+  checks and a moderator approval come first, and a moderator can take it down.
 - `src/documents.py`: staff can upload Word or text files. After moderator approval the
   chat quotes the best matching passage. It does not rewrite or translate it, and it
   cannot read PDF files. This feature is not in the design document yet.

@@ -12,7 +12,8 @@ from itertools import count
 from src.routing import _DATA, day_type, running
 
 WALK_EFFORT = 2     # A minute on foot counts as 2, so a short wait beats a long walk.
-UPHILL_EFFORT = 3
+UPHILL_EFFORT = 3.9
+DOWNHILL_EFFORT = 1
 CHANGE_EFFORT = 6   # Extra cost of changing buses.
 READY = 3           # Minutes needed to reach the first stop.
 LAST_WALK = 30      # Longest walk to suggest.
@@ -30,6 +31,29 @@ def _walks():
         walks.setdefault(a, []).append((b, minutes, a_stop, b_stop))
         walks.setdefault(b, []).append((a, minutes, b_stop, a_stop))
     return walks
+
+
+def shortcut_walks(tips):
+    """Approved student shortcuts as {place: {to: (minutes, directions)}}. The directions only fit one way round."""
+    found = {}
+    for tip in tips:
+        for a, b, how in ((tip["from_id"], tip["to_id"], tip["how"]), (tip["to_id"], tip["from_id"], "")):
+            known = found.setdefault(a, {}).get(b)
+            if known is None or tip["minutes"] < known[0]:
+                found[a][b] = (tip["minutes"], how)
+    return found
+
+
+def _walks_from(place, shortcuts):
+    """Yield (to, minutes, from_stop, to_stop, directions). Directions are None unless students gave this walk."""
+    ours = dict(shortcuts.get(place, ()))
+    for to, minutes, from_stop, to_stop in _walks().get(place, ()):
+        if to in ours and ours[to][0] < minutes:
+            continue
+        ours.pop(to, None)
+        yield to, minutes, from_stop, to_stop, None
+    for to, (minutes, how) in ours.items():
+        yield to, minutes, "", "", how
 
 
 @lru_cache(maxsize=16)
@@ -54,10 +78,11 @@ def _through(line, following):
                  if other[0] == line[0] and position == 0 and other[2] != line[2]), None)
 
 
-def find_trip(origin, destination, start, weekday, without=(), by_bus=False, longest_walk=LAST_WALK):
+def find_trip(origin, destination, start, weekday, without=(), by_bus=False, longest_walk=LAST_WALK, shortcuts={}):
     """Return the easiest trip leaving after `start` (minutes after midnight), or None.
 
-    A trip is a list of steps. Walks: mode, from, to, minutes, stops. Bus rides
+    A trip is a list of steps. Walks: mode, from, to, minutes, stops. Those
+    from `shortcuts` also have `tip`, the student's directions. Bus rides
     also have the bus, the terminal it left, when it left, boarding and arrival.
     """
     buses, order = _departures(weekday), count()
@@ -67,15 +92,20 @@ def find_trip(origin, destination, start, weekday, without=(), by_bus=False, lon
         if place == destination and (not by_bus or any(step["mode"] == "bus" for step in steps)):
             return list(steps)
         walked = bool(steps) and steps[-1]["mode"] == "walk"
-        if (place, bus, walked) in done:
+        student = walked and "tip" in steps[-1]
+        if (place, bus, walked, student) in done:
             continue
-        done.add((place, bus, walked))
-        if not walked:
-            for to, minutes, from_stop, to_stop in _walks().get(place, ()):
-                if minutes <= longest_walk:
-                    effort = UPHILL_EFFORT if [place, to] in NOTES["uphill"] else WALK_EFFORT
+        done.add((place, bus, walked, student))
+        # Measured walks are already the shortest on the map, so only a student shortcut may join another walk.
+        if not walked or student or place in shortcuts:
+            for to, minutes, from_stop, to_stop, tip in _walks_from(place, shortcuts):
+                if minutes <= longest_walk and (not walked or student or tip is not None):
+                    effort = (UPHILL_EFFORT if [place, to] in NOTES["uphill"]
+                              else DOWNHILL_EFFORT if [place, to] in NOTES["downhill"] else WALK_EFFORT)
                     step = {"mode": "walk", "from": place, "to": to, "minutes": minutes,
                             "from_stop": from_stop, "to_stop": to_stop, "arrive": now + minutes}
+                    if tip is not None:
+                        step["tip"] = tip
                     heapq.heappush(queue, (cost + minutes * effort, next(order), now + minutes, to, bus,
                                            steps + (step,)))
         for line, position in buses.get(place, ()):
@@ -123,5 +153,5 @@ def breaks(times, shortest=50, until=19 * 60):
     return [(a, b) for a, b in zip(times, times[1:]) if b - a >= shortest and b <= until]
 
 
-def walk_minutes(origin, destination):
-    return next((m for to, m, *_ in _walks().get(origin, ()) if to == destination and m <= LAST_WALK), None)
+def walk_minutes(origin, destination, shortcuts={}):
+    return next((m for to, m, *_ in _walks_from(origin, shortcuts) if to == destination and m <= LAST_WALK), None)
