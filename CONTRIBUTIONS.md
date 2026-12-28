@@ -22,3 +22,16 @@ The team must confirm the instructor's AI-use policy and final disclosure.
 
 This entry records available NLP evidence only; teammates should add their own
 verified commits, tests and review links. No peer approval is claimed here.
+
+## Shahtaj Zimly Shiney: app version of 28 December 2026
+
+Branch: `shahtaj-answers-and-classifier`.
+
+- Added the trained question classifier, saved answers, replies in four languages, the
+  route and trip planners, SQLite storage and review, staff uploads, and the chat screen.
+- Several of these parts belong to teammates in the plan. They are first versions for the
+  person in charge to check, change or replace. No teammate review is claimed here.
+
+AI assistance: Claude Code wrote most of this code, the answers, translations, tests and
+documentation, and read the bus timetables from UTM Fleet's pictures. Shahtaj directed the
+work, tried the app and supplied campus knowledge about stops and walking routes.

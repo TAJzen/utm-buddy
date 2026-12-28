@@ -49,7 +49,7 @@
      "name": "Save answers with source links",
      "status": "done",
      "who": "Tarin",
-     "why": "53 answers from UTM and operator pages."
+     "why": "62 answers from UTM and operator pages."
     },
     {
      "name": "Reply in 4 languages",
@@ -234,9 +234,9 @@
     },
     {
      "name": "Put the work on GitHub",
-     "status": "todo",
+     "status": "done",
      "who": "Shahtaj",
-     "why": "It is only on your Mac now."
+     "why": "It is on its own branch, not in main yet."
     }
    ]
   }

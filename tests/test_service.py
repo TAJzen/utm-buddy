@@ -1,10 +1,18 @@
 import unittest
+from datetime import datetime
+from unittest.mock import patch
 
 from src.replies import say
 from src.service import answer_question
 
 
 class TestService(unittest.TestCase):
+    def setUp(self):
+        # Route answers follow the clock, so tests use a fixed Monday morning.
+        clock = patch("src.service.malaysia_now", return_value=datetime.fromisoformat("2026-12-28T08:25+08:00"))
+        clock.start()
+        self.addCleanup(clock.stop)
+
     def test_source_backed_faq_uses_the_shared_response_contract(self):
         result = answer_question("Who manages the campus shuttle service?")
         self.assertEqual(set(result), {

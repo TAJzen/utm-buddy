@@ -1,115 +1,147 @@
-# UTM Buddy — NLP & Understanding Prototype
+# UTM Buddy
 
-## P3 shared backend
+A chat helper for UTM students. Ask about buses, places, food and campus services.
 
-For the current results and team handoff, read [NLP completion review](docs/nlp-review.md) first.
+- **Team:** Group 6, SCSE3103 Cognitive Computing
+- **Shahtaj:** understanding questions and languages
+- **Tarin:** answers and storage
+- **Tanzid:** buses and walking routes
+- **Faysal:** the screen
+- **Last updated:** 28 December 2026
 
-No packages or model downloads are needed for the shared backend. Its runtime
-dependencies are documented in `requirements.txt`. Tests have passed on Python
-3.9.6 and 3.12; use Python 3.12 for the separate evaluation environment.
+## What the app can do
 
-Run the prepared questions, NLP fields and actual student replies:
+- Chat in English, Malay, Chinese and Indonesian
+- Understand short names and typos, like "CP", "KDSE" and "libary"
+- Answer campus questions and show the source
+- Check the time and tell you which bus to take
+- Tell you when to be at the stop and where to get off
+- Join buses and walking in one trip
+- Tell you when buses are on a break
+- Ask students for quicker ways
+- Use a student's tip only after it has been checked
+- Let staff upload Word or text files, then answer from them
+- Save questions it can't answer, so someone can answer them later
 
-```sh
-python3 -B -m src.demo
-python3 -B -m src.demo "Nak pergi library from KDSE"
-```
+## Try it
 
-The demo calls `src.service.answer_question`. Its handoff trace explicitly shows
-that no planner receives a request yet. The trace is for explaining integration;
-UI code should continue to call the service and display its normal answer fields.
+1. Install Python 3.
+2. Open this folder in the terminal.
+3. Run `python3 -B -m src.web`
+4. Open http://127.0.0.1:8765
 
-Run from the project folder with Python 3:
+## How the app works, step by step
 
-```sh
-python3 -B -m src.service "Who manages the campus shuttle service?"
-python3 -B -m src.service "Nak pergi library from KDSE"
-python3 -B -m unittest discover -s tests -v
-```
+How to read this:
 
-The chat UI can call `from src.service import answer_question` and use
-`answer_question(text, language="auto")`. The shared entry point runs the
-classifier from the Shahtaj branch and uses Tarin’s seed records for sourced
-directory answers. It returns the P2 fields for answers,
-clarifications and fallbacks. Treat a null `route` or `gap_task_id` as
-unavailable. The route planner, SQLite review and screen described below are
-connected. The optional local route and translation
-models are separate experiments documented in [the NLP handoff](docs/p3-nlp.md).
+- ✅ = built
+- ⬜ = still to do
+- The name in brackets is the person in charge.
+- **"First version by Shahtaj"** means Shahtaj built it with AI help. The person in charge still needs to check it.
 
-## Answers and trained classifier (28 December 2026)
+### 1. The student asks a question
 
-See it on screen: run `python3 -B -m src.web`, then open http://127.0.0.1:8765.
-It needs no installs. The chat is the main page. Team tools holds Student tips, Upload
-documents, Review and Progress.
+- ✅ Chat screen in UTM colours (Faysal, first version by Shahtaj)
+- ✅ Old chats are kept in the side menu (Faysal, first version by Shahtaj)
+- ⬜ Choose: keep this screen or use Streamlit (Faysal)
 
-- `src/routing.py`: Dijkstra route planner and next departures. Times come from the
-  timetables UTM Fleet posted on Facebook on 5 October 2026 (in force from 12 October).
-  Stops between the named ones come from its 2023 shuttle map. AI read both from
-  pictures, so a person should check `data/route_links.json`. It cannot tell when a
-  public holiday or semester break is on. The A to E links are the design example.
-  Walks were measured along OpenStreetMap paths (© OpenStreetMap contributors, ODbL)
-  at 4.5 km/h, so minutes are estimates. KDOJ, V01 and L51 were not on that map, so
-  they have buses but no walks. The planner joins walks and buses in one trip.
-- `src/trips.py`: plans a trip by the clock: waiting, riding, walking and breaks. Times
-  at stops between terminals are estimates, because UTM only prints terminal times.
-  A student described the KDSE and KTR stops and the short walk from N01 to N28
-  (`student_notes` in `data/route_links.json`). Those are not from UTM.
-- Student shortcuts: after a route answer the chat asks if the student knows a quicker
-  way. With walking minutes, an approved tip becomes a new link in the planner and can
-  join any trip. Without minutes, it is shown as advice on that one trip. Two student
-  checks and a moderator approval come first, and a moderator can take it down.
-- `src/documents.py`: staff can upload Word or text files. After moderator approval the
-  chat quotes the best matching passage. It does not rewrite or translate it, and it
-  cannot read PDF files. This feature is not in the design document yet.
-- `src/store.py`: SQLite storage in `var/utm_buddy.db` (not in Git) for unanswered
-  questions, tips, checks, approvals and history. It has two fields beyond the data
-  dictionary: `gaps.times_asked` and the link from a record to its tip and question.
-- The Review page uses demo profiles without a login. Keep it on your own computer.
-- The design document names Streamlit; this screen uses only the standard library.
-- Task list: `data/progress.json`.
+### 2. The app understands the question
 
-Try it in the terminal: `python3 -B -m src.chat`. Add `--real-only` to turn off sample answers.
+- ✅ Find the language (Shahtaj)
+- ✅ Fix typos and short names (Shahtaj)
+- ✅ Sort it: campus fact, place, route, food, or can't help (Shahtaj)
+- ✅ Ask back when something is missing, like "Where are you now?" (Shahtaj)
+- ⬜ Test with new questions from real students (Everyone)
 
-- `data/answers.json`: 61 answers. 53 have an official or operator source page, and 8 are
-  made-up samples with status `demo`. Demo replies start with "Demo answer" and
-  have no source. They are off unless the caller passes `demo_answers=True`.
-- `data/replies.json`: every answer and message in Malay, Mandarin and Indonesian.
-  AI drafted these translations; fluent speakers still need to review them. Tests
-  check that contacts, prices, times and block codes match the English answer.
-  Replies follow the question's language, or the `language` argument if set.
-  Use `language="en"` for the English original. Short Indonesian questions that
-  read the same in Malay get a Malay reply unless the student picks Indonesian.
-- `data/intent_training.csv`: 830 questions in English, Malay, Mandarin and
-  Indonesian. AI drafted most of them. Fluent reviewers still need to check them.
-- `src/intent_model.py`: standard-library logistic regression. Retrain with
-  `python3 -B -m src.intent_model`.
-- `tests/run_classifier_comparison.py`: old against new classifier. Results are in
-  `evidence/classifier_comparison.json`.
+### 3. The app finds the answer
 
-Limits: the four comparison sets were visible while the training questions were
-written. Questions close to a test question were removed, but these scores are
-not an independent test. On the 10-question English test the new score is 0.893.
-Ten questions are too few to claim the 0.80 target. `data/english_holdout_v2_review.csv` has not been scored.
-Its questions were also visible, so use fresh student questions for the final test.
+- ✅ First campus facts, test questions and source list (Tarin)
+- ✅ More answers, now 62 with sources (Tarin, first version by Shahtaj)
+- ⬜ Replace the 7 sample answers with real ones (Tarin)
 
-`docs/nlp-review.md` and the section below describe the earlier classifier.
+### 4. If it is a trip, the app plans the way
 
-## Overview & Honest Scope
-`src/understanding.py` implements the shared understanding function `understand(text, language="auto")` for the UTM Buddy prototype using **Python 3 standard library modules only** (`math`, `re`, `collections`, `typing`). It requires zero external packages, zero model downloads, and zero paid APIs.
+- ✅ Bus times from UTM Fleet (Tanzid, first version by Shahtaj)
+- ✅ Walking paths from the map (Tanzid, first version by Shahtaj)
+- ✅ Join buses and walking by the clock (Tanzid, first version by Shahtaj)
+- ⬜ Check the bus times against UTM's pictures (Tanzid)
+- ⬜ Try 12 real trips on campus (Tanzid)
+- ⬜ Add public holidays and semester breaks (Tanzid)
 
-- **Supported Evaluation Languages:** English (`en`), Malay (`ms`), Mandarin Chinese (`zh`), and Indonesian (`id`), plus manual language selection (`language="auto"|"en"|"ms"|"zh"|"id"`). It does **not** claim universal language support.
-- **Supported Intents:** `faq`, `place`, `route`, `food`, and `unsupported`.
-- **Fallback & Fixture Transparency:**
-  - Neural translation (`NLLB-200`), `fastText`, and `scikit-learn` are **not** used in this lightweight prototype. Instead, language detection uses script/keyword heuristics (`FALLBACK_HEURISTIC`), non-English queries use a small phrase dictionary (`FALLBACK_LEXICAL_BRIDGE`), and intent scoring uses pure-Python TF-IDF cosine similarity over labelled seed examples (`FIXTURE_TRAIN_SAMPLES`).
-  - Place aliases (`FIXTURE_PLACE_ALIASES`) and bus identifiers (`FIXTURE_BUS_ALIASES`) represent a small verified/fixture subset. Unrecognised campus locations return `null` IDs and set `clarification_needed: true` rather than inventing campus facts.
+### 5. The app replies in the student's language
 
-## Repository Layout
-```text
-utm-buddy/
-├── src/             # understanding, shared service, FAQ, demo, translation experiment
-├── tests/           # unit tests and separate evaluation scripts
-├── data/            # sourced knowledge and labelled questions
-├── evidence/        # measured outputs
-├── docs/            # handoff, findings and provenance
-└── requirements*.txt
-```
+- ✅ Replies in 4 languages (Shahtaj)
+- ⬜ Check 40 translated questions (Shahtaj)
+- ⬜ Fluent speakers check the translations (Everyone)
+
+### 6. Students teach the app
+
+- ✅ Save questions it can't answer (Tarin, first version by Shahtaj)
+- ✅ Ask students for quicker ways (Tanzid and Tarin, first version by Shahtaj)
+- ✅ Two students check a tip, then a moderator approves it (Tarin, first version by Shahtaj)
+- ✅ Approved shortcuts change the routes (Tanzid, first version by Shahtaj)
+
+### 7. Staff add documents
+
+- ✅ Upload Word and text files (Tarin, first version by Shahtaj)
+- ✅ Answer from approved files (Shahtaj)
+- ⬜ Read PDF files (Tarin)
+- ⬜ Agree to keep this feature (Everyone)
+
+### 8. Get ready to go live
+
+- ⬜ Add real logins (Faysal)
+- ⬜ Test with 4 to 6 students (Everyone)
+
+### 9. Hand it in
+
+- ✅ Put this version on GitHub (Shahtaj)
+- ⬜ Agree to use this version (Everyone)
+- ⬜ Update the project document (Everyone)
+- ⬜ Update the AI-use section (Everyone)
+
+## What each person still has to do
+
+- **Shahtaj**
+  - ⬜ Check 40 translated questions
+- **Tarin**
+  - ⬜ Replace the 7 sample answers
+  - ⬜ Add PDF reading
+  - ⬜ Check the storage, tips and uploads
+- **Tanzid**
+  - ⬜ Check the bus times
+  - ⬜ Try 12 real trips
+  - ⬜ Add holidays and semester breaks
+  - ⬜ Check the route planner
+- **Faysal**
+  - ⬜ Choose this screen or Streamlit
+  - ⬜ Add real logins
+  - ⬜ Check the chat screen
+- **Everyone**
+  - ⬜ Collect new questions from real students
+  - ⬜ Check the translations
+  - ⬜ Agree on this version and the upload feature
+  - ⬜ Test with 4 to 6 students
+  - ⬜ Update the project document and AI-use section
+
+## Keep this page up to date
+
+1. Finish a task.
+2. Change its ⬜ to ✅, in the steps and in your own list.
+3. If someone else built it, say so in the brackets.
+4. Change the "Last updated" date.
+5. Add your proof to [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
+
+## Good to know
+
+- Logins are pretend for now, so run it only on your own computer.
+- Times at stops along the way are estimates.
+- Sample answers are clearly marked.
+- AI helped write the code, answers and translations. People still need to check them.
+- Bus times: UTM Fleet, in force from 12 October 2026.
+- Walking paths: © OpenStreetMap contributors.
+
+## More details
+
+- [Technical notes](docs/technical-notes.md)
+- [Who did what, with proof](CONTRIBUTIONS.md)

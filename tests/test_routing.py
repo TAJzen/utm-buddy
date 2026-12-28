@@ -14,6 +14,12 @@ def journey(origin, destination, demo=False):
 
 
 class TestRouting(unittest.TestCase):
+    def setUp(self):
+        # Route answers follow the clock, so tests use a fixed Monday morning.
+        clock = patch("src.service.malaysia_now", return_value=datetime.fromisoformat("2026-12-28T08:00+08:00"))
+        clock.start()
+        self.addCleanup(clock.stop)
+
     def test_design_examples(self):
         self.assertEqual(journey("A", "D", demo=True), ("ok", ["walk", "BUS-01", "BUS-02"], 1))
         self.assertEqual(plan_route("A", "D", demo=True)["total_cost"], 18)

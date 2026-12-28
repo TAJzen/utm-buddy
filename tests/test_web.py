@@ -3,8 +3,10 @@ import http.client
 import json
 import threading
 import unittest
+from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from src.web import make_server
 
@@ -21,6 +23,12 @@ class TestWeb(unittest.TestCase):
         cls.server.shutdown()
         cls.server.server_close()
         cls.tmp.cleanup()
+
+    def setUp(self):
+        # Route answers follow the clock, so tests use a fixed Monday morning.
+        clock = patch("src.service.malaysia_now", return_value=datetime.fromisoformat("2026-12-28T08:00+08:00"))
+        clock.start()
+        self.addCleanup(clock.stop)
 
     def call(self, method, path, data=None, **headers):
         connection = http.client.HTTPConnection("127.0.0.1", self.server.server_port, timeout=5)
