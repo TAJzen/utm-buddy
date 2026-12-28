@@ -35,10 +35,10 @@ class TestFaq(unittest.TestCase):
                     result = FaqService(path).answer_question("Who manages the campus shuttle service?")
                     self.assertNotEqual(result["status"], "answered")
 
-    def test_invalid_input_and_language_limit(self):
+    def test_invalid_input_and_chosen_language(self):
         service = FaqService()
         for question in ("", "x" * 501, None):
             self.assertEqual(service.answer_question(question)["status"], "clarify")
         result = service.answer_question("Who manages the campus shuttle service?", "ms")
-        self.assertEqual(result["status"], "fallback")
-        self.assertEqual(result["reply_language"], "en")
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual(result["reply_language"], "ms")

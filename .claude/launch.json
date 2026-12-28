@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {"name": "utm-buddy", "runtimeExecutable": "python3", "runtimeArgs": ["-B", "-m", "src.web"], "port": 8765}
+  ]
+}

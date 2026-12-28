@@ -153,6 +153,8 @@ class TestUnderstanding(unittest.TestCase):
             ("KDSE to Arked Cengal by bus", "PLACE_KDSE", "PLACE_ARKED_CENGAL"),
             ("Arked Cengal is my starting point, main library is my destination",
              "PLACE_ARKED_CENGAL", "PLACE_PSZ"),
+            ("What is the bus between KTDI and Arked Meranti?", "PLACE_KTDI", "PLACE_ARKED_MERANTI"),
+            ("Which bus do I board at KTDI to reach Arked Cengal?", "PLACE_KTDI", "PLACE_ARKED_CENGAL"),
         )
         for question, origin, destination in cases:
             with self.subTest(question=question):
@@ -209,7 +211,7 @@ class TestUnderstanding(unittest.TestCase):
         self.assertIsNone(res["place_id"])
 
     def test_unknown_location(self) -> None:
-        res = understand("How do I go from Kolej Tun Hussein Onn to Stadium Azman Hashim?")
+        res = understand("How do I go from Kolej Tidak Wujud to Stadium Azman Hashim?")
         self.assertContract(res)
         self.assertIsNone(res["origin_id"])
         self.assertIsNone(res["destination_id"])
@@ -231,7 +233,7 @@ if __name__ == "__main__":
         ("Ambiguous", "Where is Arked?", "auto"),
         ("Unclear Input", "help me please ???", "auto"),
         ("Unsupported", "Check my semester exam grades and CGPA", "auto"),
-        ("Unknown Location", "How do I go from Kolej Tun Hussein Onn to Stadium Azman Hashim?", "auto"),
+        ("Unknown Location", "How do I go from Kolej Tidak Wujud to Stadium Azman Hashim?", "auto"),
     ]
     for label, text, lang in samples:
         t0 = time.perf_counter()

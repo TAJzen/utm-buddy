@@ -1,0 +1,1560 @@
+{
+ "terms": {
+  "lib": "psz|librar|perpustakaan|图书馆",
+  "hours": "open|clos|hours|what time|when|buka|tutup|pukul berapa|jam berapa|waktu operasi|几点|开门|关门|开放时间",
+  "where": "where|looking for|show me|point out|which building|locat|find|which (?:part|side|building|block|floor)|address|map(?![a-z])|di ?mana|lokasi|letak|alamat|在哪|哪里|哪栋|位置|地址",
+  "contact": "contact|phone|call(?![a-z])|number|email|e-mail|reach|hubungi|telefon|nombor|nomor|电话|联系|邮箱",
+  "pku": "pku|health cent|clinic|klinik|pusat kesihatan|pusat kesehatan|doctor|doktor|dokter|诊所|医务|保健中心|医生",
+  "bus": "shuttle|bus(?:es)?(?![a-z])|bas(?![a-z])|班车|巴士|校车",
+  "food": "food|bites?(?![a-z])|eat(?![a-z])|meal|lunch|dinner|breakfast|snack|cafe|cafeteria|restaurant|coffee|drink|menu|noodle|rice|stall|vegan|vegetarian|halal|makan|sarapan|kopi|kafe|kantin|吃|餐|早饭|午饭|晚饭|咖啡|美食|小吃|素食|清真",
+  "room": "study room|discussion room|carrel|group (?:study|work)|bilik (?:belajar|perbincangan)|ruang (?:belajar|diskusi)|自习室|讨论室|研讨室",
+  "college": "hostel|residential|college|accommodation|dorm|asrama|kolej|宿舍"
+ },
+ "records": [
+  {
+   "id": "LIB-HOURS",
+   "intent": "faq",
+   "title": "PSZ library opening hours",
+   "status": "official",
+   "language": "en",
+   "place_id": "PLACE_PSZ",
+   "answer": "The main library (PSZ) is open Monday to Friday, 8 am to 10 pm, and Saturday to Sunday, 8 am to 5 pm. It is closed on public holidays. Hours can change in semester breaks, so check the library page first.",
+   "source_url": "https://library.utm.my/contact-us/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "@lib",
+    "@hours"
+   ],
+   "exclude": "cafe|coffee|kopi|to the public|visitor|bus|shuttle",
+   "prefer": 0,
+   "questions": [
+    "When does PSZ open on weekdays?",
+    "What are the library's weekend hours?",
+    "How late does the library stay open?",
+    "PSZ buka pukul berapa pada hari biasa?",
+    "PSZ buka jam berapa pada hari kerja?",
+    "图书馆几点关门？"
+   ]
+  },
+  {
+   "id": "LIB-BORROW",
+   "intent": "faq",
+   "title": "Library loan limits",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "From the open shelves, undergraduates can borrow 10 books for 2 weeks. Postgraduates can borrow 20 books for 1 month.",
+   "source_url": "https://library.utm.my/loan-periods-fines/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "book|buku|书",
+    "borrow|loan|(?:di)?pinjam|借"
+   ],
+   "exclude": "visitor|pelawat|laptop|renew|extend|sambung|perbaharui|perpanjang|续借",
+   "prefer": 0,
+   "questions": [
+    "How many books can a student borrow?",
+    "What is the loan period for library books?",
+    "Berapa banyak buku yang boleh dipinjam oleh pelajar?",
+    "Berapa banyak buku yang bisa dipinjam mahasiswa?",
+    "学生可以借多少本书？"
+   ]
+  },
+  {
+   "id": "LIB-RENEW",
+   "intent": "faq",
+   "title": "Renewing library books",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "You can renew at a self-check machine or the Circulation Counter. If the book is not overdue yet, you can also renew online under My Account in the library catalogue.",
+   "source_url": "https://library.utm.my/spk/register/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "renew|extend|sambung|perbaharui|perpanjang|续借",
+    "book|loan|buku|书|续借"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "How do I renew a library book?",
+    "Can I extend my book loan online?",
+    "Macam mana nak perbaharui pinjaman buku?",
+    "怎么续借图书？"
+   ]
+  },
+  {
+   "id": "LIB-PRINT",
+   "intent": "faq",
+   "title": "Printing at the library",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "UTM Library does not offer printing or photocopying at the moment, so you will need a print shop elsewhere.",
+   "source_url": "https://library.utm.my/libfaq/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "print|photocop|cetak|fotokopi|打印|复印",
+    "@lib"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "Can I print my notes at the library?",
+    "How much does photocopying cost at PSZ?",
+    "Boleh cetak dokumen di perpustakaan?",
+    "图书馆可以打印吗？"
+   ]
+  },
+  {
+   "id": "LIB-DRINK",
+   "intent": "faq",
+   "title": "Food and drink in the library",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Only plain drinking water is allowed inside the library. For food and other drinks, use the Library Lounge at PSZ, where He & She Coffee is.",
+   "source_url": "https://library.utm.my/libfaq/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "@lib",
+    "bring|allow|inside|permitted|rule|bawa|dibenarkan|带|允许",
+    "food|drink|eat|coffee|water|snack|makan|minum|吃|喝|饮料|食物|水"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "Is eating allowed inside the library?",
+    "What are the food rules in PSZ?",
+    "Boleh bawa makanan ke dalam perpustakaan?",
+    "可以带饮料进图书馆吗？"
+   ]
+  },
+  {
+   "id": "LIB-VISITOR",
+   "intent": "faq",
+   "title": "Library visitors",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Yes. Visitors register with the staff at the entrance and wear a Visitor Card. Borrowing depends on membership, so ask the Circulation Counter about that.",
+   "source_url": "https://library.utm.my/libfaq/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "visitor|public|guest|outsider|pelawat|pengunjung|访客|校外",
+    "@lib"
+   ],
+   "exclude": "holiday|cuti",
+   "prefer": 0,
+   "questions": [
+    "Can a visitor enter the library?",
+    "Is the library open to the public?",
+    "Bolehkah pelawat masuk ke perpustakaan?",
+    "校外访客可以进图书馆吗？"
+   ]
+  },
+  {
+   "id": "LIB-ROOM",
+   "intent": "faq",
+   "title": "Library study rooms",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Library rooms are first come, first served, so they cannot be booked. Check what is free in the OCEAN catalogue, then go to the Circulation Counter. Carrel rooms fit one person. Discussion rooms need at least three people.",
+   "source_url": "https://library.utm.my/libfaq/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "@room"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "How do I get a study room?",
+    "What is the minimum group size for a discussion room?",
+    "Is there a carrel for one person at PSZ?",
+    "Macam mana nak guna bilik perbincangan?",
+    "怎么使用图书馆的讨论室？"
+   ]
+  },
+  {
+   "id": "LIB-FINE",
+   "intent": "faq",
+   "title": "Paying library fines",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "The library prefers payment through the UTMSmart app. You can also pay at the Circulation Counter.",
+   "source_url": "https://library.utm.my/libfaq/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "fine(?![a-z])|fines|overdue|denda|罚款|逾期",
+    "@lib|book|buku|书"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "Where do I pay an overdue library fine?",
+    "What happens if my library book is overdue?",
+    "Di mana nak bayar denda perpustakaan?",
+    "图书馆罚款在哪里交？"
+   ]
+  },
+  {
+   "id": "LIB-PLACE",
+   "intent": "place",
+   "title": "PSZ library location",
+   "status": "official",
+   "language": "en",
+   "place_id": "PLACE_PSZ",
+   "answer": "The main library is Perpustakaan Sultanah Zanariah (PSZ), UTM Johor Bahru, 81310 Johor. The Circulation Desk phone is 07-5333129.",
+   "source_url": "https://library.utm.my/contact-us/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "@lib",
+    "@where|@contact"
+   ],
+   "exclude": "@food|@hours",
+   "prefer": 0,
+   "questions": [
+    "Where is the main library?",
+    "What is the address of PSZ?",
+    "Di mana perpustakaan utama?",
+    "主图书馆在哪里？"
+   ]
+  },
+  {
+   "id": "WIFI",
+   "intent": "faq",
+   "title": "Campus Wi-Fi",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Connect to the campus Wi-Fi and sign in with your UTMID and password. It is for UTM students and staff. For problems, use UTMDX support at digital.utm.my/support.",
+   "source_url": "https://library.utm.my/libfaq/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "wi-? ?fi|internet|无线|网络|上网"
+   ],
+   "exclude": "visitor|guest|pelawat|访客",
+   "prefer": 0,
+   "questions": [
+    "How do I connect my laptop to campus Wi-Fi?",
+    "The campus internet is not working, who can help?",
+    "Macam mana nak sambungkan komputer riba ke Wi-Fi kampus?",
+    "Bagaimana cara menghubungkan laptop ke Wi-Fi kampus?",
+    "怎样连接校园 Wi-Fi？"
+   ]
+  },
+  {
+   "id": "SECURITY",
+   "intent": "faq",
+   "title": "UTM Security contact",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "UTM Security in Johor Bahru: 07-533 3013 or securityutm@utm.my. In an emergency, call 999.",
+   "source_url": "https://registrar.utm.my/direktori/keselamatan/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "security|guard|keselamatan|keamanan|保安|安保",
+    "@contact|emergency|report|office|@where"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "What is the phone number for campus security?",
+    "How do I reach the security office?",
+    "Berapa nombor telefon bahagian keselamatan?",
+    "怎么联系校园保安？"
+   ]
+  },
+  {
+   "id": "LOST",
+   "intent": "faq",
+   "title": "Lost property",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Go to the UTM Security office to make a lost-item report. They also advise making a police report. If you lost it on a shuttle, tell UTM Fleet too on 07-5531131.",
+   "source_url": "https://registrar.utm.my/security/perkhidmatan/aduan-keselamatan/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "lost|(?:lose|left|leave|leaving) (?:my|a)|missing|hilang|tertinggal|ketinggalan|丢|遗失|落在",
+    "item|bag|wallet|phone|laptop|property|key|card|umbrella|barang|beg|dompet|telefon|tas(?![a-z])|kunci|包|手机|东西|钥匙"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "I lost my wallet on campus, what should I do?",
+    "Who do I contact if my bag went missing on the bus?",
+    "Dompet saya hilang di kampus, nak lapor di mana?",
+    "我的手机丢了，应该找谁？"
+   ]
+  },
+  {
+   "id": "COUNSEL",
+   "intent": "faq",
+   "title": "Counselling Centre",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Book online on the UTM Counselling Centre page, or email pkk@utm.my. The centre is open Monday to Friday, 8:30 am to 4 pm. If you are in danger right now, call 999.",
+   "source_url": "https://studentaffairs.utm.my/counsellingcentre/online-systems/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "counsel|kaunsel|konsel|mental health|stress|心理|辅导"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "How do I book a counselling session?",
+    "Who can I talk to about stress?",
+    "Macam mana nak buat temu janji kaunseling?",
+    "Bagaimana cara membuat janji konseling?",
+    "怎么预约心理辅导？"
+   ]
+  },
+  {
+   "id": "PKU-HOURS",
+   "intent": "faq",
+   "title": "Health Centre hours",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "In academic weeks, the Health Centre (PKU) opens Monday to Thursday 8 am to 1 pm and 2 to 10 pm, Friday 8 am to 12:15 pm and 2:45 to 10 pm, and Saturday to Sunday 8:30 am to 12:30 pm. In semester breaks, weekdays end at 5 pm. It is closed on public holidays.",
+   "source_url": "https://studentaffairs.utm.my/healthcentre/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "@pku",
+    "@hours"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "What time does the clinic open?",
+    "Is the health centre open at weekends?",
+    "Klinik PKU buka pukul berapa?",
+    "Klinik kampus tutup jam berapa?",
+    "校医务室几点开门？"
+   ]
+  },
+  {
+   "id": "PKU-VISIT",
+   "intent": "faq",
+   "title": "Visiting the Health Centre",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Bring your matric card or other ID to the Health Centre (PKU). Registration closes 30 minutes before lunch and closing time, or earlier on busy days.",
+   "source_url": "https://studentaffairs.utm.my/healthcentre/faqs-2/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "@pku",
+    "bring|need|appointment|register|document|bawa|temu janji|perlu|带什么|预约"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "What should I bring to the clinic?",
+    "Do I need an appointment at the University Health Centre?",
+    "Perlu buat temu janji di klinik PKU?",
+    "去诊所需要预约吗？"
+   ]
+  },
+  {
+   "id": "PKU-CONTACT",
+   "intent": "faq",
+   "title": "Health Centre phone",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Health Centre (PKU) counter: 07-533 3398. PKU emergency line: 07-533 3399. In a life-threatening emergency, call 999.",
+   "source_url": "https://studentaffairs.utm.my/healthcentre/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "@pku|ambulan|救护车|medical emergency",
+    "@contact|emergency|ambulan|kecemasan|紧急|救护车"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "What is the clinic's emergency number?",
+    "How do I call the health centre?",
+    "Nombor kecemasan PKU berapa?",
+    "校医务室的电话是多少？"
+   ]
+  },
+  {
+   "id": "PKU-PLACE",
+   "intent": "place",
+   "title": "Health Centre location",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "The University Health Centre is called PKU and is on the Johor Bahru campus. Its official map is at map.pku.utm.my.",
+   "source_url": "https://studentaffairs.utm.my/healthcentre/faqs-2/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "@pku",
+    "@where"
+   ],
+   "exclude": "@hours|@contact",
+   "prefer": 0,
+   "questions": [
+    "Where is the campus clinic?",
+    "How do I find PKU on the map?",
+    "Di mana klinik kampus?",
+    "校医务室在哪里？"
+   ]
+  },
+  {
+   "id": "ACCESS",
+   "intent": "faq",
+   "title": "Disability support",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "UTM offers wheelchair-accessible transport, and PKU lends wheelchairs and walking canes. Contact the support unit at bkkthep@utm.my or 07-553 0185.",
+   "source_url": "https://www.utm.my/disability/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "disab|wheelchair|accessib|oku(?![a-z])|kerusi roda|kursi roda|轮椅|残障|无障碍"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "Is there transport for wheelchair users?",
+    "Who helps students with disabilities?",
+    "Ada pengangkutan untuk pelajar OKU?",
+    "有轮椅可以借吗？"
+   ]
+  },
+  {
+   "id": "REPORT",
+   "intent": "faq",
+   "title": "Reporting damage",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Tell the staff at your faculty or college. They report building and facility damage through UTM's eCS system. Give the exact place and what is broken.",
+   "source_url": "https://utm.spab.gov.my/eApps/system/index.do?aplCode=en",
+   "checked_at": "2026-12-28",
+   "match": [
+    "broken|damage|fault|leak|not working|repair|rosak|rusak|bocor|坏了|漏水|报修",
+    "light|lamp|door|lift|elevator|toilet|pipe|fan|air ?con|facilit|building|room|path|lampu|pintu|tandas|paip|kipas|灯|门|电梯|厕所|空调|风扇|设施"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "The lift in my block is broken, who fixes it?",
+    "How do I report a leaking pipe in my hostel?",
+    "Lampu bilik saya rosak, nak lapor kepada siapa?",
+    "宿舍的灯坏了怎么报修？"
+   ]
+  },
+  {
+   "id": "BUS-TIMES",
+   "intent": "faq",
+   "title": "Shuttle timetable",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "On weekdays, shuttles run from 7:00 to 23:00, with gaps. On weekends, only Bus E runs, from 7:30 to 18:30. There are no buses on public holidays or in semester breaks. Tell me your trip and I'll find the next bus.",
+   "source_url": "https://www.facebook.com/Utmfleet/photos",
+   "checked_at": "2026-12-28",
+   "match": [
+    "@bus",
+    "timetable|schedule|time|when|first|last|start|late|jadual|jadwal|pukul|jam(?![a-z])|时刻|几点|时间|next|how often|frequen|every|berikut|seterusnya|下一班|多久|末班|首班|terakhir|pertama|sunday|saturday|weekend|holiday|sabtu|ahad|minggu|akhir pekan|cuti|周末|假期"
+   ],
+   "exclude": "arriv",
+   "prefer": 0,
+   "questions": [
+    "Where can I see the bus timetable?",
+    "Is there a shuttle map and schedule?",
+    "Jadual bas kampus ada di mana?",
+    "校园班车时刻表在哪里？"
+   ]
+  },
+  {
+   "id": "BUS-CONTACT",
+   "intent": "faq",
+   "title": "UTM Fleet contact",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Contact UTM Fleet, the unit that runs the campus shuttle, on 07-5531131.",
+   "source_url": "https://dvcdev.utm.my/utm-fleet/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "@bus|fleet",
+    "contact|phone|call|complain|feedback|report|hubungi|telefon|aduan|投诉|联系|反馈"
+   ],
+   "exclude": "lost|hilang|丢",
+   "prefer": 0,
+   "questions": [
+    "How do I complain about a bus driver?",
+    "What is the UTM Fleet phone number?",
+    "Macam mana nak buat aduan tentang bas kampus?",
+    "怎么投诉校车？"
+   ]
+  },
+  {
+   "id": "STICKER",
+   "intent": "faq",
+   "title": "Vehicle stickers",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "All vehicles on campus must be registered with UTM Security and show a sticker. The Security page lists the sticker at RM2.",
+   "source_url": "https://registrar.utm.my/security/perkhidmatan/pelekat-kenderaan/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "sticker|pelekat|stiker|register (?:my|a) (?:car|motor|vehicle|bike)|permit|贴纸|停车证",
+    "car(?![a-z])|vehicle|motor|parking|park(?![a-z])|kereta|kenderaan|mobil|sticker|pelekat|车"
+   ],
+   "exclude": "visitor|pelawat|访客",
+   "prefer": 0,
+   "questions": [
+    "How do I get a vehicle sticker for my motorcycle?",
+    "Do I need to register my car on campus?",
+    "Macam mana nak dapatkan pelekat kenderaan?",
+    "怎么办理车辆贴纸？"
+   ]
+  },
+  {
+   "id": "COL-KRP",
+   "intent": "place",
+   "title": "Kolej Rahman Putra",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Kolej Rahman Putra (KRP) has its office at Block G01, UTM Johor Bahru. Email: krp@utm.my. The official college page has a map link.",
+   "source_url": "https://dvcdev.utm.my/hospitality/9176-2/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "krp|rahman putra",
+    "@where|@contact|office"
+   ],
+   "exclude": "@food|parking|parkir|@bus",
+   "prefer": 0,
+   "questions": [
+    "Where is the Kolej Rahman Putra office?",
+    "Which block is KRP in?",
+    "Di mana pejabat Kolej Rahman Putra?"
+   ]
+  },
+  {
+   "id": "COL-KTF",
+   "intent": "place",
+   "title": "Kolej Tun Fatimah",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Kolej Tun Fatimah (KTF) has its office at Block H01, UTM Johor Bahru. Email: ktf@utm.my. The official college page has a map link.",
+   "source_url": "https://dvcdev.utm.my/hospitality/9176-2/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "ktf|tun fatimah",
+    "@where|@contact|office"
+   ],
+   "exclude": "@food|parking|parkir|@bus",
+   "prefer": 0,
+   "questions": [
+    "Where is the Kolej Tun Fatimah office?",
+    "Which block is KTF in?",
+    "Di mana pejabat Kolej Tun Fatimah?"
+   ]
+  },
+  {
+   "id": "COL-KTR",
+   "intent": "place",
+   "title": "Kolej Tun Razak",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Kolej Tun Razak (KTR) has its office at Block K01, UTM Johor Bahru. Email: ktr@utm.my. The official college page has a map link.",
+   "source_url": "https://dvcdev.utm.my/hospitality/9176-2/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "ktr|tun razak",
+    "@where|@contact|office"
+   ],
+   "exclude": "@food|parking|parkir|@bus",
+   "prefer": 0,
+   "questions": [
+    "Where is the Kolej Tun Razak office?",
+    "Which block is KTR in?",
+    "Di mana pejabat Kolej Tun Razak?"
+   ]
+  },
+  {
+   "id": "COL-KTHO",
+   "intent": "place",
+   "title": "Kolej Tun Hussein Onn",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Kolej Tun Hussein Onn (KTHO) has its office at Block L01, UTM Johor Bahru. Email: ktho@utm.my. The official college page has a map link.",
+   "source_url": "https://dvcdev.utm.my/hospitality/9176-2/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "ktho|hussein onn",
+    "@where|@contact|office"
+   ],
+   "exclude": "@food|parking|parkir|@bus",
+   "prefer": 0,
+   "questions": [
+    "Where is the Kolej Tun Hussein Onn office?",
+    "Which block is KTHO in?",
+    "Di mana pejabat Kolej Tun Hussein Onn?"
+   ]
+  },
+  {
+   "id": "COL-KTDI",
+   "intent": "place",
+   "title": "Kolej Tun Dr. Ismail",
+   "status": "official",
+   "language": "en",
+   "place_id": "PLACE_KTDI",
+   "answer": "Kolej Tun Dr. Ismail (KTDI) has its office at Block M01, UTM Johor Bahru. Email: ktdi@utm.my. The official college page has a map link.",
+   "source_url": "https://dvcdev.utm.my/hospitality/9176-2/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "ktdi|tun dr\\.? ismail",
+    "@where|@contact|office"
+   ],
+   "exclude": "@food|parking|parkir|@bus",
+   "prefer": 0,
+   "questions": [
+    "Where is the Kolej Tun Dr. Ismail office?",
+    "Which block is KTDI in?",
+    "Di mana pejabat Kolej Tun Dr. Ismail?"
+   ]
+  },
+  {
+   "id": "COL-KTC",
+   "intent": "place",
+   "title": "Kolej Tuanku Canselor",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Kolej Tuanku Canselor (KTC) has its office at Block S01, UTM Johor Bahru. Email: ktc@utm.my. The official college page has a map link.",
+   "source_url": "https://dvcdev.utm.my/hospitality/9176-2/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "ktc|tuanku canselor",
+    "@where|@contact|office"
+   ],
+   "exclude": "@food|parking|parkir|@bus",
+   "prefer": 0,
+   "questions": [
+    "Where is the Kolej Tuanku Canselor office?",
+    "Which block is KTC in?",
+    "Di mana pejabat Kolej Tuanku Canselor?"
+   ]
+  },
+  {
+   "id": "COL-KP",
+   "intent": "place",
+   "title": "Kolej Perdana",
+   "status": "official",
+   "language": "en",
+   "place_id": "PLACE_KP",
+   "answer": "Kolej Perdana (KP) has its office at Block U01, UTM Johor Bahru. Email: pejabatkolejperdana@utm.my. The official college page has a map link.",
+   "source_url": "https://dvcdev.utm.my/hospitality/9176-2/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "kp(?![a-z])|kolej perdana",
+    "@where|@contact|office"
+   ],
+   "exclude": "@food|parking|parkir|@bus",
+   "prefer": 0,
+   "questions": [
+    "Where is the Kolej Perdana office?",
+    "Which block is KP in?",
+    "Di mana pejabat Kolej Perdana?"
+   ]
+  },
+  {
+   "id": "COL-K910",
+   "intent": "place",
+   "title": "Kolej 9 and 10",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Kolej 9 and 10 (K9&10) has its office at Block UA1, UTM Johor Bahru. Email: kolej910@utm.my. The official college page has a map link.",
+   "source_url": "https://dvcdev.utm.my/hospitality/9176-2/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "k9|k10|kolej (?:9|10)|college (?:9|10)",
+    "@where|@contact|office"
+   ],
+   "exclude": "@food|parking|parkir|@bus",
+   "prefer": 0,
+   "questions": [
+    "Where is the Kolej 9 and 10 office?",
+    "Di mana pejabat Kolej 9 and 10?"
+   ]
+  },
+  {
+   "id": "COL-KDSE",
+   "intent": "place",
+   "title": "Kolej Datin Seri Endon",
+   "status": "official",
+   "language": "en",
+   "place_id": "PLACE_KDSE",
+   "answer": "Kolej Datin Seri Endon (KDSE) has its office at Block W1, UTM Johor Bahru. Email: kdse@utm.my. The official college page has a map link.",
+   "source_url": "https://dvcdev.utm.my/hospitality/9176-2/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "kdse|datin seri endon",
+    "@where|@contact|office"
+   ],
+   "exclude": "@food|parking|parkir|@bus",
+   "prefer": 0,
+   "questions": [
+    "Where is the Kolej Datin Seri Endon office?",
+    "Which block is KDSE in?",
+    "Di mana pejabat Kolej Datin Seri Endon?"
+   ]
+  },
+  {
+   "id": "COL-KDOJ",
+   "intent": "place",
+   "title": "Kolej Dato' Onn Jaafar",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Kolej Dato' Onn Jaafar (KDOJ) has its office at Block XC1, UTM Johor Bahru. Email: kdoj@utm.my. The official college page has a map link.",
+   "source_url": "https://dvcdev.utm.my/hospitality/9176-2/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "kdoj|onn jaafar",
+    "@where|@contact|office"
+   ],
+   "exclude": "@food|parking|parkir|@bus",
+   "prefer": 0,
+   "questions": [
+    "Where is the Kolej Dato' Onn Jaafar office?",
+    "Which block is KDOJ in?",
+    "Di mana pejabat Kolej Dato' Onn Jaafar?"
+   ]
+  },
+  {
+   "id": "FC-PLACE",
+   "intent": "place",
+   "title": "Faculty of Computing",
+   "status": "official",
+   "language": "en",
+   "place_id": "PLACE_FC",
+   "answer": "The Faculty of Computing is on the Johor Bahru campus. Its page has a map. Phone 07-5537893 or email computing@utm.my.",
+   "source_url": "https://comp.utm.my/contact-us/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "(?:fc|n28a)(?![a-z0-9])|faculty of computing|fakulti komputeran|计算机学院",
+    "@where|@contact"
+   ],
+   "exclude": "@food|parking|parkir|@bus|停车",
+   "prefer": 0,
+   "questions": [
+    "Where is the Faculty of Computing?",
+    "Fakulti Komputeran di mana?",
+    "计算机学院在哪里？"
+   ]
+  },
+  {
+   "id": "INTL-PLACE",
+   "intent": "place",
+   "title": "UTM International",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "UTM International (UTM-i) in Johor Bahru is at Block S19. Email international@utm.my.",
+   "source_url": "https://international.utm.my/contact-us/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "international|antarabangsa|internasional|国际|utm-? ?i(?![a-z])",
+    "office|student|@where|@contact|pejabat|kantor|办公室"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "Which building is the international student office in?",
+    "How do I email the international office?",
+    "Pejabat antarabangsa di blok mana?",
+    "国际学生办公室在哪栋楼？",
+    "Where is UTMi?"
+   ]
+  },
+  {
+   "id": "HEPA",
+   "intent": "place",
+   "title": "Student Affairs (HEPA)",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Student Affairs (HEPA) is on levels 2 and 3 of the Student Union Building. Phone 07-553 0492 or email helpdesk.hep@utm.my.",
+   "source_url": "https://studentaffairs.utm.my/freshies/before-you-arrive/useful-contact/johor-bahru/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "student affairs|hepa?(?![a-z])|hal ehwal pelajar|kemahasiswaan|学生事务"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "What building is HEPA in?",
+    "How do I contact student affairs?",
+    "Pejabat Hal Ehwal Pelajar di mana?",
+    "学生事务处在哪里？"
+   ]
+  },
+  {
+   "id": "MOSQUE",
+   "intent": "place",
+   "title": "Campus mosque",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "The campus mosque is Masjid Sultan Ismail. UTM describes it as the focal point of the Skudai campus. For prayer times, check with the mosque.",
+   "source_url": "https://sustainable.utm.my/the/11-2-1/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "mosque|masjid|清真寺|pray|solat|salat|祈祷|礼拜",
+    "@where|name|called"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "Where is the university mosque?",
+    "Masjid kampus di mana?",
+    "校园清真寺在哪里？"
+   ]
+  },
+  {
+   "id": "SPORT-HALL",
+   "intent": "place",
+   "title": "Sports halls",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "UTM has more than one sports hall. Sports Hall 2 is listed under Kolej Tun Fatimah. The sports office can direct you: 07-553 6879.",
+   "source_url": "https://studentaffairs.utm.my/sports/facilities/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "sports? hall|dewan sukan|gedung olahraga|体育馆",
+    "@where"
+   ],
+   "exclude": "@food",
+   "prefer": 0,
+   "questions": [
+    "Where is the sports hall?",
+    "Dewan sukan di mana?",
+    "体育馆在哪里？"
+   ]
+  },
+  {
+   "id": "SPORT-HOURS",
+   "intent": "faq",
+   "title": "Sports facilities",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "UTM sports facilities are first come, first served. They open Monday to Friday 8:30 am to 7 pm and 8 to 10 pm, and Saturday to Sunday 8:30 am to 7 pm.",
+   "source_url": "https://studentaffairs.utm.my/sports/facilities/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "badminton|tennis|futsal|court|sports?(?![a-z])|gym|gelanggang|sukan|lapangan(?! terbang)|球场|网球|羽毛球|运动",
+    "@hours|book|reserve|use|tempah|pesan|预订|使用"
+   ],
+   "exclude": "for me",
+   "prefer": 0,
+   "questions": [
+    "When are the tennis courts open?",
+    "How do I use the badminton court?",
+    "Gelanggang futsal buka pukul berapa?",
+    "怎么使用网球场？"
+   ]
+  },
+  {
+   "id": "PARCEL",
+   "intent": "faq",
+   "title": "Parcel centre",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "One Stop Parcel Centre is at Block G01, Kolej Rahman Putra. Its page lists Monday to Friday, 10 am to 1 pm and 2 to 5 pm. The page is old, so check your courier message first.",
+   "source_url": "https://onestop.myinfusion.com/parcel",
+   "checked_at": "2026-12-28",
+   "match": [
+    "parcel|package|courier|post office|bungkusan|paket|pos laju|包裹|快递|邮局"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "Where do I collect my parcel?",
+    "What time does the parcel centre open?",
+    "Nak ambil bungkusan di mana?",
+    "Di mana saya bisa mengambil paket?",
+    "在哪里取快递？"
+   ]
+  },
+  {
+   "id": "CALENDAR",
+   "intent": "faq",
+   "title": "Academic calendar",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "UTM has published the official academic calendar circular for 2026/2027. Open the source link and check the dates for your programme.",
+   "source_url": "https://dvcai.utm.my/wp-content/uploads/2026/05/PEKELILING_AKADEMIK_BIL_6_KALENDAR_AKADEMIK_20262027_signed.pdf",
+   "checked_at": "2026-12-28",
+   "match": [
+    "semester (?:dates?|start|begin|end)|academic calendar|when (?:is|does|do) .*semester|semester break|kalendar akademik|kalender akademik|cuti semester|校历|学期"
+   ],
+   "exclude": "@lib|@pku|@bus|register|daftar|注册",
+   "prefer": 0,
+   "questions": [
+    "When does the semester start?",
+    "Where is the academic calendar?",
+    "Kalendar akademik ada di mana?",
+    "新学期什么时候开始？"
+   ]
+  },
+  {
+   "id": "HOSTEL-APPLY",
+   "intent": "faq",
+   "title": "Applying for a college room",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Senior students apply through UTMHostel within the set period. New local undergraduates are placed for you. Postgraduates and international students email asrama@utm.my.",
+   "source_url": "https://dvcdev.utm.my/hospitality/9176-2/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "@college",
+    "apply|application|get a|mohon|permohonan|daftar asrama|申请"
+   ],
+   "exclude": "for me",
+   "prefer": 0,
+   "questions": [
+    "How do I apply for a hostel room?",
+    "Can postgraduates apply for campus accommodation?",
+    "Macam mana nak mohon asrama?",
+    "怎么申请宿舍？"
+   ]
+  },
+  {
+   "id": "HOSTEL-FEES",
+   "intent": "faq",
+   "title": "College fees",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "College fees are charged to your student portal, and you can pay any time after the charge appears. Rates are in the Residential College Rate Schedule.",
+   "source_url": "https://dvcdev.utm.my/hospitality/9176-2/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "@college",
+    "fee|cost|price|rent|how much|pay|yuran|bayaran|harga|biaya|费|多少钱"
+   ],
+   "exclude": "parking|parkir|for me|my fees|@food|停车|帮我",
+   "prefer": 0,
+   "questions": [
+    "How much is a hostel room per semester?",
+    "How are college fees charged?",
+    "Berapa yuran asrama satu semester?",
+    "宿舍费多少钱？"
+   ]
+  },
+  {
+   "id": "AIRPORT",
+   "intent": "faq",
+   "title": "Airport and taxi",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "UTM lists a taxi from Senai Airport at about RM50, and from the city centre at about RM35. New students can also ask for a free pickup before registration week. Prices may have changed.",
+   "source_url": "https://studentaffairs.utm.my/freshies/before-you-arrive/useful-contact/johor-bahru/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "airport|taxi|senai|lapangan terbang|bandara|teksi|taksi|机场|出租车"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "How do I get to UTM from the airport?",
+    "How much is a taxi from Senai to campus?",
+    "Berapa tambang teksi dari Senai ke UTM?",
+    "从机场到学校打车多少钱？"
+   ]
+  },
+  {
+   "id": "BURSARY",
+   "intent": "faq",
+   "title": "Student finance contact",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "For fee questions, contact the Bursary Student Financial Unit: 07-5333597 or bendahari-ukp@utm.my.",
+   "source_url": "https://studentaffairs.utm.my/freshies/before-you-arrive/useful-contact/johor-bahru/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "bursary|bendahari|financial unit|(?:tuition|yuran).*(?:contact|who|question|siapa)|(?:contact|who|question|siapa).*(?:tuition|yuran)|财务"
+   ],
+   "exclude": "for me",
+   "prefer": 0,
+   "questions": [
+    "Who can answer questions about tuition fees?",
+    "What is the bursary's email?",
+    "Siapa boleh jawab soalan tentang yuran?"
+   ]
+  },
+  {
+   "id": "MATRIC",
+   "intent": "faq",
+   "title": "Matric card",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "For matric card help, contact the Department of Registry: 07-5333419 or identitycard@utm.my.",
+   "source_url": "https://studentaffairs.utm.my/freshies/before-you-arrive/useful-contact/johor-bahru/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "matric card|student (?:id )?card|kad matrik|kartu mahasiswa|学生证"
+   ],
+   "exclude": "@lib",
+   "prefer": 0,
+   "questions": [
+    "My matric card is damaged, how do I replace it?",
+    "Who issues the student ID card?",
+    "Kad matrik saya rosak, nak ganti di mana?",
+    "学生证怎么补办？"
+   ]
+  },
+  {
+   "id": "ARKED",
+   "intent": "place",
+   "title": "Campus arkeds",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "UTM lists five arkeds (food courts): Meranti, Lestari, Cengal, Angkasa and Kolej Datin Seri Endon. The page does not give block numbers.",
+   "source_url": "https://dvcdev.utm.my/commercial/arked-kafeteria-kiosk/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "arked|arkid|meranti|cengal|food court|medan selera|美食广场",
+    "@where|list|how many|name"
+   ],
+   "exclude": "eat|lunch|dinner|breakfast|meal|halal|veg|makan|parking|parkir|餐|吃|停车",
+   "prefer": 0,
+   "questions": [
+    "Where are the campus food courts?",
+    "How many arkeds does UTM have?",
+    "Arked Lestari terletak di mana?",
+    "校园美食广场在哪里？"
+   ]
+  },
+  {
+   "id": "FOOD-CHEAP",
+   "intent": "food",
+   "title": "Budget meals",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Look for Menu Siswa Rahmah. Selected campus cafeterias sell these meal sets for RM5 or less. Ask the cafeteria if it is available today.",
+   "source_url": "https://registrar.utm.my/governan/nopoverty/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "cheap|budget|affordable|under rm|less than rm|rm ?[1-9]|murah|bajet|便宜|实惠",
+    "@food"
+   ],
+   "exclude": "vegan|vegetarian|halal|allerg|gluten|arked|meranti|cengal|素|清真",
+   "prefer": 0,
+   "questions": [
+    "Where can I find cheap meals on campus?",
+    "Any lunch under RM6?",
+    "Makan murah di kampus di mana?",
+    "Di mana makan siang murah di kampus?",
+    "校园里哪里吃饭便宜？"
+   ]
+  },
+  {
+   "id": "FOOD-PSZ",
+   "intent": "food",
+   "title": "Cafe at the library",
+   "status": "official",
+   "language": "en",
+   "place_id": "PLACE_PSZ",
+   "answer": "He & She Coffee is in the Library Lounge at PSZ. I don't have its menu or prices.",
+   "source_url": "https://library.utm.my/libfaq/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "@food",
+    "@lib"
+   ],
+   "exclude": "price|halal|vegan|vegetarian|allerg|gluten|dairy|素|清真",
+   "prefer": 0,
+   "questions": [
+    "Is there a cafe in the library?",
+    "Where can I get coffee near the main library?",
+    "Di mana boleh dapat kopi dekat perpustakaan utama?",
+    "主图书馆附近哪里可以买咖啡？"
+   ]
+  },
+  {
+   "id": "FOOD-KTDI",
+   "intent": "food",
+   "title": "Cafeteria at KTDI",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "UTM lists Kafeteria Anati Food at Kolej Tun Dr. Ismail. I don't have its menu, prices or opening hours. Ask there about halal, vegetarian or allergy needs.",
+   "source_url": "https://dvcdev.utm.my/commercial/arked-kafeteria-kiosk/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "@food",
+    "ktdi|tun dr\\.? ismail"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "Where can I eat at Kolej Tun Dr. Ismail?",
+    "Ada tempat makan di KTDI?"
+   ]
+  },
+  {
+   "id": "FOOD-KTF",
+   "intent": "food",
+   "title": "Cafeteria at KTF",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "UTM lists Kafeteria Hot Meal Bar at Kolej Tun Fatimah. I don't have its menu, prices or opening hours. Ask there about halal, vegetarian or allergy needs.",
+   "source_url": "https://dvcdev.utm.my/commercial/arked-kafeteria-kiosk/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "@food",
+    "ktf|tun fatimah"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "Where can I eat at Kolej Tun Fatimah?",
+    "Ada tempat makan di KTF?"
+   ]
+  },
+  {
+   "id": "FOOD-KTR",
+   "intent": "food",
+   "title": "Cafeteria at KTR",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "UTM lists Kafeteria Rafi at Kolej Tun Razak. I don't have its menu, prices or opening hours. Ask there about halal, vegetarian or allergy needs.",
+   "source_url": "https://dvcdev.utm.my/commercial/arked-kafeteria-kiosk/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "@food",
+    "ktr|tun razak"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "Where can I eat at Kolej Tun Razak?",
+    "Ada tempat makan di KTR?"
+   ]
+  },
+  {
+   "id": "FOOD-KTHO",
+   "intent": "food",
+   "title": "Cafeteria at KTHO",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "UTM lists Kafeteria Mak Cik Kantin at Kolej Tun Hussein Onn. I don't have its menu, prices or opening hours. Ask there about halal, vegetarian or allergy needs.",
+   "source_url": "https://dvcdev.utm.my/commercial/arked-kafeteria-kiosk/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "@food",
+    "ktho|hussein onn"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "Where can I eat at Kolej Tun Hussein Onn?",
+    "Ada tempat makan di KTHO?"
+   ]
+  },
+  {
+   "id": "FOOD-KDOJ",
+   "intent": "food",
+   "title": "Cafeteria at KDOJ",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "UTM lists J Tawan Selatan at Kolej Dato' Onn Jaafar. I don't have its menu, prices or opening hours. Ask there about halal, vegetarian or allergy needs.",
+   "source_url": "https://dvcdev.utm.my/commercial/arked-kafeteria-kiosk/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "@food",
+    "kdoj|onn jaafar"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "Where can I eat at Kolej Dato' Onn Jaafar?",
+    "Ada tempat makan di KDOJ?"
+   ]
+  },
+  {
+   "id": "DEMO-FOOD-MERANTI",
+   "intent": "food",
+   "title": "Sample menu: Arked Meranti",
+   "status": "demo",
+   "language": "en",
+   "place_id": "PLACE_ARKED_MERANTI",
+   "answer": "At Arked Meranti: nasi campur RM7, mee goreng RM6 and teh tarik RM2. Open 8 am to 9 pm. Ask the stall about halal, vegetarian, vegan or allergy needs.",
+   "source_url": null,
+   "checked_at": null,
+   "match": [
+    "@food",
+    "meranti"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "What can I eat at Arked Meranti?",
+    "Ada makanan di Arked Meranti?"
+   ]
+  },
+  {
+   "id": "DEMO-FOOD-CENGAL",
+   "intent": "food",
+   "title": "Sample menu: Arked Cengal",
+   "status": "demo",
+   "language": "en",
+   "place_id": "PLACE_ARKED_CENGAL",
+   "answer": "At Arked Cengal: chicken rice RM7, noodle soup RM6 and iced lemon tea RM2. Open 8 am to 9 pm. Ask the stall about halal, vegetarian, vegan or allergy needs.",
+   "source_url": null,
+   "checked_at": null,
+   "match": [
+    "@food",
+    "cengal"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "What can I eat at Arked Cengal?",
+    "Ada makanan di Arked Cengal?"
+   ]
+  },
+  {
+   "id": "DEMO-FOOD-KDSE",
+   "intent": "food",
+   "title": "Sample menu: the KDSE arked",
+   "status": "demo",
+   "language": "en",
+   "place_id": "PLACE_KDSE",
+   "answer": "At the KDSE arked: nasi lemak RM4, roti canai RM2 and fried rice RM7. Open 8 am to 9 pm. Ask the stall about halal, vegetarian, vegan or allergy needs.",
+   "source_url": null,
+   "checked_at": null,
+   "match": [
+    "@food",
+    "kdse|datin seri endon"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "What can I eat at KDSE arked?",
+    "Ada makanan di KDSE arked?"
+   ]
+  },
+  {
+   "id": "DEMO-FOOD-FC",
+   "intent": "food",
+   "title": "Sample menu: the cafe near the Faculty of Computing",
+   "status": "demo",
+   "language": "en",
+   "place_id": "PLACE_FC",
+   "answer": "At the cafe near the Faculty of Computing: sandwiches RM5, curry puffs RM2 and coffee RM4. Open 8 am to 9 pm. Ask the stall about halal, vegetarian, vegan or allergy needs.",
+   "source_url": null,
+   "checked_at": null,
+   "match": [
+    "@food",
+    "n28|(?:^|[^a-z])fc(?![a-z])|faculty of computing|fakulti komputeran|计算机学院"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "What can I eat near the Faculty of Computing?",
+    "计算机学院附近有什么吃的？"
+   ]
+  },
+  {
+   "id": "DEMO-FOOD-KP",
+   "intent": "food",
+   "title": "Sample menu: the Kolej Perdana cafe",
+   "status": "demo",
+   "language": "en",
+   "place_id": "PLACE_KP",
+   "answer": "At the Kolej Perdana cafe: nasi ayam RM7, toast RM3 and Milo RM3. Open 8 am to 9 pm. Ask the stall about halal, vegetarian, vegan or allergy needs.",
+   "source_url": null,
+   "checked_at": null,
+   "match": [
+    "@food",
+    "kp(?![a-z])|kolej perdana"
+   ],
+   "exclude": "",
+   "prefer": 0,
+   "questions": [
+    "What can I eat at Kolej Perdana cafe?",
+    "Ada makanan di Kolej Perdana cafe?"
+   ]
+  },
+  {
+   "id": "DEMO-PARKING",
+   "intent": "faq",
+   "title": "Sample parking fees",
+   "status": "demo",
+   "language": "en",
+   "place_id": null,
+   "answer": "Parking is RM1 per hour for visitors. It is free for cars with a UTM sticker.",
+   "source_url": null,
+   "checked_at": null,
+   "match": [
+    "parking|parkir|park(?![a-z])|tempat letak kereta|停车",
+    "fee|cost|charge|price|pay|free|how much|bayaran|biaya|berapa|percuma|gratis|费|多少钱|免费"
+   ],
+   "exclude": "fine(?![a-z])|summons|denda|saman|罚款",
+   "prefer": 0,
+   "questions": [
+    "How much is the parking fee at Arked Meranti?",
+    "Do visitors pay for parking?",
+    "Berapa bayaran parkir di Arked Meranti?",
+    "停车费是多少？"
+   ]
+  },
+  {
+   "id": "DEMO-VISITOR",
+   "intent": "faq",
+   "title": "Sample visitor entry",
+   "status": "demo",
+   "language": "en",
+   "place_id": null,
+   "answer": "Visitors register at the main gate with an ID card and get a one-day pass.",
+   "source_url": null,
+   "checked_at": null,
+   "match": [
+    "visitor|guest|pelawat|pengunjung|tamu|访客",
+    "campus|gate|pass|enter|permit|parking|kampus|pintu|校园|停车"
+   ],
+   "exclude": "@lib|fee|free|how much|wi-? ?fi|费",
+   "prefer": 0,
+   "questions": [
+    "How do visitors enter the campus?",
+    "Do guests need a pass at the gate?",
+    "Pelawat perlu daftar di pintu masuk kampus?",
+    "访客怎么进校园？"
+   ]
+  },
+  {
+   "id": "CP-PLACE",
+   "intent": "place",
+   "title": "CP bus hub",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "CP means Centre Point. It is the main campus bus hub. Every shuttle except Bus B stops there.",
+   "source_url": "https://dvcdev.utm.my/utm-fleet/shuttle-map-2/",
+   "checked_at": "2026-12-28",
+   "match": [
+    "cp(?![a-z0-9])|cent(?:re|er) point",
+    "@where|what|stand for|mean|apa|什么|哪"
+   ],
+   "exclude": "@food",
+   "prefer": 0,
+   "questions": [
+    "Where is CP?",
+    "What is CP on the bus map?",
+    "CP di mana?",
+    "CP 是什么地方？"
+   ]
+  },
+  {
+   "id": "BUS-A",
+   "intent": "faq",
+   "title": "Bus A route",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Bus A goes: KP, CP, Jalan Amal, KP.",
+   "source_url": "https://www.facebook.com/Utmfleet/photos",
+   "checked_at": "2026-12-28",
+   "match": [
+    "(?:bus|bas|巴士) ?a(?![a-z0-9])",
+    "@where|go|route|stop|laluan|rute|lalu|路线|经过"
+   ],
+   "exclude": "@hours|from .* to",
+   "prefer": 0,
+   "questions": [
+    "Where does Bus A go?",
+    "What is the route of Bus A?",
+    "Laluan Bas A?"
+   ]
+  },
+  {
+   "id": "BUS-B",
+   "intent": "faq",
+   "title": "Bus B route",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Bus B goes: KP, K9/10, T02, T08, K9/10, KP.",
+   "source_url": "https://www.facebook.com/Utmfleet/photos",
+   "checked_at": "2026-12-28",
+   "match": [
+    "(?:bus|bas|巴士) ?b(?![a-z0-9])",
+    "@where|go|route|stop|laluan|rute|lalu|路线|经过"
+   ],
+   "exclude": "@hours|from .* to",
+   "prefer": 0,
+   "questions": [
+    "Where does Bus B go?",
+    "What is the route of Bus B?",
+    "Laluan Bas B?"
+   ]
+  },
+  {
+   "id": "BUS-C",
+   "intent": "faq",
+   "title": "Bus C route",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Bus C goes: K9/10, KTC, CP, Jalan Amal, KTC, K9/10.",
+   "source_url": "https://www.facebook.com/Utmfleet/photos",
+   "checked_at": "2026-12-28",
+   "match": [
+    "(?:bus|bas|巴士) ?c(?![a-z0-9])",
+    "@where|go|route|stop|laluan|rute|lalu|路线|经过"
+   ],
+   "exclude": "@hours|from .* to",
+   "prefer": 0,
+   "questions": [
+    "Where does Bus C go?",
+    "What is the route of Bus C?",
+    "Laluan Bas C?"
+   ]
+  },
+  {
+   "id": "BUS-D",
+   "intent": "faq",
+   "title": "Bus D route",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Bus D goes: CP, N24, FKT (N29), P19, CP.",
+   "source_url": "https://www.facebook.com/Utmfleet/photos",
+   "checked_at": "2026-12-28",
+   "match": [
+    "(?:bus|bas|巴士) ?d(?![a-z0-9])",
+    "@where|go|route|stop|laluan|rute|lalu|路线|经过"
+   ],
+   "exclude": "@hours|from .* to",
+   "prefer": 0,
+   "questions": [
+    "Where does Bus D go?",
+    "What is the route of Bus D?",
+    "Laluan Bas D?"
+   ]
+  },
+  {
+   "id": "BUS-E",
+   "intent": "faq",
+   "title": "Bus E route",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Bus E goes: KDOJ, KLG, KDSE, CP, N24 or Jalan Amal, KTC, Cluster (T02 to T08).",
+   "source_url": "https://www.facebook.com/Utmfleet/photos",
+   "checked_at": "2026-12-28",
+   "match": [
+    "(?:bus|bas|巴士) ?e(?![a-z0-9])",
+    "@where|go|route|stop|laluan|rute|lalu|路线|经过"
+   ],
+   "exclude": "@hours|from .* to",
+   "prefer": 0,
+   "questions": [
+    "Where does Bus E go?",
+    "What is the route of Bus E?",
+    "Laluan Bas E?"
+   ]
+  },
+  {
+   "id": "BUS-F",
+   "intent": "faq",
+   "title": "Bus F route",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Bus F goes: KTR, KTHO, KTDI, Jalan Amal, CP, KTR.",
+   "source_url": "https://www.facebook.com/Utmfleet/photos",
+   "checked_at": "2026-12-28",
+   "match": [
+    "(?:bus|bas|巴士) ?f(?![a-z0-9])",
+    "@where|go|route|stop|laluan|rute|lalu|路线|经过"
+   ],
+   "exclude": "@hours|from .* to",
+   "prefer": 0,
+   "questions": [
+    "Where does Bus F go?",
+    "What is the route of Bus F?",
+    "Laluan Bas F?"
+   ]
+  },
+  {
+   "id": "BUS-G",
+   "intent": "faq",
+   "title": "Bus G route",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Bus G goes: KTR, KTHO, KTDI, N24, FKT (N29), P19, CP.",
+   "source_url": "https://www.facebook.com/Utmfleet/photos",
+   "checked_at": "2026-12-28",
+   "match": [
+    "(?:bus|bas|巴士) ?g(?![a-z0-9])",
+    "@where|go|route|stop|laluan|rute|lalu|路线|经过"
+   ],
+   "exclude": "@hours|from .* to",
+   "prefer": 0,
+   "questions": [
+    "Where does Bus G go?",
+    "What is the route of Bus G?",
+    "Laluan Bas G?"
+   ]
+  },
+  {
+   "id": "BUS-H",
+   "intent": "faq",
+   "title": "Bus H route",
+   "status": "official",
+   "language": "en",
+   "place_id": null,
+   "answer": "Bus H goes: CP, Jalan Amal, V01 (Taman U), CP.",
+   "source_url": "https://www.facebook.com/Utmfleet/photos",
+   "checked_at": "2026-12-28",
+   "match": [
+    "(?:bus|bas|巴士) ?h(?![a-z0-9])",
+    "@where|go|route|stop|laluan|rute|lalu|路线|经过"
+   ],
+   "exclude": "@hours|from .* to",
+   "prefer": 0,
+   "questions": [
+    "Where does Bus H go?",
+    "What is the route of Bus H?",
+    "Laluan Bas H?"
+   ]
+  }
+ ]
+}

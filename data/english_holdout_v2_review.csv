@@ -1,0 +1,51 @@
+question_id,question,intent,language,family_id,split,review_status
+E2-001,Do visitors need a permit to bring a bicycle onto campus?,faq,en,E2F-001,test,pending
+E2-002,What's the procedure for replacing a lost student card?,faq,en,E2F-002,test,pending
+E2-003,Does UTM publish a campus recycling guide?,faq,en,E2F-003,test,pending
+E2-004,Can visitors borrow books from the campus library?,faq,en,E2F-004,test,pending
+E2-005,What documents should I bring when checking into residence?,faq,en,E2F-005,test,pending
+E2-006,Is there a policy on bringing guests into residence halls?,faq,en,E2F-006,test,pending
+E2-007,How do I report a broken light on a campus footpath?,faq,en,E2F-007,test,pending
+E2-008,Is campus open to visitors during public holidays?,faq,en,E2F-008,test,pending
+E2-009,What are the rules for using a group study room?,faq,en,E2F-009,test,pending
+E2-010,Who handles requests for accessibility accommodations?,faq,en,E2F-010,test,pending
+E2-011,Where on campus is the main auditorium?,place,en,E2F-011,test,pending
+E2-012,Could you pin Arked Meranti on the campus map for me?,place,en,E2F-012,test,pending
+E2-013,Which side of campus is Kolej Datin Seri Endon on?,place,en,E2F-013,test,pending
+E2-014,What building is marked N28A on the map?,place,en,E2F-014,test,pending
+E2-015,Which building has the campus parcel pickup counter?,place,en,E2F-015,test,pending
+E2-016,Which building contains the campus printing centre?,place,en,E2F-016,test,pending
+E2-017,Where on campus is the bicycle parking area?,place,en,E2F-017,test,pending
+E2-018,Where's the campus prayer room relative to the main entrance?,place,en,E2F-018,test,pending
+E2-019,What floor is the student affairs counter on?,place,en,E2F-019,test,pending
+E2-020,Which gate is the visitor entrance?,place,en,E2F-020,test,pending
+E2-021,I'm at Arked Cengal. What's the walking route to N28A?,route,en,E2F-021,test,pending
+E2-022,Can I get to Kolej Perdana from the library without taking a bus?,route,en,E2F-022,test,pending
+E2-023,Which way should I walk if I'm leaving Arked Meranti for KDSE?,route,en,E2F-023,test,pending
+E2-024,I need to get from the Faculty of Computing to KTDI by shuttle.,route,en,E2F-024,test,pending
+E2-025,How do I walk from N28A to Arked Meranti?,route,en,E2F-025,test,pending
+E2-026,I'm outside Kolej Perdana and need to reach Arked Cengal. How do I get there?,route,en,E2F-026,test,pending
+E2-027,What's the bus route to the Faculty of Computing if I'm starting at the library?,route,en,E2F-027,test,pending
+E2-028,Get me to Arked Meranti from either Kolej Perdana or KDSE.,route,en,E2F-028,test,pending
+E2-029,I'm leaving KTDI for either N28A or Arked Cengal. Which route could I take?,route,en,E2F-029,test,pending
+E2-030,Which pedestrian path takes me from the library to N28A?,route,en,E2F-030,test,pending
+E2-031,Does anything at Arked Cengal serve a hot meal after lectures?,food,en,E2F-031,test,pending
+E2-032,Where near Kolej Perdana can I find a meal without dairy?,food,en,E2F-032,test,pending
+E2-033,Could I get a packed dinner around Arked Meranti?,food,en,E2F-033,test,pending
+E2-034,What can I eat near the Faculty of Computing if I avoid spicy food?,food,en,E2F-034,test,pending
+E2-035,Do any campus stalls sell fruit to take away?,food,en,E2F-035,test,pending
+E2-036,Is there somewhere near the library that serves gluten-free meals?,food,en,E2F-036,test,pending
+E2-037,What sort of evening meals can I get near KTDI?,food,en,E2F-037,test,pending
+E2-038,Where on campus can I find a meal with no eggs?,food,en,E2F-038,test,pending
+E2-039,Does Arked Meranti have anywhere that serves soup?,food,en,E2F-039,test,pending
+E2-040,Is there anywhere near KDSE that sells bubble tea?,food,en,E2F-040,test,pending
+E2-041,Can you unlock my room at Kolej Perdana remotely?,unsupported,en,E2F-041,test,pending
+E2-042,Please delete a file from my own laptop for me.,unsupported,en,E2F-042,test,pending
+E2-043,Show me the security camera feed from Arked Cengal.,unsupported,en,E2F-043,test,pending
+E2-044,Change the grade shown on my student record.,unsupported,en,E2F-044,test,pending
+E2-045,Send a message to everyone in my residential college for me.,unsupported,en,E2F-045,test,pending
+E2-046,Turn on the air conditioning in N28A right now.,unsupported,en,E2F-046,test,pending
+E2-047,Can you issue me a refund for my parking fine?,unsupported,en,E2F-047,test,pending
+E2-048,Upload my medical certificate to my private student account.,unsupported,en,E2F-048,test,pending
+E2-049,Tell me the current stock price of an airline.,unsupported,en,E2F-049,test,pending
+E2-050,Please reserve the campus auditorium in my name.,unsupported,en,E2F-050,test,pending

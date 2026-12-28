@@ -30,11 +30,58 @@ python3 -B -m unittest discover -s tests -v
 The chat UI can call `from src.service import answer_question` and use
 `answer_question(text, language="auto")`. The shared entry point runs the
 classifier from the Shahtaj branch and uses Tarin’s seed records for sourced
-directory answers in English. It returns the P2 fields for answers,
+directory answers. It returns the P2 fields for answers,
 clarifications and fallbacks. Treat a null `route` or `gap_task_id` as
-unavailable. Route calculation, SQLite review and the Streamlit screen are
-pending. Replies are in English. The optional local route and translation
+unavailable. The route planner, SQLite review and screen described below are
+connected. The optional local route and translation
 models are separate experiments documented in [the NLP handoff](docs/p3-nlp.md).
+
+## Answers and trained classifier (28 December 2026)
+
+See it on screen: run `python3 -B -m src.web`, then open http://127.0.0.1:8765.
+It needs no installs. The chat is the main page. Team tools holds Student tips, Upload
+documents, Review and Progress.
+
+- `src/routing.py`: Dijkstra route planner and next departures. Times come from the
+  timetables UTM Fleet posted on Facebook on 5 October 2026 (in force from 12 October).
+  Stops between the named ones come from its 2023 shuttle map. AI read both from
+  pictures, so a person should check `data/route_links.json`. It cannot tell when a
+  public holiday or semester break is on. The A to E links are the design example.
+- `src/documents.py`: staff can upload Word or text files. After moderator approval the
+  chat quotes the best matching passage. It does not rewrite or translate it, and it
+  cannot read PDF files. This feature is not in the design document yet.
+- `src/store.py`: SQLite storage in `var/utm_buddy.db` (not in Git) for unanswered
+  questions, tips, checks, approvals and history. It has two fields beyond the data
+  dictionary: `gaps.times_asked` and the link from a record to its tip and question.
+- The Review page uses demo profiles without a login. Keep it on your own computer.
+- The design document names Streamlit; this screen uses only the standard library.
+- Task list: `data/progress.json`.
+
+Try it in the terminal: `python3 -B -m src.chat`. Add `--real-only` to turn off sample answers.
+
+- `data/answers.json`: 61 answers. 53 have an official or operator source page, and 8 are
+  made-up samples with status `demo`. Demo replies start with "Demo answer" and
+  have no source. They are off unless the caller passes `demo_answers=True`.
+- `data/replies.json`: every answer and message in Malay, Mandarin and Indonesian.
+  AI drafted these translations; fluent speakers still need to review them. Tests
+  check that contacts, prices, times and block codes match the English answer.
+  Replies follow the question's language, or the `language` argument if set.
+  Use `language="en"` for the English original. Short Indonesian questions that
+  read the same in Malay get a Malay reply unless the student picks Indonesian.
+- `data/intent_training.csv`: 806 questions in English, Malay, Mandarin and
+  Indonesian. AI drafted most of them. Fluent reviewers still need to check them.
+- `src/intent_model.py`: standard-library logistic regression. Retrain with
+  `python3 -B -m src.intent_model`.
+- `tests/run_classifier_comparison.py`: old against new classifier. Results are in
+  `evidence/classifier_comparison.json`.
+
+Limits: the four comparison sets were visible while the training questions were
+written. Questions close to a test question were removed, but these scores are
+not an independent test. On the 10-question English test the new score is 0.733,
+below the 0.80 target. `data/english_holdout_v2_review.csv` has not been scored.
+Its questions were also visible, so use fresh student questions for the final test.
+
+`docs/nlp-review.md` and the section below describe the earlier classifier.
 
 ## Overview & Honest Scope
 `src/understanding.py` implements the shared understanding function `understand(text, language="auto")` for the UTM Buddy prototype using **Python 3 standard library modules only** (`math`, `re`, `collections`, `typing`). It requires zero external packages, zero model downloads, and zero paid APIs.

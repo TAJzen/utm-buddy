@@ -1,0 +1,556 @@
+{
+ "messages": {
+  "invalid": {
+   "en": "Enter a question of 1 to 500 characters.",
+   "ms": "Masukkan soalan antara 1 hingga 500 aksara.",
+   "zh": "请输入 1 到 500 个字符的问题。",
+   "id": "Masukkan pertanyaan 1 sampai 500 karakter."
+  },
+  "ask_origin": {
+   "en": "Which UTM place are you starting from? For example, CP, KTDI or N28.",
+   "ms": "Anda bertolak dari tempat mana di UTM? Contohnya CP, KTDI atau N28.",
+   "zh": "你从 UTM 的哪个地点出发？例如 CP、KTDI 或 N28。",
+   "id": "Anda berangkat dari tempat mana di UTM? Contohnya CP, KTDI, atau N28."
+  },
+  "ask_destination": {
+   "en": "Where do you want to go?",
+   "ms": "Anda mahu pergi ke mana?",
+   "zh": "你想去哪里？",
+   "id": "Anda mau pergi ke mana?"
+  },
+  "ask_both": {
+   "en": "Which UTM place are you starting from, and where do you want to go?",
+   "ms": "Anda bertolak dari tempat mana di UTM, dan mahu pergi ke mana?",
+   "zh": "你从 UTM 的哪个地点出发，想去哪里？",
+   "id": "Anda berangkat dari tempat mana di UTM, dan mau pergi ke mana?"
+  },
+  "confirm_route": {
+   "en": "Please confirm your starting point and destination.",
+   "ms": "Sila sahkan tempat mula dan destinasi anda.",
+   "zh": "请确认你的出发点和目的地。",
+   "id": "Mohon pastikan titik awal dan tujuan Anda."
+  },
+  "no_directions": {
+   "en": "Walking and bus directions are unavailable in this build.",
+   "ms": "Arah jalan kaki dan bas belum tersedia dalam versi ini.",
+   "zh": "此版本暂不提供步行和巴士路线。",
+   "id": "Petunjuk jalan kaki dan bus belum tersedia di versi ini."
+  },
+  "no_answer": {
+   "en": "I don’t have a verified answer for that yet.",
+   "ms": "Saya belum ada jawapan yang disahkan untuk soalan itu.",
+   "zh": "这个问题我还没有经过核实的答案。",
+   "id": "Saya belum punya jawaban terverifikasi untuk itu."
+  },
+  "which_directory": {
+   "en": "Which campus directory do you want?",
+   "ms": "Anda mahu direktori kampus yang mana?",
+   "zh": "你想要哪个校园目录？",
+   "id": "Anda mau direktori kampus yang mana?"
+  },
+  "which_other_place": {
+   "en": "What's the name of the other campus location?",
+   "ms": "Apakah nama lokasi kampus yang satu lagi?",
+   "zh": "另一个校园地点叫什么名字？",
+   "id": "Apa nama lokasi kampus yang satu lagi?"
+  },
+  "which_place": {
+   "en": "Which UTM place or service are you asking about?",
+   "ms": "Anda bertanya tentang tempat atau perkhidmatan UTM yang mana?",
+   "zh": "你想问 UTM 的哪个地点或服务？",
+   "id": "Anda bertanya tentang tempat atau layanan UTM yang mana?"
+  },
+  "scope": {
+   "en": "I can't do that. I share UTM campus information, but I can't use your account, make bookings or payments, or answer questions outside campus life.",
+   "ms": "Saya tidak boleh buat itu. Saya beri maklumat kampus UTM, tetapi tidak boleh guna akaun anda, membuat tempahan atau bayaran, atau menjawab soalan di luar kehidupan kampus.",
+   "zh": "这个我做不到。我提供 UTM 校园信息，但不能使用你的账户、预订或付款，也不能回答校园生活以外的问题。",
+   "id": "Saya tidak bisa melakukan itu. Saya memberi informasi kampus UTM, tetapi tidak bisa memakai akun Anda, membuat pemesanan atau pembayaran, atau menjawab pertanyaan di luar kehidupan kampus."
+  },
+  "how_to": {
+   "en": "I can't do that for you, but this may help: ",
+   "ms": "Saya tidak boleh buat itu untuk anda, tetapi ini mungkin membantu: ",
+   "zh": "我不能替你办理，但这些信息可能有用：",
+   "id": "Saya tidak bisa melakukannya untuk Anda, tetapi ini mungkin membantu: "
+  },
+  "demo_label": {
+   "en": "Demo answer (sample data, not real UTM information): ",
+   "ms": "Jawapan demo (data contoh, bukan maklumat sebenar UTM): ",
+   "zh": "演示答案（示例数据，并非真实的 UTM 信息）：",
+   "id": "Jawaban demo (data contoh, bukan informasi UTM yang sebenarnya): "
+  },
+  "unknown_place": {
+   "en": "I don't know that place yet. What is its full name?",
+   "ms": "Saya belum kenal tempat itu. Apakah nama penuhnya?",
+   "zh": "我还不认识这个地方。它的全名是什么？",
+   "id": "Saya belum mengenal tempat itu. Apa nama lengkapnya?"
+  },
+  "official_walk": {
+   "en": "Walk to {to}.",
+   "ms": "Jalan kaki ke {to}.",
+   "zh": "步行到 {to}。",
+   "id": "Jalan kaki ke {to}."
+  },
+  "official_bus": {
+   "en": "Take {service} from {from_} to {to}.",
+   "ms": "Naik {service} dari {from_} ke {to}.",
+   "zh": "从 {from_} 乘坐 {service} 到 {to}。",
+   "id": "Naik {service} dari {from_} ke {to}."
+  },
+  "or": {
+   "en": " or ",
+   "ms": " atau ",
+   "zh": " 或 ",
+   "id": " atau "
+  },
+  "next_bus": {
+   "en": "Next buses leave {place} at {times}.",
+   "ms": "Bas seterusnya bertolak dari {place} pada {times}.",
+   "zh": "下几班车从 {place} 出发：{times}。",
+   "id": "Bus berikutnya berangkat dari {place} pukul {times}."
+  },
+  "no_more_buses": {
+   "en": "No more buses today. On weekdays, the first one leaves {place} at {times}.",
+   "ms": "Tiada lagi bas hari ini. Pada hari biasa, bas pertama bertolak dari {place} pada {times}.",
+   "zh": "今天没有班车了。平日首班车 {times} 从 {place} 出发。",
+   "id": "Tidak ada bus lagi hari ini. Pada hari kerja, bus pertama berangkat dari {place} pukul {times}."
+  },
+  "weekday_only": {
+   "en": "This trip has no bus today. On weekdays:",
+   "ms": "Tiada bas untuk perjalanan ini hari ini. Pada hari biasa:",
+   "zh": "今天这段行程没有班车。平日可以这样走：",
+   "id": "Tidak ada bus untuk perjalanan ini hari ini. Pada hari kerja:"
+  },
+  "bus_note": {
+   "en": "No buses run on public holidays or in semester breaks.",
+   "ms": "Tiada bas pada cuti umum atau cuti semester.",
+   "zh": "公共假期和学期假期没有班车。",
+   "id": "Tidak ada bus pada hari libur nasional atau libur semester."
+  },
+  "find_place": {
+   "en": "Google Maps can show you where {place} is.",
+   "ms": "Google Maps boleh tunjukkan lokasi {place}.",
+   "zh": "你可以用 Google 地图查看 {place} 的位置。",
+   "id": "Google Maps bisa menunjukkan lokasi {place}."
+  },
+  "no_route": {
+   "en": "I don't have a bus route for that trip yet.",
+   "ms": "Saya belum ada laluan bas untuk perjalanan itu.",
+   "zh": "我还没有这段行程的班车路线。",
+   "id": "Saya belum punya rute bus untuk perjalanan itu."
+  },
+  "no_buses_today": {
+   "en": "No more buses today.",
+   "ms": "Tiada lagi bas hari ini.",
+   "zh": "今天没有班车了。",
+   "id": "Tidak ada bus lagi hari ini."
+  },
+  "doc_label": {
+   "en": "From a UTM document: ",
+   "ms": "Daripada dokumen UTM: ",
+   "zh": "来自 UTM 文件：",
+   "id": "Dari dokumen UTM: "
+  },
+  "hello": {
+   "en": "Hi! Ask me about buses, food, the library, or finding a place at UTM.",
+   "ms": "Hai! Tanya saya tentang bas, makanan, perpustakaan atau tempat di UTM.",
+   "zh": "你好！你可以问我 UTM 的班车、美食、图书馆或地点。",
+   "id": "Halo! Tanya saya tentang bus, makanan, perpustakaan, atau tempat di UTM."
+  },
+  "use_maps": {
+   "en": "I don't have a bus route for that trip. Google Maps can show you the way.",
+   "ms": "Saya tiada laluan bas untuk perjalanan itu. Google Maps boleh tunjukkan jalan.",
+   "zh": "我没有这段行程的班车路线。你可以用 Google 地图查看怎么走。",
+   "id": "Saya tidak punya rute bus untuk perjalanan itu. Google Maps bisa menunjukkan jalannya."
+  },
+  "route_walk": {
+   "en": "Walk to {to}, about {minutes} min.",
+   "ms": "Jalan kaki ke {to}, kira-kira {minutes} minit.",
+   "zh": "步行到 {to}，约 {minutes} 分钟。",
+   "id": "Jalan kaki ke {to}, sekitar {minutes} menit."
+  },
+  "route_bus": {
+   "en": "Take {service} to {to}, about {minutes} min.",
+   "ms": "Naik {service} ke {to}, kira-kira {minutes} minit.",
+   "zh": "乘坐 {service} 到 {to}，约 {minutes} 分钟。",
+   "id": "Naik {service} ke {to}, sekitar {minutes} menit."
+  },
+  "community_label": {
+   "en": "Student tip, checked by two students and a moderator: ",
+   "ms": "Tip pelajar, disemak oleh dua pelajar dan seorang moderator: ",
+   "zh": "学生提供的信息，已由两名学生和一名管理员核实：",
+   "id": "Tips mahasiswa, sudah diperiksa dua mahasiswa dan seorang moderator: "
+  }
+ },
+ "answers": {
+  "KB-001": {
+   "ms": "UTM ada direktori rasmi untuk semua fakulti, termasuk pengkomputeran, kejuruteraan, sains, pendidikan dan pengurusan. Guna direktori itu untuk cari laman web fakulti. Semak kampusnya sebelum anda pergi.",
+   "zh": "UTM 有全校学院的官方目录，包括计算机、工程、理学、教育和管理等学院。请用该目录查找学院网站，出发前先确认学院在哪个校区。",
+   "id": "UTM punya direktori resmi untuk semua fakultas, termasuk komputasi, teknik, sains, pendidikan, dan manajemen. Gunakan direktori itu untuk mencari situs fakultas. Cek kampusnya sebelum berangkat."
+  },
+  "KB-002": {
+   "ms": "UTM menyenaraikan sepuluh kolej kediaman: Kolej Rahman Putra, Kolej Tun Fatimah, Kolej Tun Razak, Kolej Tun Hussein Onn, Kolej Tun Dr. Ismail, Kolej Tuanku Canselor, Kolej Perdana, Kolej 9 & 10, Kolej Datin Seri Endon, Kolej Dato Onn Jaafar. Direktori rasmi ada lokasi dan jenis bilik.",
+   "zh": "UTM 列出十所住宿学院：Kolej Rahman Putra、Kolej Tun Fatimah、Kolej Tun Razak、Kolej Tun Hussein Onn、Kolej Tun Dr. Ismail、Kolej Tuanku Canselor、Kolej Perdana、Kolej 9 & 10、Kolej Datin Seri Endon、Kolej Dato Onn Jaafar。官方目录提供位置和房间类型。",
+   "id": "UTM mencantumkan sepuluh asrama: Kolej Rahman Putra, Kolej Tun Fatimah, Kolej Tun Razak, Kolej Tun Hussein Onn, Kolej Tun Dr. Ismail, Kolej Tuanku Canselor, Kolej Perdana, Kolej 9 & 10, Kolej Datin Seri Endon, Kolej Dato Onn Jaafar. Direktori resmi memuat lokasi dan jenis kamar."
+  },
+  "KB-003": {
+   "ms": "UTM Fleet menguruskan bas kampus. Hubungi mereka untuk jadual, hentian dan perubahan perkhidmatan terkini.",
+   "zh": "校园班车由 UTM Fleet 管理。最新时刻表、站点和服务变动请向他们查询。",
+   "id": "UTM Fleet mengelola bus kampus. Hubungi mereka untuk jadwal, halte, dan perubahan layanan terbaru."
+  },
+  "KB-004": {
+   "ms": "UTM Commercial menyenaraikan tempat makan di kampus, termasuk Arked Meranti, Cengal, Lestari, Angkasa dan Kolej Datin Seri Endon. Ada juga kafeteria di beberapa kolej. Menu, waktu buka dan pilihan diet belum disahkan.",
+   "zh": "UTM Commercial 列出了校园用餐地点，包括 Arked Meranti、Cengal、Lestari、Angkasa 和 Kolej Datin Seri Endon，部分学院也有食堂。菜单、营业时间和饮食要求尚未核实。",
+   "id": "UTM Commercial mencantumkan tempat makan di kampus, termasuk Arked Meranti, Cengal, Lestari, Angkasa, dan Kolej Datin Seri Endon. Ada juga kantin di beberapa asrama. Menu, jam buka, dan pilihan diet belum dipastikan."
+  },
+  "KB-005": {
+   "ms": "Guna direktori telefon rasmi UTM untuk cari nombor pejabat dan perkhidmatan pelajar.",
+   "zh": "请用 UTM 官方电话目录查找办公室和学生服务的电话。",
+   "id": "Gunakan direktori telepon resmi UTM untuk mencari nomor kantor dan layanan mahasiswa."
+  },
+  "LIB-HOURS": {
+   "ms": "Perpustakaan utama (PSZ) buka Isnin hingga Jumaat, 8 pagi hingga 10 malam, dan Sabtu hingga Ahad, 8 pagi hingga 5 petang. Tutup pada cuti umum. Waktu boleh berubah semasa cuti semester, jadi semak laman perpustakaan dahulu.",
+   "zh": "主图书馆（PSZ）周一至周五早上 8 点至晚上 10 点开放，周六和周日早上 8 点至下午 5 点开放，公共假期关闭。学期假期间时间可能有变，请先查看图书馆网页。",
+   "id": "Perpustakaan utama (PSZ) buka Senin sampai Jumat, pukul 8 pagi sampai 10 malam, dan Sabtu sampai Minggu, pukul 8 pagi sampai 5 sore. Tutup pada hari libur nasional. Jam bisa berubah saat libur semester, jadi cek dulu situs perpustakaan."
+  },
+  "LIB-BORROW": {
+   "ms": "Dari rak terbuka, pelajar ijazah pertama boleh pinjam 10 buku selama 2 minggu. Pelajar pascasiswazah boleh pinjam 20 buku selama 1 bulan.",
+   "zh": "开架图书：本科生可借 10 本，为期 2 周；研究生可借 20 本，为期 1 个月。",
+   "id": "Dari rak terbuka, mahasiswa sarjana bisa meminjam 10 buku selama 2 minggu. Mahasiswa pascasarjana bisa meminjam 20 buku selama 1 bulan."
+  },
+  "LIB-RENEW": {
+   "ms": "Anda boleh sambung pinjaman di mesin layan diri atau Kaunter Sirkulasi. Jika buku belum lewat, anda juga boleh buat dalam talian di My Account dalam katalog perpustakaan.",
+   "zh": "你可以在自助机或流通柜台（Circulation Counter）续借。如果还没逾期，也可以在图书馆目录的 My Account 网上续借。",
+   "id": "Anda bisa memperpanjang di mesin mandiri atau Circulation Counter. Jika belum terlambat, bisa juga secara online di My Account pada katalog perpustakaan."
+  },
+  "LIB-PRINT": {
+   "ms": "Buat masa ini, Perpustakaan UTM tidak ada perkhidmatan cetak atau fotokopi. Anda perlu cari kedai cetak di tempat lain.",
+   "zh": "UTM 图书馆目前不提供打印或复印服务，你需要去别处的打印店。",
+   "id": "Saat ini Perpustakaan UTM tidak menyediakan layanan cetak atau fotokopi. Anda perlu mencari tempat cetak lain."
+  },
+  "LIB-DRINK": {
+   "ms": "Hanya air kosong dibenarkan di dalam perpustakaan. Untuk makanan dan minuman lain, guna Library Lounge di PSZ, tempat He & She Coffee.",
+   "zh": "图书馆内只允许喝白开水。其他食物和饮料请到 PSZ 的 Library Lounge，He & She Coffee 就在那里。",
+   "id": "Hanya air putih yang boleh dibawa ke dalam perpustakaan. Untuk makanan dan minuman lain, gunakan Library Lounge di PSZ, tempat He & She Coffee."
+  },
+  "LIB-VISITOR": {
+   "ms": "Boleh. Pelawat perlu daftar dengan staf di pintu masuk dan pakai Kad Pelawat. Pinjaman bergantung pada keahlian, jadi tanya Kaunter Sirkulasi.",
+   "zh": "可以。访客需在入口处向工作人员登记并佩戴访客证。能否借书取决于会员资格，请询问流通柜台。",
+   "id": "Boleh. Pengunjung mendaftar ke staf di pintu masuk dan memakai Kartu Pengunjung. Peminjaman tergantung keanggotaan, jadi tanyakan ke Circulation Counter."
+  },
+  "LIB-ROOM": {
+   "ms": "Bilik perpustakaan tidak boleh ditempah. Siapa datang dahulu, dia dapat. Semak bilik kosong dalam katalog OCEAN, kemudian pergi ke Kaunter Sirkulasi. Bilik karel untuk seorang. Bilik perbincangan perlu sekurang-kurangnya tiga orang.",
+   "zh": "图书馆的房间先到先得，不能预订。先在 OCEAN 目录查看空房，再到流通柜台办理。单人研究室供一人使用，讨论室至少需要三人。",
+   "id": "Ruang perpustakaan tidak bisa dipesan. Siapa cepat, dia dapat. Cek ruang kosong di katalog OCEAN, lalu ke Circulation Counter. Ruang karel untuk satu orang. Ruang diskusi minimal tiga orang."
+  },
+  "LIB-FINE": {
+   "ms": "Perpustakaan lebih suka bayaran melalui aplikasi UTMSmart. Anda juga boleh bayar di Kaunter Sirkulasi.",
+   "zh": "图书馆建议用 UTMSmart 应用付款，你也可以在流通柜台付款。",
+   "id": "Perpustakaan menyarankan pembayaran lewat aplikasi UTMSmart. Anda juga bisa membayar di Circulation Counter."
+  },
+  "LIB-PLACE": {
+   "ms": "Perpustakaan utama ialah Perpustakaan Sultanah Zanariah (PSZ), UTM Johor Bahru, 81310 Johor. Telefon Kaunter Sirkulasi: 07-5333129.",
+   "zh": "主图书馆是 Perpustakaan Sultanah Zanariah（PSZ），地址：UTM Johor Bahru, 81310 Johor。流通柜台电话：07-5333129。",
+   "id": "Perpustakaan utama adalah Perpustakaan Sultanah Zanariah (PSZ), UTM Johor Bahru, 81310 Johor. Telepon Circulation Desk: 07-5333129."
+  },
+  "WIFI": {
+   "ms": "Sambung ke Wi-Fi kampus dan log masuk dengan UTMID dan kata laluan anda. Ia untuk pelajar dan staf UTM. Jika ada masalah, guna sokongan UTMDX di digital.utm.my/support.",
+   "zh": "连接校园 Wi-Fi，用你的 UTMID 和密码登录。仅供 UTM 学生和职员使用。遇到问题请联系 UTMDX 支持：digital.utm.my/support。",
+   "id": "Sambungkan ke Wi-Fi kampus dan masuk dengan UTMID serta kata sandi Anda. Layanan ini untuk mahasiswa dan staf UTM. Jika ada masalah, gunakan dukungan UTMDX di digital.utm.my/support."
+  },
+  "SECURITY": {
+   "ms": "Bahagian Keselamatan UTM Johor Bahru: 07-533 3013 atau securityutm@utm.my. Jika kecemasan, hubungi 999.",
+   "zh": "UTM 新山校区保安处：07-533 3013 或 securityutm@utm.my。紧急情况请拨打 999。",
+   "id": "Keamanan UTM Johor Bahru: 07-533 3013 atau securityutm@utm.my. Dalam keadaan darurat, hubungi 999."
+  },
+  "LOST": {
+   "ms": "Pergi ke pejabat Bahagian Keselamatan UTM untuk buat laporan barang hilang. Mereka juga nasihatkan anda buat laporan polis. Jika hilang dalam bas kampus, beritahu UTM Fleet juga di 07-5531131.",
+   "zh": "请到 UTM 保安处报失。他们也建议你报警。如果是在校园班车上丢的，也请联系 UTM Fleet：07-5531131。",
+   "id": "Datang ke kantor Keamanan UTM untuk membuat laporan barang hilang. Mereka juga menyarankan membuat laporan polisi. Jika hilang di bus kampus, hubungi juga UTM Fleet di 07-5531131."
+  },
+  "COUNSEL": {
+   "ms": "Tempah dalam talian di laman Pusat Kaunseling UTM, atau e-mel pkk@utm.my. Pusat ini buka Isnin hingga Jumaat, 8:30 pagi hingga 4 petang. Jika anda dalam bahaya sekarang, hubungi 999.",
+   "zh": "在 UTM 辅导中心网页上预约，或发邮件至 pkk@utm.my。中心周一至周五早上 8:30 至下午 4 点开放。如果你现在有危险，请拨打 999。",
+   "id": "Buat janji secara online di situs Pusat Konseling UTM, atau email pkk@utm.my. Pusat ini buka Senin sampai Jumat, pukul 8:30 pagi sampai 4 sore. Jika Anda dalam bahaya sekarang, hubungi 999."
+  },
+  "PKU-HOURS": {
+   "ms": "Pada minggu akademik, Pusat Kesihatan (PKU) buka Isnin hingga Khamis 8 pagi hingga 1 tengah hari dan 2 petang hingga 10 malam, Jumaat 8 pagi hingga 12:15 tengah hari dan 2:45 petang hingga 10 malam, serta Sabtu hingga Ahad 8:30 pagi hingga 12:30 tengah hari. Semasa cuti semester, hari biasa tutup pada 5 petang. Tutup pada cuti umum.",
+   "zh": "教学周内，保健中心（PKU）周一至周四早上 8 点至下午 1 点、下午 2 点至晚上 10 点开放；周五早上 8 点至中午 12:15、下午 2:45 至晚上 10 点开放；周六和周日早上 8:30 至中午 12:30 开放。学期假期间，平日下午 5 点关门。公共假期关闭。",
+   "id": "Pada minggu kuliah, Pusat Kesehatan (PKU) buka Senin sampai Kamis pukul 8 pagi sampai 1 siang dan 2 siang sampai 10 malam, Jumat pukul 8 pagi sampai 12:15 siang dan 2:45 siang sampai 10 malam, serta Sabtu sampai Minggu pukul 8:30 pagi sampai 12:30 siang. Saat libur semester, hari kerja tutup pukul 5 sore. Tutup pada hari libur nasional."
+  },
+  "PKU-VISIT": {
+   "ms": "Bawa kad matrik atau pengenalan diri lain ke Pusat Kesihatan (PKU). Pendaftaran tutup 30 minit sebelum waktu rehat dan waktu tutup, atau lebih awal pada hari yang sibuk.",
+   "zh": "去保健中心（PKU）请带学生证或其他身份证件。午休和关门前 30 分钟停止登记，繁忙时可能更早。",
+   "id": "Bawa kartu mahasiswa atau identitas lain ke Pusat Kesehatan (PKU). Pendaftaran tutup 30 menit sebelum istirahat siang dan jam tutup, atau lebih awal saat ramai."
+  },
+  "PKU-CONTACT": {
+   "ms": "Kaunter Pusat Kesihatan (PKU): 07-533 3398. Talian kecemasan PKU: 07-533 3399. Jika nyawa terancam, hubungi 999.",
+   "zh": "保健中心（PKU）柜台：07-533 3398。PKU 紧急电话：07-533 3399。如有生命危险，请拨打 999。",
+   "id": "Loket Pusat Kesehatan (PKU): 07-533 3398. Nomor darurat PKU: 07-533 3399. Jika mengancam nyawa, hubungi 999."
+  },
+  "PKU-PLACE": {
+   "ms": "Pusat Kesihatan Universiti dipanggil PKU dan berada di kampus Johor Bahru. Peta rasminya di map.pku.utm.my.",
+   "zh": "大学保健中心叫 PKU，位于新山校区。官方地图：map.pku.utm.my。",
+   "id": "Pusat Kesehatan Universitas disebut PKU dan berada di kampus Johor Bahru. Peta resminya ada di map.pku.utm.my."
+  },
+  "ACCESS": {
+   "ms": "UTM ada pengangkutan mesra kerusi roda, dan PKU meminjamkan kerusi roda serta tongkat. Hubungi unit sokongan di bkkthep@utm.my atau 07-553 0185.",
+   "zh": "UTM 提供轮椅无障碍交通，PKU 也出借轮椅和拐杖。请联系支援单位：bkkthep@utm.my 或 07-553 0185。",
+   "id": "UTM menyediakan transportasi ramah kursi roda, dan PKU meminjamkan kursi roda serta tongkat. Hubungi unit dukungan di bkkthep@utm.my atau 07-553 0185."
+  },
+  "REPORT": {
+   "ms": "Beritahu staf di fakulti atau kolej anda. Mereka akan laporkan kerosakan melalui sistem eCS UTM. Nyatakan tempat yang tepat dan apa yang rosak.",
+   "zh": "请告诉你所在学院或宿舍的工作人员，他们会通过 UTM 的 eCS 系统报修。请说明具体地点和损坏情况。",
+   "id": "Beri tahu staf fakultas atau asrama Anda. Mereka akan melaporkan kerusakan lewat sistem eCS UTM. Sebutkan tempat yang tepat dan apa yang rusak."
+  },
+  "BUS-TIMES": {
+   "ms": "Pada hari biasa, bas kampus beroperasi dari 7:00 hingga 23:00, dengan beberapa waktu rehat. Pada hujung minggu, hanya Bus E beroperasi, dari 7:30 hingga 18:30. Tiada bas pada cuti umum atau cuti semester. Beritahu saya perjalanan anda dan saya akan cari bas seterusnya.",
+   "zh": "平日校园班车从 7:00 运行到 23:00，中间有停班时段。周末只有 Bus E，从 7:30 到 18:30。公共假期和学期假期没有班车。告诉我你的行程，我来查下一班车。",
+   "id": "Pada hari kerja, bus kampus beroperasi dari 7:00 sampai 23:00, dengan beberapa jeda. Pada akhir pekan, hanya Bus E beroperasi, dari 7:30 sampai 18:30. Tidak ada bus pada hari libur nasional atau libur semester. Beri tahu saya perjalanan Anda dan saya akan mencari bus berikutnya."
+  },
+  "BUS-CONTACT": {
+   "ms": "Hubungi UTM Fleet, unit yang mengendalikan bas kampus, di 07-5531131.",
+   "zh": "请联系负责校园班车的 UTM Fleet：07-5531131。",
+   "id": "Hubungi UTM Fleet, unit yang mengelola bus kampus, di 07-5531131."
+  },
+  "STICKER": {
+   "ms": "Semua kenderaan di kampus mesti didaftarkan dengan Bahagian Keselamatan UTM dan mempamerkan pelekat. Laman Keselamatan menyatakan harga pelekat RM2.",
+   "zh": "校园内所有车辆都必须在 UTM 保安处登记并贴上贴纸。保安处网页显示贴纸价格为 RM2。",
+   "id": "Semua kendaraan di kampus harus didaftarkan ke Keamanan UTM dan memasang stiker. Situs Keamanan mencantumkan harga stiker RM2."
+  },
+  "COL-KRP": {
+   "ms": "Pejabat Kolej Rahman Putra (KRP) di Blok G01, UTM Johor Bahru. E-mel: krp@utm.my. Laman rasmi kolej ada pautan peta.",
+   "zh": "Kolej Rahman Putra（KRP）的办公室在 UTM Johor Bahru 的 G01 楼。邮箱：krp@utm.my。学院官方网页有地图链接。",
+   "id": "Kantor Kolej Rahman Putra (KRP) ada di Blok G01, UTM Johor Bahru. Email: krp@utm.my. Situs resmi asrama memuat tautan peta."
+  },
+  "COL-KTF": {
+   "ms": "Pejabat Kolej Tun Fatimah (KTF) di Blok H01, UTM Johor Bahru. E-mel: ktf@utm.my. Laman rasmi kolej ada pautan peta.",
+   "zh": "Kolej Tun Fatimah（KTF）的办公室在 UTM Johor Bahru 的 H01 楼。邮箱：ktf@utm.my。学院官方网页有地图链接。",
+   "id": "Kantor Kolej Tun Fatimah (KTF) ada di Blok H01, UTM Johor Bahru. Email: ktf@utm.my. Situs resmi asrama memuat tautan peta."
+  },
+  "COL-KTR": {
+   "ms": "Pejabat Kolej Tun Razak (KTR) di Blok K01, UTM Johor Bahru. E-mel: ktr@utm.my. Laman rasmi kolej ada pautan peta.",
+   "zh": "Kolej Tun Razak（KTR）的办公室在 UTM Johor Bahru 的 K01 楼。邮箱：ktr@utm.my。学院官方网页有地图链接。",
+   "id": "Kantor Kolej Tun Razak (KTR) ada di Blok K01, UTM Johor Bahru. Email: ktr@utm.my. Situs resmi asrama memuat tautan peta."
+  },
+  "COL-KTHO": {
+   "ms": "Pejabat Kolej Tun Hussein Onn (KTHO) di Blok L01, UTM Johor Bahru. E-mel: ktho@utm.my. Laman rasmi kolej ada pautan peta.",
+   "zh": "Kolej Tun Hussein Onn（KTHO）的办公室在 UTM Johor Bahru 的 L01 楼。邮箱：ktho@utm.my。学院官方网页有地图链接。",
+   "id": "Kantor Kolej Tun Hussein Onn (KTHO) ada di Blok L01, UTM Johor Bahru. Email: ktho@utm.my. Situs resmi asrama memuat tautan peta."
+  },
+  "COL-KTDI": {
+   "ms": "Pejabat Kolej Tun Dr. Ismail (KTDI) di Blok M01, UTM Johor Bahru. E-mel: ktdi@utm.my. Laman rasmi kolej ada pautan peta.",
+   "zh": "Kolej Tun Dr. Ismail（KTDI）的办公室在 UTM Johor Bahru 的 M01 楼。邮箱：ktdi@utm.my。学院官方网页有地图链接。",
+   "id": "Kantor Kolej Tun Dr. Ismail (KTDI) ada di Blok M01, UTM Johor Bahru. Email: ktdi@utm.my. Situs resmi asrama memuat tautan peta."
+  },
+  "COL-KTC": {
+   "ms": "Pejabat Kolej Tuanku Canselor (KTC) di Blok S01, UTM Johor Bahru. E-mel: ktc@utm.my. Laman rasmi kolej ada pautan peta.",
+   "zh": "Kolej Tuanku Canselor（KTC）的办公室在 UTM Johor Bahru 的 S01 楼。邮箱：ktc@utm.my。学院官方网页有地图链接。",
+   "id": "Kantor Kolej Tuanku Canselor (KTC) ada di Blok S01, UTM Johor Bahru. Email: ktc@utm.my. Situs resmi asrama memuat tautan peta."
+  },
+  "COL-KP": {
+   "ms": "Pejabat Kolej Perdana (KP) di Blok U01, UTM Johor Bahru. E-mel: pejabatkolejperdana@utm.my. Laman rasmi kolej ada pautan peta.",
+   "zh": "Kolej Perdana（KP）的办公室在 UTM Johor Bahru 的 U01 楼。邮箱：pejabatkolejperdana@utm.my。学院官方网页有地图链接。",
+   "id": "Kantor Kolej Perdana (KP) ada di Blok U01, UTM Johor Bahru. Email: pejabatkolejperdana@utm.my. Situs resmi asrama memuat tautan peta."
+  },
+  "COL-K910": {
+   "ms": "Pejabat Kolej 9 & 10 (K9&10) di Blok UA1, UTM Johor Bahru. E-mel: kolej910@utm.my. Laman rasmi kolej ada pautan peta.",
+   "zh": "Kolej 9 & 10（K9&10）的办公室在 UTM Johor Bahru 的 UA1 楼。邮箱：kolej910@utm.my。学院官方网页有地图链接。",
+   "id": "Kantor Kolej 9 & 10 (K9&10) ada di Blok UA1, UTM Johor Bahru. Email: kolej910@utm.my. Situs resmi asrama memuat tautan peta."
+  },
+  "COL-KDSE": {
+   "ms": "Pejabat Kolej Datin Seri Endon (KDSE) di Blok W1, UTM Johor Bahru. E-mel: kdse@utm.my. Laman rasmi kolej ada pautan peta.",
+   "zh": "Kolej Datin Seri Endon（KDSE）的办公室在 UTM Johor Bahru 的 W1 楼。邮箱：kdse@utm.my。学院官方网页有地图链接。",
+   "id": "Kantor Kolej Datin Seri Endon (KDSE) ada di Blok W1, UTM Johor Bahru. Email: kdse@utm.my. Situs resmi asrama memuat tautan peta."
+  },
+  "COL-KDOJ": {
+   "ms": "Pejabat Kolej Dato' Onn Jaafar (KDOJ) di Blok XC1, UTM Johor Bahru. E-mel: kdoj@utm.my. Laman rasmi kolej ada pautan peta.",
+   "zh": "Kolej Dato' Onn Jaafar（KDOJ）的办公室在 UTM Johor Bahru 的 XC1 楼。邮箱：kdoj@utm.my。学院官方网页有地图链接。",
+   "id": "Kantor Kolej Dato' Onn Jaafar (KDOJ) ada di Blok XC1, UTM Johor Bahru. Email: kdoj@utm.my. Situs resmi asrama memuat tautan peta."
+  },
+  "FC-PLACE": {
+   "ms": "Fakulti Komputeran berada di kampus Johor Bahru. Laman webnya ada peta. Telefon 07-5537893 atau e-mel computing@utm.my.",
+   "zh": "计算机学院位于新山校区，其网页上有地图。电话 07-5537893，邮箱 computing@utm.my。",
+   "id": "Fakultas Komputasi berada di kampus Johor Bahru. Situsnya memuat peta. Telepon 07-5537893 atau email computing@utm.my."
+  },
+  "INTL-PLACE": {
+   "ms": "UTM International (UTM-i) di Johor Bahru terletak di Blok S19. E-mel international@utm.my.",
+   "zh": "UTM International（UTM-i）新山办公室在 S19 楼。邮箱：international@utm.my。",
+   "id": "UTM International (UTM-i) di Johor Bahru ada di Blok S19. Email international@utm.my."
+  },
+  "HEPA": {
+   "ms": "Hal Ehwal Pelajar (HEPA) di aras 2 dan 3, Bangunan Persatuan Pelajar. Telefon 07-553 0492 atau e-mel helpdesk.hep@utm.my.",
+   "zh": "学生事务处（HEPA）在学生会大楼 2 楼和 3 楼。电话 07-553 0492，邮箱 helpdesk.hep@utm.my。",
+   "id": "Kantor Kemahasiswaan (HEPA) ada di lantai 2 dan 3, Gedung Persatuan Mahasiswa. Telepon 07-553 0492 atau email helpdesk.hep@utm.my."
+  },
+  "MOSQUE": {
+   "ms": "Masjid kampus ialah Masjid Sultan Ismail. UTM menyifatkannya sebagai titik tumpu kampus Skudai. Untuk waktu solat, semak dengan pihak masjid.",
+   "zh": "校园清真寺是 Masjid Sultan Ismail。UTM 称它为 Skudai 校区的中心。礼拜时间请向清真寺查询。",
+   "id": "Masjid kampus adalah Masjid Sultan Ismail. UTM menyebutnya titik pusat kampus Skudai. Untuk waktu salat, tanyakan ke pihak masjid."
+  },
+  "SPORT-HALL": {
+   "ms": "UTM ada lebih daripada satu dewan sukan. Dewan Sukan 2 disenaraikan di Kolej Tun Fatimah. Pejabat sukan boleh bantu: 07-553 6879.",
+   "zh": "UTM 有不止一座体育馆。2 号体育馆列在 Kolej Tun Fatimah 名下。体育办公室可以为你指路：07-553 6879。",
+   "id": "UTM punya lebih dari satu gedung olahraga. Sports Hall 2 tercantum di Kolej Tun Fatimah. Kantor olahraga bisa membantu: 07-553 6879."
+  },
+  "SPORT-HOURS": {
+   "ms": "Kemudahan sukan UTM ikut giliran, siapa datang dahulu. Buka Isnin hingga Jumaat 8:30 pagi hingga 7 malam dan 8 hingga 10 malam, serta Sabtu hingga Ahad 8:30 pagi hingga 7 malam.",
+   "zh": "UTM 体育设施先到先得。周一至周五早上 8:30 至晚上 7 点、晚上 8 点至 10 点开放；周六和周日早上 8:30 至晚上 7 点开放。",
+   "id": "Fasilitas olahraga UTM memakai sistem siapa cepat, dia dapat. Buka Senin sampai Jumat pukul 8:30 pagi sampai 7 malam dan 8 sampai 10 malam, serta Sabtu sampai Minggu pukul 8:30 pagi sampai 7 malam."
+  },
+  "PARCEL": {
+   "ms": "One Stop Parcel Centre di Blok G01, Kolej Rahman Putra. Lamannya menyatakan Isnin hingga Jumaat, 10 pagi hingga 1 tengah hari dan 2 hingga 5 petang. Laman itu lama, jadi semak mesej kurier anda dahulu.",
+   "zh": "One Stop Parcel Centre 在 Kolej Rahman Putra 的 G01 楼。网页显示周一至周五上午 10 点至下午 1 点、下午 2 点至 5 点开放。该网页较旧，请先查看快递短信。",
+   "id": "One Stop Parcel Centre ada di Blok G01, Kolej Rahman Putra. Situsnya mencantumkan Senin sampai Jumat, pukul 10 pagi sampai 1 siang dan 2 sampai 5 sore. Situs itu sudah lama, jadi cek dulu pesan dari kurir Anda."
+  },
+  "CALENDAR": {
+   "ms": "UTM telah mengeluarkan pekeliling rasmi kalendar akademik 2026/2027. Buka pautan sumber dan semak tarikh untuk program anda.",
+   "zh": "UTM 已发布 2026/2027 学年校历的官方通告。请打开来源链接，查看你所在课程的日期。",
+   "id": "UTM sudah menerbitkan surat edaran resmi kalender akademik 2026/2027. Buka tautan sumber dan cek tanggal untuk program Anda."
+  },
+  "HOSTEL-APPLY": {
+   "ms": "Pelajar senior mohon melalui UTMHostel dalam tempoh yang ditetapkan. Pelajar baharu ijazah pertama tempatan akan ditempatkan oleh UTM. Pelajar pascasiswazah dan antarabangsa perlu e-mel asrama@utm.my.",
+   "zh": "高年级学生在规定时间内通过 UTMHostel 申请。本地本科新生由 UTM 安排。研究生和国际学生请发邮件至 asrama@utm.my。",
+   "id": "Mahasiswa lama mendaftar lewat UTMHostel dalam periode yang ditentukan. Mahasiswa baru sarjana lokal ditempatkan oleh UTM. Mahasiswa pascasarjana dan internasional mengirim email ke asrama@utm.my."
+  },
+  "HOSTEL-FEES": {
+   "ms": "Yuran kolej dicaj dalam portal pelajar anda, dan anda boleh bayar bila-bila masa selepas caj itu muncul. Kadar ada dalam Jadual Kadar Kolej Kediaman.",
+   "zh": "住宿费会记入你的学生门户，费用出现后随时可以付款。收费标准见住宿学院收费表。",
+   "id": "Biaya asrama ditagihkan di portal mahasiswa Anda, dan bisa dibayar kapan saja setelah tagihan muncul. Tarifnya ada di Jadwal Tarif Asrama."
+  },
+  "AIRPORT": {
+   "ms": "UTM menyenaraikan teksi dari Lapangan Terbang Senai kira-kira RM50, dan dari pusat bandar kira-kira RM35. Pelajar baharu juga boleh minta pengangkutan percuma sebelum minggu pendaftaran. Harga mungkin sudah berubah.",
+   "zh": "UTM 列出的出租车价格：从 Senai 机场约 RM50，从市中心约 RM35。新生也可以在注册周之前申请免费接机。价格可能已有变动。",
+   "id": "UTM mencantumkan taksi dari Bandara Senai sekitar RM50, dan dari pusat kota sekitar RM35. Mahasiswa baru juga bisa meminta jemputan gratis sebelum minggu pendaftaran. Harga mungkin sudah berubah."
+  },
+  "BURSARY": {
+   "ms": "Untuk soalan yuran, hubungi Unit Kewangan Pelajar, Bendahari: 07-5333597 atau bendahari-ukp@utm.my.",
+   "zh": "学费问题请联系财务处学生财务组：07-5333597 或 bendahari-ukp@utm.my。",
+   "id": "Untuk pertanyaan biaya kuliah, hubungi Unit Keuangan Mahasiswa, Bendahari: 07-5333597 atau bendahari-ukp@utm.my."
+  },
+  "MATRIC": {
+   "ms": "Untuk bantuan kad matrik, hubungi Jabatan Pendaftar: 07-5333419 atau identitycard@utm.my.",
+   "zh": "学生证问题请联系注册处：07-5333419 或 identitycard@utm.my。",
+   "id": "Untuk bantuan kartu mahasiswa, hubungi Department of Registry: 07-5333419 atau identitycard@utm.my."
+  },
+  "ARKED": {
+   "ms": "UTM menyenaraikan lima arked (medan selera): Meranti, Lestari, Cengal, Angkasa dan Kolej Datin Seri Endon. Laman itu tidak memberi nombor blok.",
+   "zh": "UTM 列出五个 arked（美食广场）：Meranti、Lestari、Cengal、Angkasa 和 Kolej Datin Seri Endon。网页没有注明楼号。",
+   "id": "UTM mencantumkan lima arked (pusat jajanan): Meranti, Lestari, Cengal, Angkasa, dan Kolej Datin Seri Endon. Situsnya tidak mencantumkan nomor blok."
+  },
+  "FOOD-CHEAP": {
+   "ms": "Cari Menu Siswa Rahmah. Kafeteria terpilih di kampus menjual set makanan ini pada harga RM5 atau kurang. Tanya kafeteria sama ada ia dijual hari ini.",
+   "zh": "可以找 Menu Siswa Rahmah 套餐。校园内部分食堂以 RM5 或更低的价格出售。请向食堂确认今天是否供应。",
+   "id": "Cari Menu Siswa Rahmah. Beberapa kantin kampus menjual paket makan ini seharga RM5 atau kurang. Tanyakan ke kantin apakah hari ini tersedia."
+  },
+  "FOOD-PSZ": {
+   "ms": "He & She Coffee ada di Library Lounge di PSZ. Saya tiada menu atau harganya.",
+   "zh": "He & She Coffee 在 PSZ 的 Library Lounge。我没有它的菜单和价格。",
+   "id": "He & She Coffee ada di Library Lounge di PSZ. Saya tidak punya menu atau harganya."
+  },
+  "FOOD-KTDI": {
+   "ms": "UTM menyenaraikan Kafeteria Anati Food di Kolej Tun Dr. Ismail. Saya tiada menu, harga atau waktu bukanya. Tanya di sana tentang pilihan halal, vegetarian atau alahan.",
+   "zh": "UTM 列出 Kolej Tun Dr. Ismail 有 Kafeteria Anati Food。我没有它的菜单、价格或营业时间。清真、素食或过敏问题请直接询问店家。",
+   "id": "UTM mencantumkan Kafeteria Anati Food di Kolej Tun Dr. Ismail. Saya tidak punya menu, harga, atau jam bukanya. Tanyakan di sana soal halal, vegetarian, atau alergi."
+  },
+  "FOOD-KTF": {
+   "ms": "UTM menyenaraikan Kafeteria Hot Meal Bar di Kolej Tun Fatimah. Saya tiada menu, harga atau waktu bukanya. Tanya di sana tentang pilihan halal, vegetarian atau alahan.",
+   "zh": "UTM 列出 Kolej Tun Fatimah 有 Kafeteria Hot Meal Bar。我没有它的菜单、价格或营业时间。清真、素食或过敏问题请直接询问店家。",
+   "id": "UTM mencantumkan Kafeteria Hot Meal Bar di Kolej Tun Fatimah. Saya tidak punya menu, harga, atau jam bukanya. Tanyakan di sana soal halal, vegetarian, atau alergi."
+  },
+  "FOOD-KTR": {
+   "ms": "UTM menyenaraikan Kafeteria Rafi di Kolej Tun Razak. Saya tiada menu, harga atau waktu bukanya. Tanya di sana tentang pilihan halal, vegetarian atau alahan.",
+   "zh": "UTM 列出 Kolej Tun Razak 有 Kafeteria Rafi。我没有它的菜单、价格或营业时间。清真、素食或过敏问题请直接询问店家。",
+   "id": "UTM mencantumkan Kafeteria Rafi di Kolej Tun Razak. Saya tidak punya menu, harga, atau jam bukanya. Tanyakan di sana soal halal, vegetarian, atau alergi."
+  },
+  "FOOD-KTHO": {
+   "ms": "UTM menyenaraikan Kafeteria Mak Cik Kantin di Kolej Tun Hussein Onn. Saya tiada menu, harga atau waktu bukanya. Tanya di sana tentang pilihan halal, vegetarian atau alahan.",
+   "zh": "UTM 列出 Kolej Tun Hussein Onn 有 Kafeteria Mak Cik Kantin。我没有它的菜单、价格或营业时间。清真、素食或过敏问题请直接询问店家。",
+   "id": "UTM mencantumkan Kafeteria Mak Cik Kantin di Kolej Tun Hussein Onn. Saya tidak punya menu, harga, atau jam bukanya. Tanyakan di sana soal halal, vegetarian, atau alergi."
+  },
+  "FOOD-KDOJ": {
+   "ms": "UTM menyenaraikan J Tawan Selatan di Kolej Dato' Onn Jaafar. Saya tiada menu, harga atau waktu bukanya. Tanya di sana tentang pilihan halal, vegetarian atau alahan.",
+   "zh": "UTM 列出 Kolej Dato' Onn Jaafar 有 J Tawan Selatan。我没有它的菜单、价格或营业时间。清真、素食或过敏问题请直接询问店家。",
+   "id": "UTM mencantumkan J Tawan Selatan di Kolej Dato' Onn Jaafar. Saya tidak punya menu, harga, atau jam bukanya. Tanyakan di sana soal halal, vegetarian, atau alergi."
+  },
+  "DEMO-FOOD-MERANTI": {
+   "ms": "Di Arked Meranti: nasi campur RM7, mi goreng RM6 dan teh tarik RM2. Buka 8 pagi hingga 9 malam. Tanya gerai tentang pilihan halal, vegetarian, vegan atau alahan.",
+   "zh": "Arked Meranti：杂菜饭 RM7、炒面 RM6 和拉茶 RM2。早上 8 点至晚上 9 点营业。清真、素食、纯素或过敏问题请询问摊主。",
+   "id": "Di Arked Meranti: nasi campur RM7, mi goreng RM6, dan teh tarik RM2. Buka pukul 8 pagi sampai 9 malam. Tanyakan ke penjual soal halal, vegetarian, vegan, atau alergi."
+  },
+  "DEMO-FOOD-CENGAL": {
+   "ms": "Di Arked Cengal: nasi ayam RM7, sup mi RM6 dan teh lemon ais RM2. Buka 8 pagi hingga 9 malam. Tanya gerai tentang pilihan halal, vegetarian, vegan atau alahan.",
+   "zh": "Arked Cengal：鸡饭 RM7、汤面 RM6 和冰柠檬茶 RM2。早上 8 点至晚上 9 点营业。清真、素食、纯素或过敏问题请询问摊主。",
+   "id": "Di Arked Cengal: nasi ayam RM7, mi kuah RM6, dan es teh lemon RM2. Buka pukul 8 pagi sampai 9 malam. Tanyakan ke penjual soal halal, vegetarian, vegan, atau alergi."
+  },
+  "DEMO-FOOD-KDSE": {
+   "ms": "Di arked KDSE: nasi lemak RM4, roti canai RM2 dan nasi goreng RM7. Buka 8 pagi hingga 9 malam. Tanya gerai tentang pilihan halal, vegetarian, vegan atau alahan.",
+   "zh": "KDSE 的 arked：椰浆饭 RM4、印度煎饼 RM2 和炒饭 RM7。早上 8 点至晚上 9 点营业。清真、素食、纯素或过敏问题请询问摊主。",
+   "id": "Di arked KDSE: nasi lemak RM4, roti canai RM2, dan nasi goreng RM7. Buka pukul 8 pagi sampai 9 malam. Tanyakan ke penjual soal halal, vegetarian, vegan, atau alergi."
+  },
+  "DEMO-FOOD-FC": {
+   "ms": "Di kafe berhampiran Fakulti Komputeran: sandwic RM5, karipap RM2 dan kopi RM4. Buka 8 pagi hingga 9 malam. Tanya gerai tentang pilihan halal, vegetarian, vegan atau alahan.",
+   "zh": "计算机学院附近的咖啡馆：三明治 RM5、咖喱角 RM2 和咖啡 RM4。早上 8 点至晚上 9 点营业。清真、素食、纯素或过敏问题请询问摊主。",
+   "id": "Di kafe dekat Fakultas Komputasi: roti lapis RM5, pastel kari RM2, dan kopi RM4. Buka pukul 8 pagi sampai 9 malam. Tanyakan ke penjual soal halal, vegetarian, vegan, atau alergi."
+  },
+  "DEMO-FOOD-KP": {
+   "ms": "Di kafe Kolej Perdana: nasi ayam RM7, roti bakar RM3 dan Milo RM3. Buka 8 pagi hingga 9 malam. Tanya gerai tentang pilihan halal, vegetarian, vegan atau alahan.",
+   "zh": "Kolej Perdana 的咖啡馆：鸡饭 RM7、烤面包 RM3 和美禄 RM3。早上 8 点至晚上 9 点营业。清真、素食、纯素或过敏问题请询问摊主。",
+   "id": "Di kafe Kolej Perdana: nasi ayam RM7, roti bakar RM3, dan Milo RM3. Buka pukul 8 pagi sampai 9 malam. Tanyakan ke penjual soal halal, vegetarian, vegan, atau alergi."
+  },
+  "DEMO-PARKING": {
+   "ms": "Parkir untuk pelawat RM1 sejam. Percuma untuk kereta yang ada pelekat UTM.",
+   "zh": "访客停车每小时 RM1。有 UTM 贴纸的车辆免费。",
+   "id": "Parkir untuk pengunjung RM1 per jam. Gratis untuk mobil dengan stiker UTM."
+  },
+  "DEMO-VISITOR": {
+   "ms": "Pelawat daftar di pintu masuk utama dengan kad pengenalan dan dapat pas sehari.",
+   "zh": "访客在正门凭身份证件登记，领取一日通行证。",
+   "id": "Pengunjung mendaftar di gerbang utama dengan kartu identitas dan mendapat kartu masuk satu hari."
+  },
+  "CP-PLACE": {
+   "ms": "CP bermaksud Centre Point. Ia hab bas utama kampus. Semua bas kampus kecuali Bus B berhenti di situ.",
+   "zh": "CP 是 Centre Point 的缩写，是校园的主要巴士枢纽。除 Bus B 外，所有校园班车都在那里停靠。",
+   "id": "CP adalah singkatan dari Centre Point. Ini pusat bus utama kampus. Semua bus kampus kecuali Bus B berhenti di sana."
+  },
+  "BUS-A": {
+   "ms": "Laluan Bus A: KP, CP, Jalan Amal, KP.",
+   "zh": "Bus A 路线：KP, CP, Jalan Amal, KP。",
+   "id": "Rute Bus A: KP, CP, Jalan Amal, KP."
+  },
+  "BUS-B": {
+   "ms": "Laluan Bus B: KP, K9/10, T02, T08, K9/10, KP.",
+   "zh": "Bus B 路线：KP, K9/10, T02, T08, K9/10, KP。",
+   "id": "Rute Bus B: KP, K9/10, T02, T08, K9/10, KP."
+  },
+  "BUS-C": {
+   "ms": "Laluan Bus C: K9/10, KTC, CP, Jalan Amal, KTC, K9/10.",
+   "zh": "Bus C 路线：K9/10, KTC, CP, Jalan Amal, KTC, K9/10。",
+   "id": "Rute Bus C: K9/10, KTC, CP, Jalan Amal, KTC, K9/10."
+  },
+  "BUS-D": {
+   "ms": "Laluan Bus D: CP, N24, FKT (N29), P19, CP.",
+   "zh": "Bus D 路线：CP, N24, FKT (N29), P19, CP。",
+   "id": "Rute Bus D: CP, N24, FKT (N29), P19, CP."
+  },
+  "BUS-E": {
+   "ms": "Laluan Bus E: KDOJ, KLG, KDSE, CP, N24 atau Jalan Amal, KTC, Cluster (T02 hingga T08).",
+   "zh": "Bus E 路线：KDOJ, KLG, KDSE, CP, N24 或 Jalan Amal, KTC, Cluster (T02 至 T08)。",
+   "id": "Rute Bus E: KDOJ, KLG, KDSE, CP, N24 atau Jalan Amal, KTC, Cluster (T02 sampai T08)."
+  },
+  "BUS-F": {
+   "ms": "Laluan Bus F: KTR, KTHO, KTDI, Jalan Amal, CP, KTR.",
+   "zh": "Bus F 路线：KTR, KTHO, KTDI, Jalan Amal, CP, KTR。",
+   "id": "Rute Bus F: KTR, KTHO, KTDI, Jalan Amal, CP, KTR."
+  },
+  "BUS-G": {
+   "ms": "Laluan Bus G: KTR, KTHO, KTDI, N24, FKT (N29), P19, CP.",
+   "zh": "Bus G 路线：KTR, KTHO, KTDI, N24, FKT (N29), P19, CP。",
+   "id": "Rute Bus G: KTR, KTHO, KTDI, N24, FKT (N29), P19, CP."
+  },
+  "BUS-H": {
+   "ms": "Laluan Bus H: CP, Jalan Amal, V01 (Taman U), CP.",
+   "zh": "Bus H 路线：CP, Jalan Amal, V01 (Taman U), CP。",
+   "id": "Rute Bus H: CP, Jalan Amal, V01 (Taman U), CP."
+  }
+ }
+}

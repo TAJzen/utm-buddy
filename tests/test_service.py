@@ -1,5 +1,6 @@
 import unittest
 
+from src.replies import say
 from src.service import answer_question
 
 
@@ -15,14 +16,14 @@ class TestService(unittest.TestCase):
         self.assertEqual(result["knowledge_status"], "official")
         self.assertEqual(set(result["sources"][0]), {"title", "url", "checked_at"})
 
-    def test_route_with_two_places_reports_unavailable_directions(self):
-        for question in ("Kolej Perdana to library by bus", "Nak pergi library from KDSE"):
+    def test_route_without_a_bus_link_offers_maps(self):
+        for question, language in (("Kolej Perdana to library by bus", "en"), ("Nak pergi library from KDSE", "ms")):
             with self.subTest(question=question):
                 result = answer_question(question)
-                self.assertEqual(result["status"], "fallback")
-                self.assertIn("directions are unavailable", result["answer"])
-                self.assertIsNone(result["route"])
-                self.assertEqual(result["sources"], [])
+                self.assertEqual(result["status"], "answered")
+                self.assertEqual(result["answer"], say("use_maps", language))
+                self.assertEqual(result["route"]["status"], "no_route")
+                self.assertEqual([s["title"] for s in result["sources"]], ["Google Maps"])
 
     def test_route_with_unknown_destination_asks_for_clarification(self):
         result = answer_question("How do I go from KDSE to the aquarium?")
@@ -31,16 +32,16 @@ class TestService(unittest.TestCase):
         self.assertIsNone(result["route"])
         self.assertIsNone(result["gap_task_id"])
 
-    def test_mandarin_route_is_understood_and_reply_language_is_english(self):
+    def test_mandarin_route_is_understood_and_answered_in_mandarin(self):
         result = answer_question("怎么从计算机学院去图书馆？")
-        self.assertEqual(result["status"], "fallback")
-        self.assertIn("directions are unavailable", result["answer"])
-        self.assertEqual(result["reply_language"], "en")
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual(result["answer"], say("use_maps", "zh"))
+        self.assertEqual(result["reply_language"], "zh")
 
     def test_route_with_alternative_origins_asks_only_for_the_start(self):
         result = answer_question("Nak pergi library from KDSE or KTDI")
         self.assertEqual(result["status"], "clarify")
-        self.assertEqual(result["answer"], "Which UTM place are you starting from?")
+        self.assertEqual(result["answer"], say("ask_origin", "ms"))
 
     def test_unverified_food_comparison_returns_a_fallback(self):
         result = answer_question("Are there vegetarian meals at Arked Cengal and Arked Meranti?")

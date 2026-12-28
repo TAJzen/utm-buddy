@@ -18,6 +18,9 @@ import re
 from collections import Counter
 from typing import Any, Dict, List, Optional, Tuple
 
+from src.intent_model import IntentModel
+from src.routing import place_aliases
+
 SUPPORTED_LANGUAGES = {"en", "ms", "zh", "id"}
 INTENT_LABELS = ("faq", "place", "route", "food", "unsupported")
 
@@ -29,7 +32,7 @@ MODEL_STATUS: Dict[str, str] = {
     "dependencies": "STDLIB_ONLY (no third-party libraries, paid APIs, scikit-learn, fastText, or NLLB)",
     "language_id": "FALLBACK_HEURISTIC (script and keyword rules for en, ms, zh, id)",
     "translation": "FALLBACK_LEXICAL_BRIDGE (small deterministic phrase dictionary)",
-    "intent_classifier": "FIXTURE_SEED_STDLIB_TFIDF_COSINE_SOFTMAX",
+    "intent_classifier": "STDLIB_LOGISTIC_REGRESSION (trained on data/intent_training.csv)",
 }
 
 # ==============================================================================
@@ -61,6 +64,8 @@ FIXTURE_PLACE_ALIASES: Dict[str, str] = {
     "cengal": "PLACE_ARKED_CENGAL",
     "demo_library": "DEMO_LIBRARY",
 }
+# Names on UTM's official shuttle map (data/route_links.json).
+FIXTURE_PLACE_ALIASES.update(place_aliases())
 
 FIXTURE_BUS_ALIASES: Dict[str, str] = {
     "bus a": "BUS_A",
@@ -210,7 +215,45 @@ class StdlibTfidfIntentClassifier:
         return {label: val / total_exp for label, val in exps.items()}
 
 
-_CLASSIFIER = StdlibTfidfIntentClassifier(FIXTURE_TRAIN_SAMPLES)
+# The earlier similarity classifier is kept above as an evaluation baseline.
+_CLASSIFIER = None
+
+
+def _classifier():
+    """Load the trained model on first use, so training can run without one."""
+    global _CLASSIFIER
+    if _CLASSIFIER is None:
+        _CLASSIFIER = IntentModel.load()
+    return _CLASSIFIER
+
+
+# Common words used to tell the supported languages apart.
+_MS_WORDS = set(
+    "nak bas pukul boleh bolehkah macam kat tak ialah kereta pejabat bilik percuma pelajar yuran beg kad "
+    "jadual bila esok mahu awak tandas kedai berhampiran dapatkan sila petang tempah telefon nombor cuti "
+    "pelawat bangunan tingkat pelekat kemudahan ahad isnin jumaat lapar sedap tugasan rosak kerosakan "
+    "bagaimanakah manakah manakan mendapatkan bayaran duit kesihatan ujian subjek laluan "
+    "tunjuk kaunseling aduan kecemasan bayarkan tempahkan hantar emel lawak".split()
+)
+_ID_WORDS = set(
+    "mau gimana dimana bisa bisakah mahasiswa kantor gedung gratis mobil kapan besok kamar uang apakah jadwal "
+    "dosen nggak enak warung stiker libur pengunjung lantai jumat senin rute situs nomor kuliah "
+    "sore biaya kesehatan fakultas teknik resmi menemukan rusak kerjakan kirim konseling "
+    "tersedia sebelah bagian menghubungkan menghubungi kantin mulai stadion "
+    "musala gerbang siang sandi nilai tampilkan aturan keluhan mengurus "
+    "membawa saja beli camilan teman bandara".split()
+)
+_MS_ID_WORDS = set(
+    "di ke dari mana pergi saya ada dan atau yang untuk berapa makan makanan buka tutup siapa apa hilang "
+    "perpustakaan dekat tolong bagaimana cara hari dengan pada lokasi waktu malam pagi buku parkir letak "
+    "terletak letaknya masjid klinik sarapan murah perlu naik jam minggu anda ini itu tempat jalan kaki "
+    "terdekat paling dompet daftar tugas kopi harga ganti kelas pintu masuk setelah sebelum".split()
+)
+_EN_WORDS = set(
+    "where how what when which who why from to walk food open hours is are am the can could do does did my me "
+    "for near any show a an of in at on there please get find need want i you it this that much many have "
+    "has with and or take tell give not close closes meal meals be will should would".split()
+)
 
 
 def _detect_language_fallback(text: str) -> Tuple[str, bool]:
@@ -223,25 +266,21 @@ def _detect_language_fallback(text: str) -> Tuple[str, bool]:
         return "zh", False
 
     tokens = set(re.findall(r"[a-zA-Z]+", cleaned.lower()))
-    ms_words = {"di", "mana", "ke", "dari", "bas", "nak", "pergi", "makan", "waktu", "buka", "lokasi"}
-    id_words = {"dimana", "bagaimana", "gimana", "naik", "jam", "berapa", "mau", "tanya"}
-    en_words = {"where", "how", "what", "when", "from", "to", "bus", "walk", "food", "open", "hours", "is", "the"}
-
-    ms_hits = len(tokens & ms_words)
-    id_terms = tokens & id_words
-    id_hits = len(id_terms)
-    en_hits = len(tokens & en_words)
-
-    # Mixed-language / code-switched input (e.g., Manglish)
-    if en_hits > 0 and (ms_hits > 0 or id_hits > 0):
-        return ("ms" if ms_hits >= id_hits else "id"), True
-    if {"mau", "gimana", "dimana"} & id_terms and not {"nak", "bas", "waktu"} & tokens:
-        return "id", False
-    if id_hits > ms_hits and id_hits > en_hits:
-        return "id", False
-    if ms_hits > en_hits:
-        return "ms", False
-    if en_hits > 0:
+    ms_hits, id_hits, shared_hits, en_hits = (
+        len(tokens & words) for words in (_MS_WORDS, _ID_WORDS, _MS_ID_WORDS, _EN_WORDS)
+    )
+    local_hits = ms_hits + id_hits + shared_hits
+    # "bus" and "jam berapa" are the Indonesian forms of "bas" and "pukul berapa".
+    if local_hits and not ms_hits and ("bus" in tokens or {"jam", "berapa"} <= tokens):
+        id_hits += 1
+    # Shared words alone do not separate the two; Malay is the campus default.
+    local_language = "id" if id_hits > ms_hits else "ms"
+    if local_hits and en_hits:
+        # Mixed input: follow the language that supplies more of the words.
+        return ("en" if en_hits > local_hits else local_language), True
+    if local_hits:
+        return local_language, False
+    if en_hits:
         return "en", False
     return "unknown", True
 
@@ -290,14 +329,18 @@ _PLACE_ID = r"\b(?:PLACE|DEMO)_[A-Z0-9_]+\b"
 _PICKUP = r"(?:takes?|gets?|ferr(?:y|ies)) me out of|picks? me up (?:at|from)"
 _DROPOFF = r"drops? me (?:off )?at|lets? me off (?:at|near|beside|outside)"
 _ORIGIN = re.compile(
-    rf"(?:\b(?:from|di|starting at|i am at|i m at|(?:my )?starting point is|{_PICKUP})\b|在)"
+    rf"(?:\b(?:from|di|starting at|board at|get on at|i am at|i m at|(?:my )?starting point is|{_PICKUP})\b|在)"
     rf"\s+(?:either\s+)?(?:the\s+)?({_PLACE_ID})"
     rf"|({_PLACE_ID})\s+is\s+(?:my|the)\s+starting point\b"
 )
 _DESTINATION = re.compile(
-    rf"(?:\b(?:to|go|pergi|(?:my )?destination is|{_DROPOFF})\b|去)"
+    rf"(?:\b(?:to|go|reach|pergi|(?:my )?destination is|{_DROPOFF})\b|去)"
     rf"\s+(?:either\s+)?(?:the\s+)?({_PLACE_ID})"
     rf"|({_PLACE_ID})\s+is\s+(?:my|the)\s+destination\b"
+)
+_BETWEEN = re.compile(rf"\bbetween (?:the )?({_PLACE_ID}) and (?:the )?({_PLACE_ID})")
+_VAGUE = re.compile(
+    r"(?:\s|\b(?:hi|hello|hey|help|me|please|pls|i|need|can|you|tolong|bantu|saya|hai|halo)\b|你好|您好|帮帮我|请|救命)+"
 )
 _DIRECTION = re.compile(rf"\b(?:go|walk|get to|directions?|pergi|{_PICKUP}|{_DROPOFF})\b|去")
 _SOURCE_MARKER = re.compile(r"\bfrom\b")
@@ -376,6 +419,8 @@ def _extract_entities(
     if not explicit_route and intent != "route":
         return None, None, ids[0] if len(ids) == 1 else None, ambiguous, False
 
+    # N28 and N28A share a bus stop, so a journey does not need that question.
+    ambiguous = ambiguous and not ids
     origin_id = next(iter(origins)) if len(origins) == 1 and not alternative_origin else None
     destination_id = (
         next(iter(destinations)) if len(destinations) == 1 and not alternative_destination else None
@@ -403,9 +448,12 @@ def understand(text: str, language: str = "auto") -> Dict[str, Any]:
     )
 
     normalised = _normalise(text)
-    internal_en = _fallback_bridge_to_english(normalised, source_lang)
+    # Mixed input keeps its phrase bridge even when most words are English.
+    bridge_lang = "ms" if source_lang == "en" and detect_uncertain else source_lang
+    internal_en = _fallback_bridge_to_english(normalised, bridge_lang)
+    internal_en = _BETWEEN.sub(r"from \1 to \2", internal_en)
 
-    probs = _CLASSIFIER.predict_proba(internal_en)
+    probs = _classifier().predict_proba(normalised)
     ranked = sorted(probs.items(), key=lambda kv: kv[1], reverse=True)
     intent, confidence = ranked[0][0], float(ranked[0][1])
     second_conf = float(ranked[1][1]) if len(ranked) > 1 else 0.0
@@ -453,6 +501,11 @@ def understand(text: str, language: str = "auto") -> Dict[str, Any]:
         intent = "faq"
         origin_id = destination_id = None
 
+    # A greeting or bare plea names no topic, so ask rather than refuse.
+    vague = bool(_VAGUE.fullmatch(normalised))
+    if vague:
+        intent = "faq"
+
     # The classifier score measures the label prediction, not the certainty
     # of independently identified endpoints.
     low_confidence = confidence < CONFIDENCE_THRESHOLD or confidence - second_conf < AMBIGUITY_MARGIN
@@ -461,6 +514,7 @@ def understand(text: str, language: str = "auto") -> Dict[str, Any]:
         and (
             (low_confidence and not (explicit_route and origin_id and destination_id))
             or ambiguous_entity
+            or vague
             or (intent == "route" and not (origin_id and destination_id))
             or (detect_uncertain and not (origin_id or destination_id or place_id))
         )

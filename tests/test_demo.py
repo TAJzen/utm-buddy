@@ -1,6 +1,7 @@
 import unittest
 
 from src.demo import demonstrate
+from src.replies import say
 
 
 class TestDemo(unittest.TestCase):
@@ -13,15 +14,15 @@ class TestDemo(unittest.TestCase):
         })
         self.assertFalse(handoff["planner_called"])
         self.assertIsNone(handoff["received_by_planner"])
-        self.assertEqual(result["service_response"]["status"], "fallback")
-        self.assertIn("directions are unavailable", result["student_sees"])
+        self.assertEqual(result["service_response"]["status"], "answered")
+        self.assertEqual(result["student_sees"], say("use_maps", "ms"))
 
     def test_ambiguous_origin_retains_destination_and_blocks_handoff(self):
         result = demonstrate("Nak pergi library from KDSE or KTDI")
         self.assertFalse(result["planner_handoff"]["ready"])
         self.assertIsNone(result["nlp"]["origin_id"])
         self.assertEqual(result["nlp"]["destination_id"], "PLACE_PSZ")
-        self.assertEqual(result["student_sees"], "Which UTM place are you starting from?")
+        self.assertEqual(result["student_sees"], say("ask_origin", "ms"))
 
     def test_food_and_unsupported_use_real_fallbacks(self):
         for question, intent in (
