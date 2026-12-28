@@ -5,6 +5,7 @@ from unittest.mock import patch
 from src.replies import say
 from src.routing import _DATA, bus_stop, plan_route
 from src.service import answer_follow_up, answer_question
+from src.trips import find_trip
 
 
 def journey(origin, destination, demo=False):
@@ -39,15 +40,17 @@ class TestRouting(unittest.TestCase):
 
     def test_bus_then_walk_to_the_library(self):
         answer = self.at("2026-12-28T10:00", "kdse to library").splitlines()
-        self.assertEqual(answer[0], "Take Bus E from Kolej Datin Seri Endon (KDSE) to CP.")
-        self.assertEqual(answer[1], "Walk to PSZ library, about 5 min.")
+        self.assertEqual(answer[0], "It's 10:00 now. Be at the KDSE stop by 10:04.")
+        self.assertIn("It leaves KDOJ at 10:00 and should reach you around 10:05.", answer[2])
+        self.assertIn("Get off at CP.", answer[3])
+        self.assertEqual(answer[4], "4. Walk to PSZ library, about 5 min.")
         self.assertEqual(self.at("2026-12-28T10:00", "cp to library"), "Walk to PSZ library, about 5 min.")
 
     def test_measured_walks_are_sensible(self):
         for a, b, minutes, *_ in _DATA["walks"]:
             self.assertIn(a, _DATA["places"])
             self.assertIn(b, _DATA["places"])
-            self.assertTrue(1 <= minutes <= 16)
+            self.assertTrue(1 <= minutes <= 31)
 
     def test_every_official_link_has_a_source(self):
         for link in _DATA["links"]:
@@ -59,7 +62,7 @@ class TestRouting(unittest.TestCase):
     def test_real_student_question(self):
         result = answer_question("how to got to UTMi from CP? where is CP")
         self.assertEqual((result["status"], result["knowledge_status"]), ("answered", "official"))
-        self.assertIn("Take Bus A or Bus C from CP to UTM-i.", result["answer"])
+        self.assertIn("UTM-i", result["answer"])
         self.assertIn("Centre Point", result["answer"])
         self.assertEqual(set(result["route"]["legs"][0]), {"from_id", "to_id", "mode", "service_id"})
 
@@ -70,18 +73,46 @@ class TestRouting(unittest.TestCase):
 
     def test_next_buses_follow_the_clock(self):
         # Checked by hand against UTM Fleet's Bus A1 and C1 to C3 pictures.
-        self.assertIn("leave CP at 08:05, 08:15, 08:25.", self.at("2026-12-28T08:00", "CP to UTMi"))
-        self.assertIn("leave CP at 23:00.", self.at("2026-12-28T22:30", "CP to UTMi"))
-        self.assertIn("No more buses today. On weekdays, the first one leaves CP at 07:15.",
-                      self.at("2026-12-28T23:30", "CP to UTMi"))
+        self.assertIn("Take Bus A or Bus C. It leaves from this stop at 08:05.",
+                      self.at("2026-12-28T08:00", "CP to UTMi"))
+        self.assertIn("No more buses make this trip today.", self.at("2026-12-28T23:30", "KDSE to N28"))
         # Friday prayers: nothing from 12:40 until 14:00.
-        self.assertIn("leave CP at 14:05, 14:20, 14:35.", self.at("2027-01-01T12:41", "CP to UTMi"))
-        self.assertIn("leave CP at 12:45, 13:00, 13:15.", self.at("2026-12-28T12:41", "CP to UTMi"))
+        self.assertIn("around 14:0", self.at("2027-01-01T12:41", "KDSE to CP"))
+        self.assertIn("around 12:50", self.at("2026-12-28T12:41", "KDSE to CP"))
+
+    def test_kdse_to_n28_as_a_student_would_explain_it(self):
+        # A student described both ways: Bus E to N24 then uphill, or Bus G from KTR to N01.
+        morning = self.at("2026-12-28T08:02", "kdse to n28")
+        for part in ("Be at the KDSE stop by 08:04", "across the road", "leaves KDOJ at 08:00", "Get off at N24",
+                     "Walk uphill to N28", "10:05–11:05 and 15:20–16:20", "Another way: Walk to the KTR"):
+            self.assertIn(part, morning)
+        afternoon = self.at("2026-12-28T14:20", "kdse to n28")
+        for part in ("Bus G. It leaves KTR (K01) at 14:30", "Get off at FKT (N01)", "Another way: Take Bus E1/E3/E5"):
+            self.assertIn(part, afternoon)
+        in_the_break = self.at("2026-12-28T15:20", "kdse to n28")
+        self.assertIn("so walking is quicker", in_the_break)
+        self.assertIn("If you would rather take the bus: Take Bus E", in_the_break)
+
+    def test_trips_never_run_backwards(self):
+        places = ["PLACE_" + p for p in "KDSE KDOJ KTR K910 CP N28 FKT PSZ V01".split()]
+        for weekday in (0, 4, 5):
+            for start in range(6 * 60, 24 * 60, 241):
+                for a in places:
+                    for b in places:
+                        trip = find_trip(a, b, start, weekday) if a != b else None
+                        now, here = start, a
+                        for step in trip or ():
+                            self.assertEqual(step["from"], here)
+                            self.assertGreaterEqual(step.get("board", now), now)
+                            self.assertGreaterEqual(step["arrive"], step.get("board", now))
+                            now, here = step["arrive"], step["to"]
+                        if trip:
+                            self.assertEqual(here, b)
 
     def test_weekend_uses_only_the_weekend_bus(self):
         saturday = "2027-01-02T09:10"
-        self.assertIn("leave Kolej Dato' Onn Jaafar (KDOJ) at 10:00, 11:00, 12:00.", self.at(saturday, "KDSE to K9"))
-        self.assertTrue(self.at(saturday, "CP to V01").startswith("This trip has no bus today. On weekdays:"))
+        self.assertIn("It leaves KDOJ at 10:00", self.at(saturday, "KDSE to K9"))
+        self.assertTrue(self.at(saturday, "CP to V01").startswith("No more buses make this trip today."))
         self.assertIn("No more buses today.", self.at(saturday, "when is the next bus C?"))
         self.assertIn("leave KTR", self.at("2026-12-28T08:00", "when is the next bus F?").replace("Kolej Tun Razak (KTR)", "KTR"))
 

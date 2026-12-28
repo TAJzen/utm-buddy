@@ -54,47 +54,9 @@ def day_type(now):
     return "weekend" if now.weekday() >= 5 else "weekday"
 
 
-def _trips(origin_id, destination_id, day):
-    """Yield (stops, run, terminal, times) for each bus that serves this ride without a change."""
-    for run in _DATA["runs"]:
-        stops, turn = run["out"] + run["back"][1:], len(run["out"]) - 1
-        gaps = [(j - i, i) for i, a in enumerate(stops) if a == origin_id
-                for j, b in enumerate(stops) if b == destination_id and j > i]
-        if run["days"] == day and gaps:
-            gap, start = min(gaps)
-            outward = start < turn
-            yield (gap, run, run["out"][0] if outward else run["back"][0],
-                   run["out_times"] if outward else run["back_times"])
-
-
-def buses_for(origin_id, destination_id, day, limit):
-    """Names of the buses that make this ride in at most `limit` stops, such as ["Bus A", "Bus C"]."""
-    names = {run["service"] for gap, run, _, _ in _trips(origin_id, destination_id, day) if gap <= limit}
-    routes = {name for name in names if name.startswith("Bus E")}
-    if len(routes) == 2:
-        names = names - routes | {"Bus E"}
-    return sorted(names)
-
-
-def _running(times, now):
+def running(times, now):
     # The Friday prayer break is printed on every weekday timetable.
     return [t for t in times if not (now.weekday() == 4 and "12:40" <= t < "14:00")]
-
-
-def next_buses(origin_id, destination_id, now, limit, count=3):
-    """Return (terminal, next departure times), or (terminal, []) when service is over for today."""
-    leaving = sorted((t, terminal) for gap, _, terminal, times in _trips(origin_id, destination_id, day_type(now))
-                     if gap <= limit for t in _running(times, now) if t >= now.strftime("%H:%M"))
-    if not leaving:
-        return None, []
-    terminal = leaving[0][1]
-    return terminal, list(dict.fromkeys(t for t, place in leaving if place == terminal))[:count]
-
-
-def first_bus(origin_id, destination_id, limit):
-    """The first weekday departure as (time, terminal), or None."""
-    return min(((times[0], terminal) for gap, _, terminal, times in _trips(origin_id, destination_id, "weekday")
-                if gap <= limit), default=None)
 
 
 def bus_departures(letter, now, count=3):
@@ -103,7 +65,7 @@ def bus_departures(letter, now, count=3):
     for run in _DATA["runs"]:
         if run["bus"][0] == letter and run["days"] == day_type(now):
             for place, times in ((run["out"][0], run["out_times"]), (run["back"][0], run["back_times"])):
-                ends.setdefault(place, set()).update(t for t in _running(times, now) if t >= now.strftime("%H:%M"))
+                ends.setdefault(place, set()).update(t for t in running(times, now) if t >= now.strftime("%H:%M"))
     return [(place, sorted(times)[:count]) for place, times in ends.items() if times]
 
 

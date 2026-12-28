@@ -3,15 +3,14 @@
 import argparse
 import json
 import re
-from datetime import timedelta
 
 from src.faq import FaqService
 from src.replies import say
 from src.routing import (
-    MAP_SOURCE, WALK_SOURCE, bus_departures, bus_stop, buses_for, day_type, first_bus, malaysia_now, maps_link, next_buses,
-    place_link, place_name, plan_route,
+    MAP_SOURCE, WALK_SOURCE, bus_departures, bus_stop, malaysia_now, maps_link, place_link, place_name, plan_route,
 )
 from src.spelling import correct
+from src.trips import NOTES, breaks, find_trip, same_ride, walk_minutes
 from src.understanding import SUPPORTED_LANGUAGES, understand
 
 
@@ -68,67 +67,136 @@ def _answer_question(text, language, faq):
     return reply
 
 
+def _clock(minutes):
+    return f"{minutes // 60 % 24:02}:{minutes % 60:02}"
+
+
+def _stop_name(place, stop=None):
+    """Students say KTR, not Kolej Tun Razak. Some places also have several stops, so name the one to use."""
+    college = re.fullmatch(r"Kolej .*\((\w+)\)", place_name(place))
+    name = college[1] if college else place_name(place)
+    return f"{name} ({stop})" if stop and stop not in name else name
+
+
+def _trip_lines(steps, destination, weekday, language, short=False):
+    """One sentence for each thing the student does."""
+    def text(key, **values):
+        return say(key, language).format(**values)
+
+    lines = []
+    if steps[0]["mode"] == "bus":
+        note = NOTES["stops"].get(steps[0]["from"])
+        other_side = steps[0]["to"] in NOTES["not_towards"].get(steps[0]["from"], ())
+        if note and not other_side and steps[0]["from"] not in NOTES["stop_from"] and not short:
+            lines.append(note[language])
+    for number, step in enumerate(steps):
+        last = number == len(steps) - 1
+        if step["mode"] == "bus":
+            bus = say("or", language).join(same_ride(step, weekday)[0])
+            if short:
+                lines.append(text("trip_bus_short", bus=bus, time=_clock(step["board"])))
+            elif step["terminal"] == step["from"] in NOTES["terminal_stop"]:
+                terminal = _stop_name(step["terminal"], NOTES["terminal_stop"][step["terminal"]])
+                lines.append(text("trip_bus_after", bus=bus, terminal=terminal, start=_clock(step["left"])))
+            elif step["terminal"] == step["from"]:
+                lines.append(text("trip_bus_here", bus=bus, time=_clock(step["board"])))
+            else:
+                lines.append(text("trip_bus", bus=bus, terminal=_stop_name(step["terminal"]),
+                                  start=_clock(step["left"]), time=_clock(step["board"])))
+            stop = None if last else steps[number + 1].get("from_stop")
+            lines.append(text("trip_ride", minutes=max(1, step["minutes"]), place=_stop_name(step["to"], stop)))
+        elif last:
+            key = "trip_uphill" if [step["from"], step["to"]] in NOTES["uphill"] else "route_walk"
+            lines.append(text(key, to=place_name(destination), minutes=step["minutes"]))
+        else:
+            lines.append(text("trip_walk_stop", place=_stop_name(step["to"], step["to_stop"]), minutes=step["minutes"]))
+            if step["from"] in NOTES["stop_from"].get(step["to"], ()) and not short:
+                lines[-1] += ("" if language == "zh" else " ") + NOTES["stops"][step["to"]][language]
+    return lines + [text("trip_arrive", time=_clock(steps[-1]["arrive"]))]
+
+
+def _break_lines(ride, weekday, language):
+    names, times = same_ride(ride, weekday)
+    gaps = breaks(times)
+    if not 1 <= len(gaps) <= 3:
+        return []
+    return [say("trip_breaks", language).format(
+        bus=say("or", language).join(names), place=_stop_name(ride["from"]),
+        gaps=say("and", language).join(f"{_clock(a)}–{_clock(b)}" for a, b in gaps))]
+
+
 def _route_answer(origin, destination, language, demo):
-    """Bus steps and next departures from UTM Fleet's timetable, plus a Google Maps link."""
+    """Directions that follow the clock, from UTM Fleet's timetable and measured walks."""
     link = maps_link(origin, destination)
     maps = [{"title": "Google Maps", "url": link, "checked_at": None}] if link else []
     start, end = bus_stop(origin), bus_stop(destination)
+    if demo and not start.startswith("PLACE_"):
+        return _sample_route_answer(origin, destination, language)
     now = malaysia_now()
-    day = day_type(now)
-    route = plan_route(start, end, day=day)
-    not_today = route["status"] == "no_route" and day == "weekend"
-    if not_today:
-        day = "weekday"
-        route = plan_route(start, end)
-    if start == end or route["status"] == "no_route":
-        if demo and not start.startswith("PLACE_"):
-            return _sample_route_answer(origin, destination, language)
+    minute, weekday = now.hour * 60 + now.minute, now.weekday()
+    on_foot = walk_minutes(start, end)
+    steps = find_trip(start, end, minute, weekday) if start != end else None
+    walk_only = bool(steps) and all(step["mode"] == "walk" for step in steps)
+    wait_for = find_trip(start, end, minute, weekday, by_bus=True, longest_walk=on_foot // 2) if walk_only and on_foot > 15 else None
+    # With no bus left today, show the next weekday's first one instead of a very long walk.
+    later = start != end and (not steps or (walk_only and on_foot > 20 and not wait_for))
+    if later:
+        monday = 0 if weekday >= 4 else weekday + 1
+        again = find_trip(start, end, 6 * 60 + 30, monday, by_bus=True)
+        if again:
+            steps, weekday = again, monday
+        else:
+            later = False
+    if not steps:
         reply = _without_evidence("answered" if maps else "fallback", "use_maps" if maps else "no_route", language)
-        return dict(reply, sources=maps, route=dict(route, status="no_route", legs=[]))
+        return dict(reply, sources=maps, route={
+            "status": "no_route", "legs": [], "transfer_count": 0, "cost_basis": "estimated_minutes"})
 
-    rides = []
-    for leg in route["legs"]:
-        # Staying on the same bus, or walking on, is one step for the student.
-        if rides and (rides[-1]["mode"], rides[-1]["service_id"]) == (leg["mode"], leg["service_id"]):
-            rides[-1] = dict(leg, from_id=rides[-1]["from_id"], stops=rides[-1]["stops"] + 1)
+    rides = [step for step in steps if step["mode"] == "bus"]
+    walks = [step for step in steps if step["mode"] == "walk"]
+    if not rides:
+        lines = [say("route_walk", language).format(to=place_name(destination), minutes=steps[0]["minutes"])]
+        if wait_for:
+            ride = next(step for step in wait_for if step["mode"] == "bus")
+            lines = [say("trip_walk_now", language).format(now=_clock(minute), time=_clock(ride["board"])),
+                     *lines, say("trip_arrive", language).format(time=_clock(steps[-1]["arrive"])), "",
+                     say("trip_wait", language) + ("" if language == "zh" else " ").join(
+                         _trip_lines(wait_for, destination, weekday, language, short=True)),
+                     *_break_lines(ride, weekday, language), say("bus_note", language)]
+            rides = [ride]
+    else:
+        first = rides[0]
+        stop = steps[0].get("to_stop") if steps[0]["mode"] == "walk" else None
+        by = {"place": _stop_name(first["from"], stop), "by": _clock(first["board"] - 1)}
+        if later:
+            lines = [say("trip_next_day", language) + " " + say("trip_be_at", language).format(**by)]
         else:
-            rides.append(dict(leg, stops=1))
-    def stop_name(place, stop):
-        # Jalan Amal and the Cluster have several stops, so name the one nearest the walk.
-        return f"{place_name(place)} ({stop})" if stop and stop != place_name(place) else place_name(place)
+            lines = [say("trip_now", language).format(now=_clock(minute), **by)]
+        *actions, arrival = _trip_lines(steps, destination, weekday, language)
+        lines += [f"{n}. {line}" for n, line in enumerate(actions, 1)] + [arrival]
+        extra = _break_lines(first, weekday, language)
+        used = {name[4] for ride in rides for name in same_ride(ride, weekday)[0]}
+        other = None if later else find_trip(start, end, minute, weekday, without=used)
+        def feet(trip):
+            return sum(step["minutes"] for step in trip if step["mode"] == "walk")
 
-    lines = [say("weekday_only", language)] if not_today else []
-    for before, ride, after in zip([{}] + rides, rides, rides[1:] + [{}]):
-        if ride["mode"] == "bus":
-            # Name every direct bus, unless it goes much further round.
-            names = buses_for(ride["from_id"], ride["to_id"], day, ride["stops"] + 1) or [ride["service_id"]]
-            lines.append(say("official_bus", language).format(
-                service=say("or", language).join(names),
-                from_=stop_name(ride["from_id"], before.get("to_stop")),
-                to=stop_name(ride["to_id"], after.get("from_stop"))))
-        else:
-            lines.append(say("route_walk" if ride["measured"] else "official_walk", language).format(
-                to=stop_name(ride["to_id"], ride["to_stop"] if after else None), minutes=ride["minutes"]))
-    first_ride = next((ride for ride in rides if ride["mode"] == "bus"), None)
-    if first_ride:
-        if not not_today:
-            trip = (first_ride["from_id"], first_ride["to_id"])
-            reach_stop = now + timedelta(minutes=rides[0]["minutes"] if rides[0]["mode"] == "walk" else 0)
-            if reach_stop.date() != now.date():
-                reach_stop = now
-            terminal, times = next_buses(*trip, reach_stop, first_ride["stops"] + 1)
-            first = first_bus(*trip, first_ride["stops"] + 1)
-            if times:
-                lines.append(say("next_bus", language).format(place=place_name(terminal), times=", ".join(times)))
-            elif first:
-                lines.append(say("no_more_buses", language).format(place=place_name(first[1]), times=first[0]))
-        lines.append(say("bus_note", language))
-    sources = [MAP_SOURCE] if first_ride else []
-    if any(ride["measured"] for ride in rides):
-        sources.append(WALK_SOURCE)
+        # Worth a mention only if it is quicker, or nearly as quick without much more walking.
+        if (other and len(other) <= 3 and any(step["mode"] == "bus" for step in other)
+                and (other[-1]["arrive"] < steps[-1]["arrive"]
+                     or other[-1]["arrive"] <= steps[-1]["arrive"] + 15 and feet(other) <= feet(steps) + 6)):
+            extra.append(say("trip_other", language)
+                         + ("" if language == "zh" else " ").join(_trip_lines(other, destination, weekday, language, short=True)))
+            walks += [step for step in other if step["mode"] == "walk"]
+        if on_foot:
+            extra.append(say("trip_walk_all", language).format(minutes=on_foot))
+        extra.append(say("bus_note", language))
+        lines += ["", *extra]
+    sources = ([MAP_SOURCE] if rides else []) + ([WALK_SOURCE] if walks or on_foot else [])
     return dict(_without_evidence("answered", "bus_note", language), answer="\n".join(lines),
-                knowledge_status="official" if first_ride else None, sources=sources + maps,
-                route=_public_route(route))
+                knowledge_status="official" if rides else None, sources=sources + maps,
+                route={"status": "ok", "transfer_count": max(0, sum(step["mode"] == "bus" for step in steps) - 1), "cost_basis": "estimated_minutes",
+                       "legs": [{"from_id": step["from"], "to_id": step["to"], "mode": step["mode"],
+                                 "service_id": step.get("service")} for step in steps]})
 
 
 BUS_LETTER = re.compile(r"(?:\b(?:bus|bas)|巴士|班车)\s?([a-h])\s?\d?(?![a-z0-9])")

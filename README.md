@@ -50,6 +50,10 @@ documents, Review and Progress.
   Walks were measured along OpenStreetMap paths (© OpenStreetMap contributors, ODbL)
   at 4.5 km/h, so minutes are estimates. KDOJ, V01 and L51 were not on that map, so
   they have buses but no walks. The planner joins walks and buses in one trip.
+- `src/trips.py`: plans a trip by the clock: waiting, riding, walking and breaks. Times
+  at stops between terminals are estimates, because UTM only prints terminal times.
+  A student described the KDSE and KTR stops and the short walk from N01 to N28
+  (`student_notes` in `data/route_links.json`). Those are not from UTM.
 - `src/documents.py`: staff can upload Word or text files. After moderator approval the
   chat quotes the best matching passage. It does not rewrite or translate it, and it
   cannot read PDF files. This feature is not in the design document yet.

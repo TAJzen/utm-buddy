@@ -41,7 +41,8 @@ class TestWeb(unittest.TestCase):
         self.assertEqual((status, json.loads(body)["status"]), (200, "clarify"))
         reply = json.loads(self.call("POST", "/api/ask", {"question": "KDSE", "previous": "Take me to N28A"})[1])
         self.assertEqual((reply["knowledge_status"], reply["label"]), ("official", ""))
-        self.assertIn("from Kolej Datin Seri Endon (KDSE) to ", reply["answer"])
+        self.assertIn("N28A", reply["answer"])
+        self.assertEqual(reply["route"]["legs"][0]["from_id"], "PLACE_KDSE")
 
     def test_bad_input_gets_a_clear_reply(self):
         for question in ("", "   ", "x" * 501, None, 5, ["a"]):

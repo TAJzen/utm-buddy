@@ -93,10 +93,10 @@
      "why": "From UTM Fleet's Facebook, in force from 12 October 2026."
     },
     {
-     "name": "Tell students the next bus",
+     "name": "Give directions that follow the clock",
      "status": "done",
      "who": "Tanzid",
-     "why": "It knows weekends and the Friday break."
+     "why": "When to be at the stop, which bus, where to get off, and breaks."
     },
     {
      "name": "Join bus and walking in one trip",

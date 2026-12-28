@@ -132,6 +132,108 @@
    "zh": "你可以用 Google 地图查看 {place} 的位置。",
    "id": "Google Maps bisa menunjukkan lokasi {place}."
   },
+  "trip_now": {
+   "en": "It's {now} now. Be at the {place} stop by {by}.",
+   "ms": "Sekarang pukul {now}. Sampai di perhentian {place} sebelum {by}.",
+   "zh": "现在是 {now}。请在 {by} 前到达 {place} 车站。",
+   "id": "Sekarang pukul {now}. Tiba di halte {place} sebelum {by}."
+  },
+  "trip_walk_stop": {
+   "en": "Walk to the {place} stop, about {minutes} min.",
+   "ms": "Jalan kaki ke perhentian {place}, kira-kira {minutes} minit.",
+   "zh": "步行到 {place} 车站，约 {minutes} 分钟。",
+   "id": "Jalan kaki ke halte {place}, sekitar {minutes} menit."
+  },
+  "trip_bus": {
+   "en": "Take {bus}. It leaves {terminal} at {start} and should reach you around {time}.",
+   "ms": "Naik {bus}. Ia bertolak dari {terminal} pada {start} dan dijangka sampai sekitar {time}.",
+   "zh": "乘坐 {bus}。它 {start} 从 {terminal} 发车，大约 {time} 到你这里。",
+   "id": "Naik {bus}. Bus berangkat dari {terminal} pukul {start} dan diperkirakan tiba sekitar {time}."
+  },
+  "trip_bus_here": {
+   "en": "Take {bus}. It leaves from this stop at {time}.",
+   "ms": "Naik {bus}. Ia bertolak dari perhentian ini pada {time}.",
+   "zh": "乘坐 {bus}。它 {time} 从本站发车。",
+   "id": "Naik {bus}. Bus berangkat dari halte ini pukul {time}."
+  },
+  "trip_bus_after": {
+   "en": "Take {bus}. It leaves {terminal} at {start} and reaches this stop just after.",
+   "ms": "Naik {bus}. Ia bertolak dari {terminal} pada {start} dan sampai di sini sejurus selepas itu.",
+   "zh": "乘坐 {bus}。它 {start} 从 {terminal} 发车，随后很快到本站。",
+   "id": "Naik {bus}. Bus berangkat dari {terminal} pukul {start} dan tiba di sini tak lama kemudian."
+  },
+  "trip_walk_now": {
+   "en": "It's {now} now. The next bus for this trip is around {time}, so walking is quicker.",
+   "ms": "Sekarang pukul {now}. Bas seterusnya untuk perjalanan ini sekitar {time}, jadi berjalan kaki lebih cepat.",
+   "zh": "现在是 {now}。这段行程的下一班车大约在 {time}，所以步行更快。",
+   "id": "Sekarang pukul {now}. Bus berikutnya untuk perjalanan ini sekitar {time}, jadi jalan kaki lebih cepat."
+  },
+  "trip_wait": {
+   "en": "If you would rather take the bus: ",
+   "ms": "Jika mahu naik bas: ",
+   "zh": "如果想坐车：",
+   "id": "Jika ingin naik bus: "
+  },
+  "trip_bus_short": {
+   "en": "Take {bus} around {time}.",
+   "ms": "Naik {bus} sekitar {time}.",
+   "zh": "大约 {time} 乘坐 {bus}。",
+   "id": "Naik {bus} sekitar pukul {time}."
+  },
+  "trip_ride": {
+   "en": "Ride for about {minutes} min. Get off at {place}.",
+   "ms": "Naik selama kira-kira {minutes} minit. Turun di {place}.",
+   "zh": "乘车约 {minutes} 分钟，在 {place} 下车。",
+   "id": "Perjalanan sekitar {minutes} menit. Turun di {place}."
+  },
+  "trip_uphill": {
+   "en": "Walk uphill to {to}, about {minutes} min.",
+   "ms": "Jalan kaki mendaki ke {to}, kira-kira {minutes} minit.",
+   "zh": "上坡步行到 {to}，约 {minutes} 分钟。",
+   "id": "Jalan kaki menanjak ke {to}, sekitar {minutes} menit."
+  },
+  "trip_arrive": {
+   "en": "You should arrive around {time}.",
+   "ms": "Anda dijangka tiba sekitar {time}.",
+   "zh": "预计 {time} 左右到达。",
+   "id": "Anda diperkirakan tiba sekitar pukul {time}."
+  },
+  "and": {
+   "en": " and ",
+   "ms": " dan ",
+   "zh": "和",
+   "id": " dan "
+  },
+  "trip_breaks": {
+   "en": "No {bus} from {place} between {gaps}.",
+   "ms": "Tiada {bus} dari {place} antara {gaps}.",
+   "zh": "{gaps} 期间，{place} 没有 {bus}。",
+   "id": "Tidak ada {bus} dari {place} antara {gaps}."
+  },
+  "trip_other": {
+   "en": "Another way: ",
+   "ms": "Cara lain: ",
+   "zh": "另一种走法：",
+   "id": "Cara lain: "
+  },
+  "trip_walk_all": {
+   "en": "Or walk all the way, about {minutes} min.",
+   "ms": "Atau jalan kaki terus, kira-kira {minutes} minit.",
+   "zh": "或者全程步行，约 {minutes} 分钟。",
+   "id": "Atau jalan kaki terus, sekitar {minutes} menit."
+  },
+  "trip_next_day": {
+   "en": "No more buses make this trip today. Here is the first one on the next weekday.",
+   "ms": "Tiada lagi bas untuk perjalanan ini hari ini. Ini bas pertama pada hari biasa berikutnya.",
+   "zh": "今天没有这段行程的班车了。下面是下一个工作日的首班车。",
+   "id": "Tidak ada bus lagi untuk perjalanan ini hari ini. Ini bus pertama pada hari kerja berikutnya."
+  },
+  "trip_be_at": {
+   "en": "Be at the {place} stop by {by}.",
+   "ms": "Sampai di perhentian {place} sebelum {by}.",
+   "zh": "请在 {by} 前到达 {place} 车站。",
+   "id": "Tiba di halte {place} sebelum {by}."
+  },
   "no_route": {
    "en": "I don't have a bus route for that trip yet.",
    "ms": "Saya belum ada laluan bas untuk perjalanan itu.",
