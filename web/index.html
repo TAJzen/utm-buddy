@@ -11,12 +11,12 @@
 <aside id="sidebar">
   <strong class="brand">UTM Buddy</strong>
   <button id="new-chat" type="button">+ New chat</button>
+  <nav aria-label="Pages"><button data-page="forum">💬 Student forum</button></nav>
   <h2 class="side-title">Your chats</h2>
   <nav id="history" aria-label="Your chats"></nav>
   <details id="team">
     <summary>Team tools</summary>
     <nav aria-label="Team tools">
-      <button data-page="tips">Student tips</button>
       <button data-page="upload">Upload documents</button>
       <button data-page="review">Review</button>
       <button data-page="progress">Progress</button>
@@ -42,6 +42,7 @@
       <div id="welcome">
         <h1>What do you need at UTM?</h1>
         <div id="starters"></div>
+        <div id="help-others"></div>
       </div>
       <div id="messages" role="log" aria-live="polite"></div>
     </div>
@@ -50,14 +51,18 @@
       <button aria-label="Send">↑</button>
     </form>
   </section>
-  <section id="tips" class="page" hidden>
-    <h2>Student tips</h2>
-    <p class="lead">Know the answer? Add a tip, or check someone else's.</p>
+  <section id="forum" class="page" hidden>
+    <h2>Student forum</h2>
+    <p class="lead">Help each other. When 3 students agree on an answer, the chat starts to suggest it.</p>
     <label>You are <select id="student"></select></label>
-    <p class="notice" id="tips-notice" role="status"></p>
-    <h3>Questions that need an answer</h3>
+    <p class="notice" id="forum-notice" role="status"></p>
+    <form id="forum-ask" class="card">
+      <label>Ask other students <input id="forum-question" minlength="5" maxlength="300" required placeholder="For example: Where can I fix my laptop?"></label>
+      <div class="actions"><button class="primary">Post question</button></div>
+    </form>
+    <h3>Questions from students</h3>
     <div id="open-questions"></div>
-    <h3>Tips to check</h3>
+    <h3>Quicker ways to check</h3>
     <div id="tips-to-check"></div>
   </section>
   <section id="upload" class="page" hidden>
@@ -74,13 +79,15 @@
   </section>
   <section id="review" class="page" hidden>
     <h2>Review</h2>
-    <p class="lead">You are the demo moderator. A tip needs two student checks before you can approve it.</p>
+    <p class="lead">You are the demo moderator. Two other students must agree before you can approve something.</p>
     <p class="notice" id="review-notice" role="status"></p>
     <h3>Documents to check</h3>
     <div id="documents-waiting"></div>
-    <h3>Tips to check</h3>
+    <h3>Forum answers</h3>
+    <div id="forum-waiting"></div>
+    <h3>Quicker ways and tips</h3>
     <div id="waiting"></div>
-    <h3>Approved tips</h3>
+    <h3>Approved</h3>
     <div id="approved"></div>
     <h3>Unanswered questions</h3>
     <div id="unanswered"></div>

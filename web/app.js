@@ -25,10 +25,10 @@ async function api(path, data) {
 
 // Chats are kept in this browser only.
 const STARTERS = [
-  ["📚", "When does the library open?"],
-  ["🍜", "Where can I eat near KTDI?"],
   ["🚌", "How do I get from KDSE to N28A?"],
-  ["📶", "How do I connect to campus Wi-Fi?"],
+  ["🏢", "Is the faculty office open now?"],
+  ["🎓", "How do I choose an FYP supervisor?"],
+  ["📅", "What events are coming up?"],
 ];
 const SAVED = "utm-buddy-chats";
 let chats = [];
@@ -44,9 +44,23 @@ function addMessage(who) {
   $("messages").append(box);
   return box;
 }
-function showReply(reply, box = addMessage("buddy")) {
+function link(text, onClick) {
+  const node = button(text, onClick);
+  node.classList.add("link");
+  return node;
+}
+function askStudents(question) {
+  const ask = link("Need more? Ask other students", async () => {
+    try {
+      await api("/api/forum/ask", { question });
+      ask.replaceWith(el("p", "Asked. Your name isn't shown. Look in the student forum later.", "small"));
+    } catch (error) { ask.replaceWith(el("p", error.message, "small")); }
+  });
+  return ask;
+}
+function showReply(reply, box = addMessage("buddy"), question = "") {
   box.replaceChildren();
-  if (reply.label) box.append(el("span", reply.label, `tag ${reply.knowledge_status === "synthetic_demo" ? "wait" : "good"}`));
+  if (reply.label) box.append(el("span", reply.label, `tag ${reply.suggestion || reply.knowledge_status === "synthetic_demo" ? "wait" : "good"}`));
   const text = el("p", reply.answer);
   text.lang = reply.reply_language;
   box.append(text);
@@ -65,7 +79,8 @@ function showReply(reply, box = addMessage("buddy")) {
     open.lang = reply.reply_language;
     box.append(open);
   }
-  if (reply.gap_task_id) box.append(el("p", "I saved this question so someone can answer it.", "small"));
+  if (reply.gap_task_id) box.append(link("See the student forum", () => { location.hash = "forum"; }));
+  else if (reply.can_ask && question) box.append(askStudents(question));
 }
 // A student teaches the app a quicker way. Two other students and a moderator check it before anyone sees it.
 let places = null;
@@ -111,7 +126,7 @@ function openChat(chat) {
   $("welcome").hidden = Boolean(chat);
   for (const { question, reply } of chat ? chat.items : []) {
     addMessage("you").append(question);
-    if (reply) showReply(reply);
+    if (reply) showReply(reply, undefined, question);
   }
   const last = chat && chat.items[chat.items.length - 1];
   waitingFor = last && last.reply && last.reply.status === "clarify" ? last.question : null;
@@ -138,7 +153,7 @@ async function send(question) {
   try {
     item.reply = await api("/api/ask", { question, previous: waitingFor, language: $("language").value, demo: $("demo").checked });
     if (chat === current) waitingFor = item.reply.status === "clarify" ? question : null;
-    showReply(item.reply, box);
+    showReply(item.reply, box, question);
   } catch (error) {
     box.replaceChildren(el("p", error.message));
   }
@@ -153,6 +168,12 @@ for (const [icon, text] of STARTERS) {
   picture.setAttribute("aria-hidden", "true");
   starter.append(picture, text);
   $("starters").append(starter);
+}
+// One open question on the start page, so students see they can help.
+async function showHelpOthers() {
+  const { questions } = await api("/api/forum").catch(() => ({ questions: [] }));
+  const gap = questions.find((q) => !q.replies.length);
+  $("help-others").replaceChildren(...(gap ? [el("p", "Can you help another student?", "small"), button(`“${gap.question}”`, () => { location.hash = "forum"; })] : []));
 }
 $("new-chat").addEventListener("click", () => openChat(null));
 
@@ -192,44 +213,63 @@ const asked = (gap) => gap.times_asked > 1 ? `Asked ${gap.times_asked} times` : 
 const walk = (tip) => tip.minutes && [`${tip.minutes} min on foot. ${tip.map_minutes ? `The map says ${tip.map_minutes} min.` : "The map has no time for this walk."}`, "small"];
 const checks = (tip) => tip.status === "disputed" ? "A student disputed this tip" : `Student checks: ${tip.confirms} of 2`;
 
-function tipForm(gap) {
-  const form = el("form");
-  const content = el("textarea"), evidence = el("input"), consent = el("input");
-  content.maxLength = 500; content.required = true; content.setAttribute("aria-label", "Your tip"); content.placeholder = "Write what you know";
-  evidence.maxLength = 300; evidence.setAttribute("aria-label", "Link that supports it"); evidence.placeholder = "Link, if you have one";
+// Forum: students answer each other. Three who agree make a suggestion in the chat.
+const people = (n) => n === 1 ? "1 student says this" : `${n} students agree`;
+function answerForm(gap) {
+  const form = el("form"), content = el("textarea"), consent = el("input"), label = el("label");
+  content.maxLength = 500; content.minLength = 3; content.required = true; content.setAttribute("aria-label", "Your answer"); content.placeholder = "Write what you know";
   consent.type = "checkbox"; consent.required = true;
-  const label = el("label"); label.append(consent, " You can share my tip with students");
-  const submit = el("button", "Send tip", "primary");
-  form.append(content, evidence, label, actions(submit));
+  label.append(consent, " You can share my answer with students");
+  form.append(content, label, actions(el("button", "Send answer", "primary")));
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    act("tips-notice", "/api/tip", { gap_id: gap.gap_task_id, person: $("student").value, content: content.value, evidence: evidence.value, consent: consent.checked }, "Tip sent. Two other students need to check it.");
+    act("forum-notice", "/api/forum/reply", { gap_id: gap.gap_task_id, person: $("student").value, content: content.value, consent: consent.checked }, "Thank you! Your answer is posted.");
   });
   return form;
 }
+function replyBox(reply, me) {
+  const box = el("div", null, "reply"), rate = (decision, done) => () => act("forum-notice", "/api/forum/react", { reply_id: reply.reply_id, person: me, decision }, done);
+  box.append(el("p", reply.content), el("p", people(1 + reply.agrees) + (reply.disagrees ? `, ${reply.disagrees} disagree` : ""), "small"));
+  if (reply.suggested) box.append(el("p", "The chat suggests this now", "small good"));
+  if (reply.contributor_id === me) box.append(el("p", "This is your answer.", "small"));
+  else {
+    const row = actions(button("👍 I agree", rate("agree", "Thanks. You agree with this answer.")), button("👎 I disagree", rate("disagree", "Thanks. You disagree with this answer.")));
+    [...row.children].forEach((b, i) => b.setAttribute("aria-pressed", String(reply.votes[me] === ["agree", "disagree"][i])));
+    box.append(row);
+  }
+  return box;
+}
+$("forum-ask").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  await act("forum-notice", "/api/forum/ask", { question: $("forum-question").value }, "Posted. Other students can answer it now.");
+  if ($("forum-notice").textContent.startsWith("Posted")) event.target.reset();
+});
 async function loadReview() {
-  const { profiles, gaps, tips, documents } = await api("/api/overview");
+  const [{ profiles, gaps, tips, documents }, forum] = await Promise.all([api("/api/overview"), api("/api/forum")]);
   if (!$("student").options.length)
     for (const p of profiles.filter((x) => x.role === "contributor")) $("student").append(new Option(p.contributor_id.replace("STUDENT-", "Student "), p.contributor_id));
   const me = $("student").value;
   const open = gaps.filter((g) => ["New", "Under review"].includes(g.status));
 
-  fill("open-questions", open.filter((g) => ["food", "route"].includes(g.intent)).map((gap) => {
-    const box = card([gap.question], [asked(gap), "small"]);
-    const add = button("Add a tip", () => { add.remove(); box.append(tipForm(gap)); box.querySelector("textarea").focus(); });
-    box.append(add);
+  fill("open-questions", forum.questions.map((gap) => {
+    const box = card([gap.question, "question"], [gap.replies.length ? asked(gap) : `${asked(gap)}. No answers yet.`, "small"]);
+    box.append(...gap.replies.map((reply) => replyBox(reply, me)));
+    if (!gap.replies.some((reply) => reply.contributor_id === me)) {
+      const add = button(gap.replies.length ? "Add a different answer" : "Answer this", () => { const form = answerForm(gap); add.replaceWith(form); form.querySelector("textarea").focus(); });
+      box.append(add);
+    }
     return box;
-  }), "Nothing here yet. Ask a food or route question it can't answer, and it will show up.");
+  }), "No open questions. When the chat doesn't know something, the question shows up here.");
 
   fill("tips-to-check", tips.filter((t) => t.status === "pending").map((tip) => {
     const box = card([tip.question, "small"], [tip.content], walk(tip), [checks(tip), "small"]);
     if (tip.contributor_id === me) box.append(el("p", "This is your tip. Someone else must check it.", "small"));
     else {
-      const vote = (decision, done) => () => act("tips-notice", "/api/vote", { tip_id: tip.contribution_id, person: me, decision }, done);
+      const vote = (decision, done) => () => act("forum-notice", "/api/vote", { tip_id: tip.contribution_id, person: me, decision }, done);
       box.append(actions(button("This is right", vote("confirm", "Thanks. Your check is saved."), true), button("This is wrong", vote("dispute", "Thanks. The tip is now disputed."))));
     }
     return box;
-  }), "No tips to check.");
+  }), "Nothing to check.");
 
   const reviewDoc = (d, decision, done) => () => act("review-notice", "/api/document", { document_id: d.document_id, person: MODERATOR, decision }, done);
   fill("documents-waiting", documents.filter((d) => ["pending", "approved"].includes(d.status)).map((d) => {
@@ -250,11 +290,20 @@ async function loadReview() {
     return box;
   }), "Nothing is waiting.");
 
-  fill("approved", tips.filter((t) => t.status === "community_approved").map((tip) => {
+  const judge = (reply, decision, done) => () => act("review-notice", "/api/forum/moderate", { reply_id: reply.reply_id, person: MODERATOR, decision }, done);
+  fill("forum-waiting", forum.questions.flatMap((gap) => gap.replies.map((reply) => {
+    const box = card([gap.question, "small"], [reply.content], [people(1 + reply.agrees) + (reply.disagrees ? `, ${reply.disagrees} disagree` : ""), "small"]);
+    const approve = button("Approve", judge(reply, "approve", "Approved. The chat now shows it as a checked student answer."), true);
+    approve.hidden = !reply.suggested;
+    box.append(actions(approve, button("Hide", judge(reply, "hide", "Hidden from students."))));
+    return box;
+  })), "No forum answers yet.");
+
+  fill("approved", [...forum.approved, ...tips.filter((t) => t.status === "community_approved")].map((tip) => {
     const box = card([tip.question, "small"], [tip.content], walk(tip));
     box.append(actions(button("Take it down", () => act("review-notice", "/api/withdraw", { record_id: tip.record_id, person: MODERATOR }, "Taken down. The question is open again."))));
     return box;
-  }), "No approved tips yet.");
+  }), "Nothing approved yet.");
 
   fill("unanswered", open.map((gap) => {
     const box = card([gap.question], [asked(gap), "small"]);
@@ -284,7 +333,7 @@ $("upload-form").addEventListener("submit", async (event) => {
     await loadUpload();
   } catch (error) { $("upload-notice").textContent = error.message; }
 });
-$("student").addEventListener("change", () => { $("tips-notice").textContent = ""; loadReview(); });
+$("student").addEventListener("change", () => { $("forum-notice").textContent = ""; loadReview(); });
 
 // Progress
 const STATUS = { done: ["Done", "good"], todo: ["To build", "wait"], people: ["Needs people", "wait"] };
@@ -309,13 +358,13 @@ async function loadProgress() {
 }
 
 // Pages
-const LOAD = { tips: loadReview, upload: loadUpload, review: loadReview, progress: loadProgress };
+const LOAD = { chat: showHelpOthers, forum: loadReview, upload: loadUpload, review: loadReview, progress: loadProgress };
 async function openPage(name) {
-  if (!["chat", "tips", "upload", "review", "progress"].includes(name)) name = "chat";
+  if (!["chat", "forum", "upload", "review", "progress"].includes(name)) name = "chat";
   document.querySelectorAll("main > section").forEach((s) => { s.hidden = s.id !== name; });
   document.querySelectorAll("[data-page]").forEach((b) => b.dataset.page === name ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   document.querySelectorAll(".notice").forEach((n) => { n.textContent = ""; });
-  if (name !== "chat") $("team").open = true;
+  if (!["chat", "forum"].includes(name)) $("team").open = true;
   $("language").hidden = name !== "chat";
   closeMenu();
   showHistory();

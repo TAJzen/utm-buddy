@@ -1,0 +1,3817 @@
+{
+ "faculty": "Faculty of Computing",
+ "source_url": "https://comp.utm.my/people-fc/",
+ "checked_at": "2026-12-28",
+ "people": [
+  {
+   "name": "Dr. Sharin Hazlin binti Huspi",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "sharin@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Expert Systems and Machine Learning",
+    "Natural Language Processing",
+    "Data Analytics",
+    "Data Preparation and Exploration",
+    "Data Mining",
+    "Data Warehousing",
+    "Knowledge Base",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "RMIT University Melbourne, Australia",
+    "2017"
+   ],
+   "projects": [
+    [
+     "Data and AI Governance Readiness Index for Responsible AI Adoption in Johor’s Halal Food Supply Chain",
+     "2026",
+     "2028"
+    ],
+    [
+     "The Johor Civic Perspectives, Public Opinion, and Behavioural Index (J-CPBI)",
+     "2026",
+     "2028"
+    ],
+    [
+     "Public Sentiment Analysis Among Johor Voters",
+     "2026",
+     "2027"
+    ]
+   ],
+   "profile": "sharin",
+   "post": "Head of Applied Computing and Artificial Intelligence",
+   "post_email": "hod-acai@utm.my"
+  },
+  {
+   "name": "Prof. Dr. Azlan bin Mohd Zain",
+   "role": "Professor",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "azlanmz@utm.my",
+   "group": "Applied Industrial Analytics (ALIAS)",
+   "topics": [
+    "Predictive Analytics in Machine Learning",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2010"
+   ],
+   "projects": [
+    [
+     "Multimodal AI-Driven XR Space with Lifelike Holographic Intelligent Avatar",
+     "2026",
+     "2028"
+    ],
+    [
+     "The Johor Civic Perspectives, Public Opinion, and Behavioural Index (J-CPBI)",
+     "2026",
+     "2028"
+    ],
+    [
+     "Public Sentiment Analysis Among Melaka Voters",
+     "2026",
+     "2027"
+    ]
+   ],
+   "profile": "azlanmz",
+   "post": "Dean",
+   "post_email": "fc-dean@utm.my"
+  },
+  {
+   "name": "Prof. Dr. Naomie binti Salim",
+   "role": "Professor",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "naomie@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Big Data Architecture, Technology and Analytics",
+    "Data and Information Management and Analytics"
+   ],
+   "phd": [
+    "University of Sheffield, United Kingdom",
+    "2003"
+   ],
+   "projects": [
+    [
+     "Data and AI Governance Readiness Index for Responsible AI Adoption in Johor’s Halal Food Supply Chain",
+     "2026",
+     "2028"
+    ],
+    [
+     "NFCC 4.1: Strategic Development of a Lead Financial Crime Research Institution in Malaysia Through International Benchmarking",
+     "2026",
+     "2026"
+    ],
+    [
+     "NFCC 5.4: Research Study on Graph Network Analytics to Support the Investigation of Offences under the Anti-Money Laundering, Anti-Terrorism Financing and Proceeds of Unlawful Activities Act 2001 (AMLA)- Second Schedule",
+     "2026",
+     "2026"
+    ]
+   ],
+   "profile": "naomie"
+  },
+  {
+   "name": "Assoc. Prof. Dr. Azurah binti A Samah",
+   "role": "Associate Professor",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "azurah@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Deep Learning for Machine Learning",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "University of Salford, United Kingdom",
+    "2010"
+   ],
+   "projects": [
+    [
+     "COE/RG 2.3: AUV docking on SODS in underwater complex environments: A comprehensive design and hydrodynamic analysis",
+     "2025",
+     "2028"
+    ],
+    [
+     "A PhD Readiness Assessment Method for Postgraduate Candidates Using Design Science Research",
+     "2024",
+     "2026"
+    ],
+    [
+     "A New Graph Convolutional Neural Network Cancer Subtypes Classification Model Using Sample Network Fusion of Multi Omic Data",
+     "2023",
+     "2026"
+    ]
+   ],
+   "profile": "azurah"
+  },
+  {
+   "name": "Assoc. Prof. Dr. Haza Nuzly bin Abdull Hamed",
+   "role": "Associate Professor",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "haza@utm.my",
+   "group": "Applied Industrial Analytics (ALIAS)",
+   "topics": [
+    "Neural network for Machine Learning",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "Auckland Univ. of Technology,new Zealand",
+    "2012"
+   ],
+   "projects": [
+    [
+     "Public Sentiment Analysis Among Melaka Voters",
+     "2026",
+     "2027"
+    ],
+    [
+     "AI-Enhanced Conditional Generative Adversarial Networks for Cloud-Free Super Resolution Satellite Imagery Towards Smart Sustainable Agriculture",
+     "2026",
+     "2028"
+    ],
+    [
+     "Lightweight Adaptive Federated Tiny Learning as a Resource Conscious Framework for Federated Learning on Microcontroller Based IoT Devices",
+     "2025",
+     "2027"
+    ]
+   ],
+   "profile": "haza"
+  },
+  {
+   "name": "Assoc. Prof. Ts. Dr. Mohd Shahizan bin Othman",
+   "role": "Associate Professor",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "shahizan@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Electronic Information Storage and Retrieval Services",
+    "Big Data Warehouse",
+    "Data Engineering and Tools",
+    "Knowledge Representation and Machine Learning",
+    "Information Systems",
+    "Data Storage and Database Technology",
+    "Data and Information Management and Analytics",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "Universiti Kebangsaan Malaysia",
+    "2008"
+   ],
+   "projects": [
+    [
+     "Multimodal AI-Driven XR Space with Lifelike Holographic Intelligent Avatar",
+     "2026",
+     "2028"
+    ],
+    [
+     "Decision-Grounded Routing for LLM-Guided Multi-Agent Orchestration",
+     "2025",
+     "2027"
+    ],
+    [
+     "Development of An Integrated AI & AR-Driven Tourism Module (AI Travel Buddy)",
+     "2025",
+     "2026"
+    ]
+   ],
+   "profile": "shahizan"
+  },
+  {
+   "name": "Assoc. Prof. Dr. Noorminshah binti A.Iahad",
+   "role": "Associate Professor",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "minshah@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Design Science for Information System",
+    "Information System Implementation and Adoption",
+    "Data Exploration and Visualisation",
+    "Gamification Techniques and Approaches",
+    "Information Systems",
+    "Data and Information Management and Analytics",
+    "Computer Graphics, Image Processing, Multimedia and e-Games"
+   ],
+   "phd": [
+    "University of Manchester, United Kingdom",
+    "2008"
+   ],
+   "projects": [
+    [
+     "Data and AI Governance Readiness Index for Responsible AI Adoption in Johor’s Halal Food Supply Chain",
+     "2026",
+     "2028"
+    ],
+    [
+     "Strengthening Data Governance and Integration: a Strategic Study for Janm’s BIG Data Platform",
+     "2026",
+     "2026"
+    ],
+    [
+     "Establishment of a National Family Registry in Malaysia: Enhancing Governance Through Integrated Family Data Management",
+     "2025",
+     "2026"
+    ]
+   ],
+   "profile": "minshah"
+  },
+  {
+   "name": "Assoc. Prof. Ts. Dr. Nor Erne Nazira binti Bazin",
+   "role": "Associate Professor",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "erne@utm.my",
+   "group": "Applied Industrial Analytics (ALIAS)",
+   "topics": [
+    "Data Analytics",
+    "Data and Information Management and Analytics"
+   ],
+   "phd": [
+    "University of Salford, United Kingdom",
+    "2010"
+   ],
+   "projects": [
+    [
+     "Public Sentiment Analysis Among Melaka Voters",
+     "2026",
+     "2027"
+    ],
+    [
+     "NFCC 5.4: Research Study on Graph Network Analytics to Support the Investigation of Offences under the Anti-Money Laundering, Anti-Terrorism Financing and Proceeds of Unlawful Activities Act 2001 (AMLA)- Second Schedule",
+     "2026",
+     "2026"
+    ],
+    [
+     "AI-Enhanced Conditional Generative Adversarial Networks for Cloud-Free Super Resolution Satellite Imagery Towards Smart Sustainable Agriculture",
+     "2026",
+     "2028"
+    ]
+   ],
+   "profile": "erne",
+   "post": "Postgraduate Academic Manager",
+   "post_email": "pgam@utm.my"
+  },
+  {
+   "name": "Assoc. Prof. Dr. Ts. Ramesh KS @ Mohd Zaidi bin Abd Rozan",
+   "role": "Associate Professor",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "mdzaidi@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Design Science for Information System",
+    "Specialist Entrepreneurship",
+    "Technopreneurs",
+    "Specialist ICT",
+    "Computational Modelling and Analytics",
+    "Information Systems",
+    "Entrepreneurship",
+    "Data and Information Management and Analytics"
+   ],
+   "phd": [
+    "Nagaoka University of Technology, Japan",
+    "2007"
+   ],
+   "projects": [
+    [
+     "ISPF Research Translation Capacity Strengthening",
+     "2025",
+     "2025"
+    ],
+    [
+     "Enhancing AI Adoption in Healthcare: The Role of Explainable AI in Building Trust and Improving Decision-Making",
+     "2024",
+     "2026"
+    ],
+    [
+     "LSPB 1.5 : Kajian dan Penyediaan Rangka Tindakan \"Green and Smart Terminal Blueprint\" untuk Terminal Larkin Sentral: Bidang Tumpuan Amalan Perniagaan Lestari (Focus Area 5)",
+     "2024",
+     "2027"
+    ]
+   ],
+   "profile": "mdzaidi"
+  },
+  {
+   "name": "Assoc. Prof. Dr. Roliana binti Ibrahim",
+   "role": "Associate Professor",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "roliana@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Computational Modelling and Analytics",
+    "Data and Information Management and Analytics"
+   ],
+   "phd": [
+    "Louhborough Uni.of Tec,u.k",
+    "2008"
+   ],
+   "projects": [
+    [
+     "Time Series Forecasting Learning Outcome Model for Students’ Competencies Prediction",
+     "2023",
+     "2026"
+    ],
+    [
+     "New Participation Model to Support Collaboration Among Students when Using E-Collaboration Tools",
+     "2021",
+     "2023"
+    ],
+    [
+     "Generic Dimensions Dependencies Manipulation Clustering Model",
+     "2021",
+     "2024"
+    ]
+   ],
+   "profile": "roliana"
+  },
+  {
+   "name": "Dr. Ahmad Fadhil bin Yusof",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "ahmadfadhil@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Information System Implementation and Adoption",
+    "Information Systems"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2015"
+   ],
+   "projects": [
+    [
+     "Enhancing AI Adoption in Healthcare: The Role of Explainable AI in Building Trust and Improving Decision-Making",
+     "2024",
+     "2026"
+    ],
+    [
+     "IJN WEB-BASED INTEGRATED RESEARCH MANAGEMENT SYSTEM (i-RMS) SYSTEM DEVELOPMENT",
+     "2023",
+     "2024"
+    ],
+    [
+     "Investigating the Significant Constructs to the E-learning Systems Success based on the Connectivism Theory",
+     "2021",
+     "2022"
+    ]
+   ],
+   "profile": "ahmadfadhil"
+  },
+  {
+   "name": "Dr. Ahmad Najmi bin Amerhaider Nuar",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "ahmadnajmi.an@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Computer Decision Support System",
+    "Development and Support for MSME",
+    "Data Analytics",
+    "Expert Systems and Machine Learning",
+    "Design Science for Information System",
+    "Information Systems",
+    "Micro, Small and Medium Enterprises (MSME)",
+    "Data and Information Management and Analytics"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2022"
+   ],
+   "projects": [
+    [
+     "CG2-78.1 : Development and Validation of an Artificial Intelligence-Based Insulinaemic Index Prediction Model for Malaysian Heritage Foods Towards Precision Nutrition",
+     "2026",
+     "2028"
+    ],
+    [
+     "Kerangka Realiti Lanjutan (XR) Imersif untuk Menyokong Kemahiran Visualisasi Spatial dan Pemikiran Komputasional Dalam Latihan Teknikal Automotif",
+     "2026",
+     "2029"
+    ],
+    [
+     "The Johor Civic Perspectives, Public Opinion, and Behavioural Index (J-CPBI)",
+     "2026",
+     "2028"
+    ]
+   ],
+   "profile": "ahmadnajmi.an"
+  },
+  {
+   "name": "Dr. Anis Farhan binti Kamaruzaman",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "anisfarhan@utm.my",
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2024"
+   ],
+   "projects": [
+    [
+     "Public Sentiment Analysis Among Melaka Voters",
+     "2026",
+     "2027"
+    ]
+   ],
+   "profile": "anisfarhan",
+   "post": "Deputy Dean (Research, Innovation and Development) and Head of Emergent Computing",
+   "post_email": "tdpifc@utm.my"
+  },
+  {
+   "name": "Dr. Aryati binti Bakri",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "aryati@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Data Analytics",
+    "Data and Information Management and Analytics"
+   ],
+   "phd": [
+    "University of Sheffield, United Kingdom",
+    "2010"
+   ],
+   "projects": [
+    [
+     "The Johor Civic Perspectives, Public Opinion, and Behavioural Index (J-CPBI)",
+     "2026",
+     "2028"
+    ],
+    [
+     "Big data analytic of master production schedule visualization",
+     "2022",
+     "2024"
+    ],
+    [
+     "Object Detection Model in Manufacturing Processes based on Machine Learning Approach",
+     "2022",
+     "2024"
+    ]
+   ],
+   "profile": "aryati"
+  },
+  {
+   "name": "Ts. Dr. Chan Weng Howe",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "cwenghowe@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Predictive Analytics in Machine Learning",
+    "Data Mining for Bioinformatics",
+    "Machine Learning and Intelligent Systems for Bioinformatics",
+    "Computational Gene Expression Analyses",
+    "Data Mining",
+    "Artificial Intelligence and Machine Learning",
+    "Bioinformatics Tools, Platforms and Technologies",
+    "Computational Molecular Biology"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2016"
+   ],
+   "projects": [
+    [
+     "Developing an AI-Driven Micro-Credential Platform for Islamic Estate Planning and Management",
+     "2026",
+     "2028"
+    ],
+    [
+     "Cross-National Validation and Evaluation of an AI-Enabled Mental Health Literacy Website for University Students: a Mixed-Methods Study",
+     "2026",
+     "2029"
+    ],
+    [
+     "NFCC 4.2 : Development of Structured Reposity&#44; Preparation and Compilation of Comprehensive Legal&#44; Case Law&#44; Research&#44; Typology&#44; Red Flag and Financial Crime Data",
+     "2026",
+     "2026"
+    ]
+   ],
+   "profile": "cwenghowe"
+  },
+  {
+   "name": "Dr. Haslina binti Hashim",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "haslinah@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Predictive Analytics in Machine Learning",
+    "Machine Learning and Intelligent Systems for Bioinformatics",
+    "Computational Biomolecular Structure and Function",
+    "Data Engineering and Tools",
+    "Deep Learning for Machine Learning",
+    "Artificial Intelligence and Machine Learning",
+    "Bioinformatics Tools, Platforms and Technologies",
+    "Structural Bioinformatics"
+   ],
+   "phd": [
+    "University of Manchester, United Kingdom",
+    "2016"
+   ],
+   "projects": [
+    [
+     "Development of AI-Enabled Shariah Decision Support Tools for iFikr 3.0",
+     "2026",
+     "2026"
+    ],
+    [
+     "e-Decision Support System: Buying or Renting (e-DSSBR)",
+     "2021",
+     "2024"
+    ],
+    [
+     "Kajian Pelan Hala Tuju Kecerdasan Buatan Negara (National Artificial Intelligence (AI) Roadmap)",
+     "2020",
+     "2021"
+    ]
+   ],
+   "profile": "haslinah"
+  },
+  {
+   "name": "Dr. Izyan Izzati binti Kamsani",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "izyanizzati@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Data Exploration and Visualisation",
+    "Data and Information Management and Analytics"
+   ],
+   "phd": [
+    "Universiti Teknologi Mara",
+    "2019"
+   ],
+   "projects": [
+    [
+     "Public Sentiment Analysis Among Melaka Voters",
+     "2026",
+     "2027"
+    ],
+    [
+     "Public Sentiment Analysis Among Johor Voters",
+     "2026",
+     "2027"
+    ],
+    [
+     "Skills2Work Datacenter Foundations Implementing Partner",
+     "2025",
+     "2025"
+    ]
+   ],
+   "profile": "izyanizzati"
+  },
+  {
+   "name": "Dr. Mohamad Shukor bin Talib",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "shukor@utm.my",
+   "group": "Applied Industrial Analytics (ALIAS)",
+   "topics": [
+    "Computational Modelling and Analytics",
+    "Data and Information Management and Analytics"
+   ],
+   "phd": [
+    "University of Reading,united Kingdom",
+    "2012"
+   ],
+   "projects": [
+    [
+     "Public Sentiment Analysis Among Melaka Voters",
+     "2026",
+     "2027"
+    ],
+    [
+     "Improved Many-Objective Cuckoo Search Algorithm for Coordinated Obstacle Avoidance in Unmanned Aerial Vehicle (UAV) Formation",
+     "2025",
+     "2027"
+    ],
+    [
+     "AI and Large Language Model (LLM)-Based Islamic Inheritance Planning: A New Approach to Enhance Inheritance Literacy",
+     "2025",
+     "2026"
+    ]
+   ],
+   "profile": "shukor"
+  },
+  {
+   "name": "Dr. Muhammad Aliif bin Ahmad",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "muhammadaliif@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Information System Implementation and Adoption",
+    "Information Systems"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2020"
+   ],
+   "projects": [
+    [
+     "Public Sentiment Analysis Among Melaka Voters",
+     "2026",
+     "2027"
+    ],
+    [
+     "A PhD Readiness Assessment Method for Postgraduate Candidates Using Design Science Research",
+     "2024",
+     "2026"
+    ],
+    [
+     "Improved Swish Activation Function and Differentiable Neural Computers in Gated Recurrent Unit for Cybersecurity Prediction",
+     "2024",
+     "2026"
+    ]
+   ],
+   "profile": "muhammadaliif"
+  },
+  {
+   "name": "Ts. Dr. Muhammad Iqbal Tariq bin Idris",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "miqbaltariq@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Management Information System",
+    "Information Systems"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2017"
+   ],
+   "projects": [
+    [
+     "Kelestarian Bola Sepak Akar Umbi Iskandar Puteri Melalui Model 4+1 : Pemerkasaan Kompetensi Teknikal",
+     "2026",
+     "2028"
+    ],
+    [
+     "The Johor Civic Perspectives, Public Opinion, and Behavioural Index (J-CPBI)",
+     "2026",
+     "2028"
+    ],
+    [
+     "Public Sentiment Analysis Among Melaka Voters",
+     "2026",
+     "2027"
+    ]
+   ],
+   "profile": "miqbaltariq"
+  },
+  {
+   "name": "Dr. Nies Hui Wen",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "huiwennies@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Predictive Analytics in Machine Learning",
+    "Specialist Bioinformatics",
+    "Computational Genomics-Based Diagnostic",
+    "Computational Gene Expression Analyses",
+    "Artificial Intelligence and Machine Learning",
+    "Bioinformatics",
+    "Computational Molecular Biology"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2020"
+   ],
+   "projects": [
+    [
+     "An Improved Ensemble Gene Selection with Convolved Features from Gene Expression and Topological Interactions for Identification of Potential Cancer Biomarkers",
+     "2024",
+     "2026"
+    ],
+    [
+     "A Novel Weighting Scheme Model in Interconnected Proteins and Pathway Topology Similarities: Directed Random Walk-based Cancer Biomarker Discovery",
+     "2024",
+     "2027"
+    ],
+    [
+     "ConvLSTM Model for Hazardous Area Classification from Toxic Spills",
+     "2024",
+     "2027"
+    ]
+   ],
+   "profile": "huiwennies"
+  },
+  {
+   "name": "Dr. Noor Hidayah binti Zakaria",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "noorhidayah.z@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Software Process Models",
+    "Machine Learning and Intelligent Systems for Bioinformatics",
+    "Data Analytics",
+    "Predictive Analytics in Machine Learning",
+    "Software Development and Engineering",
+    "Bioinformatics Tools, Platforms and Technologies",
+    "Data and Information Management and Analytics",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2018"
+   ],
+   "projects": [
+    [
+     "Data and AI Governance Readiness Index for Responsible AI Adoption in Johor’s Halal Food Supply Chain",
+     "2026",
+     "2028"
+    ],
+    [
+     "Public Sentiment Analysis Among Melaka Voters",
+     "2026",
+     "2027"
+    ],
+    [
+     "Development of AI-Enabled Shariah Decision Support Tools for iFikr 3.0",
+     "2026",
+     "2026"
+    ]
+   ],
+   "profile": "noorhidayah.z"
+  },
+  {
+   "name": "Dr. Noorfa Haszlinna binti Mustaffa",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "noorfa@utm.my",
+   "group": "Applied Industrial Analytics (ALIAS)",
+   "topics": [
+    "Computational Modelling and Analytics",
+    "Data and Information Management and Analytics"
+   ],
+   "phd": [
+    "University of Wales (Cardiff),u.k",
+    "2009"
+   ],
+   "projects": [
+    [
+     "The Johor Civic Perspectives, Public Opinion, and Behavioural Index (J-CPBI)",
+     "2026",
+     "2028"
+    ],
+    [
+     "Public Sentiment Analysis Among Melaka Voters",
+     "2026",
+     "2027"
+    ],
+    [
+     "Skills2Work Datacenter Foundations Implementing Partner",
+     "2025",
+     "2025"
+    ]
+   ],
+   "profile": "noorfa"
+  },
+  {
+   "name": "Dr. Nor Azizah binti Ali",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "nzah@utm.my",
+   "group": "Applied Industrial Analytics (ALIAS)",
+   "topics": [
+    "Computational Modelling and Analytics",
+    "Data and Information Management and Analytics"
+   ],
+   "phd": [
+    "University of Salford, United Kingdom",
+    "2011"
+   ],
+   "projects": [
+    [
+     "Public Sentiment Analysis Among Melaka Voters",
+     "2026",
+     "2027"
+    ],
+    [
+     "Visualisasi Data Pengumpulan dan Agihan Zakat melalui Pengintegrasian Power BI, GIS, dan Web Crawler Sebagai Sokongan Kepada Pembuatan Keputusan Amil Zakat",
+     "2025",
+     "2027"
+    ],
+    [
+     "F4+ 4.4: Psychospiritual Empowerment among the B40 Socioeconomic Group",
+     "2024",
+     "2027"
+    ]
+   ],
+   "profile": "nzah"
+  },
+  {
+   "name": "Dr. Rozilawati binti Dollah @ Md Zain",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "rozilawati@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Data Preparation and Exploration",
+    "Data and Information Management and Analytics"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2016"
+   ],
+   "projects": [
+    [
+     "Pemerkasaan Komuniti Pesisir Melalui Pemetaan Karbon Bawah Air Menggunakan Teknik Remote Sensing dan Akustik",
+     "2026",
+     "2027"
+    ],
+    [
+     "Public Sentiment Analysis Among Johor Voters",
+     "2026",
+     "2027"
+    ],
+    [
+     "Optical Remote Sensing and Acoustic Approaches for Assessing Underwater NET Primary Productivity",
+     "2025",
+     "2028"
+    ]
+   ],
+   "profile": "rozilawati"
+  },
+  {
+   "name": "Dr. Seah Choon Sen",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "seahcs@utm.my",
+   "group": "Applied Industrial Analytics (ALIAS)",
+   "topics": [
+    "Knowledge Representation for Machine Learning",
+    "Web Collaborative Computing",
+    "Data Mining",
+    "Deep Learning for Machine Learning",
+    "Artificial Intelligence and Machine Learning",
+    "Web Technology",
+    "Data Storage and Database Technology"
+   ],
+   "phd": [
+    "Universiti TUN Hussein ONN Malaysia",
+    "2020"
+   ],
+   "projects": [
+    [
+     "The Johor Civic Perspectives, Public Opinion, and Behavioural Index (J-CPBI)",
+     "2026",
+     "2028"
+    ],
+    [
+     "Public Sentiment Analysis Among Melaka Voters",
+     "2026",
+     "2027"
+    ],
+    [
+     "Public Sentiment Analysis Among Johor Voters",
+     "2026",
+     "2027"
+    ]
+   ],
+   "profile": "seahcs"
+  },
+  {
+   "name": "Dr. Shamini a/p Raja Kumaran",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "shamini.rk@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Big Data Architecture, Technology and Analytics",
+    "Data Analytics",
+    "Data and Information Management and Analytics"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2021"
+   ],
+   "projects": [
+    [
+     "Public Sentiment Analysis Among Johor Voters",
+     "2026",
+     "2027"
+    ],
+    [
+     "Decision-Grounded Routing for LLM-Guided Multi-Agent Orchestration",
+     "2025",
+     "2027"
+    ],
+    [
+     "Development of An Integrated AI & AR-Driven Tourism Module (AI Travel Buddy)",
+     "2025",
+     "2026"
+    ]
+   ],
+   "profile": "shamini.rk"
+  },
+  {
+   "name": "Dr. Suhaila binti Mohamad Yusuf",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "suhailamy@utm.my",
+   "group": "Applied Industrial Analytics (ALIAS)",
+   "topics": [
+    "Data Science Programming and Computing",
+    "Data and Information Management and Analytics"
+   ],
+   "phd": [
+    "University of Leeds, United Kingdom",
+    "2011"
+   ],
+   "projects": [
+    [
+     "Public Sentiment Analysis Among Melaka Voters",
+     "2026",
+     "2027"
+    ],
+    [
+     "Skills2Work Datacenter Foundations Implementing Partner",
+     "2025",
+     "2025"
+    ],
+    [
+     "Enhancing Healthcare Delivery through Machine Learning: Development and Deployment of Machine Learning Based Risk Score for Open Heart Surgery at Institut Jantung Negara",
+     "2023",
+     "2024"
+    ]
+   ],
+   "profile": "suhailamy"
+  },
+  {
+   "name": "Dr. Wong Yee Leng @ Nur Eiliyah",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "nureiliyah@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2015"
+   ],
+   "projects": [
+    [
+     "Public Sentiment Analysis Among Johor Voters",
+     "2026",
+     "2027"
+    ],
+    [
+     "Scored Fusion Discretization Algorithm in Multi-Modal Biometrics of New Born Baby",
+     "2021",
+     "2023"
+    ],
+    [
+     "Adapting Gamification Approach in Massive Open Online Courses to Improve User Engagement",
+     "2021",
+     "2022"
+    ]
+   ],
+   "profile": "nureiliyah"
+  },
+  {
+   "name": "Dr. Zuraini binti Ali Shah",
+   "role": "Senior Lecturer",
+   "department": "Applied Computing and Artificial Intelligence",
+   "email": "aszuraini@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2012"
+   ],
+   "projects": [
+    [
+     "Development of An Integrated AI & AR-Driven Tourism Module (AI Travel Buddy)",
+     "2025",
+     "2026"
+    ],
+    [
+     "Inisiatif Okara : Permerkasaan Komuniti ke Arah Keterjaminan Makanan",
+     "2025",
+     "2026"
+    ],
+    [
+     "A New Graph Convolutional Neural Network Cancer Subtypes Classification Model Using Sample Network Fusion of Multi Omic Data",
+     "2023",
+     "2026"
+    ]
+   ],
+   "profile": "aszuraini"
+  },
+  {
+   "name": "Assoc. Prof. Dr. Mohd Adham bin Isa",
+   "role": "Associate Professor",
+   "department": "Software Engineering",
+   "email": "mohdadham@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Software Design and Architecture",
+    "Software Testing and Quality Assurance",
+    "Software Configuration Management",
+    "Software Development and Engineering"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2013"
+   ],
+   "projects": [
+    [
+     "Cross-National Validation and Evaluation of an AI-Enabled Mental Health Literacy Website for University Students: a Mixed-Methods Study",
+     "2026",
+     "2029"
+    ],
+    [
+     "NFCC 4.2 : Development of Structured Reposity&#44; Preparation and Compilation of Comprehensive Legal&#44; Case Law&#44; Research&#44; Typology&#44; Red Flag and Financial Crime Data",
+     "2026",
+     "2026"
+    ],
+    [
+     "Development of AI-Enabled Shariah Decision Support Tools for iFikr 3.0",
+     "2026",
+     "2026"
+    ]
+   ],
+   "profile": "mohdadham",
+   "post": "Head of Software Engineering",
+   "post_email": "hod-se@utm.my"
+  },
+  {
+   "name": "Prof. Ts. Dr. Ali bin Selamat",
+   "role": "Professor",
+   "department": "Software Engineering",
+   "email": "aselamat@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Digital and Cyber Security"
+   ],
+   "phd": [
+    "Osaka University",
+    "2003"
+   ],
+   "projects": [
+    [
+     "Advanced Malware Detection And Classification Using Hybrid Deep Learning Techniques And Memory Forensics In Portable Executables",
+     "2026",
+     "2028"
+    ],
+    [
+     "Designing a Privacy-Aware Adaptive AI Framework for Personalized Digital Learning",
+     "2025",
+     "2027"
+    ],
+    [
+     "Phishing Website Detection via Deep Learning for Imbalanced Data Classification",
+     "2024",
+     "2024"
+    ]
+   ],
+   "profile": "aselamat"
+  },
+  {
+   "name": "Prof. Ts. Dr. Dayang Norhayati binti Abang Jawawi",
+   "role": "Professor",
+   "department": "Software Engineering",
+   "email": "dayang@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Engineering Software Development",
+    "ICT Education and Extension",
+    "Software Testing and Quality Assurance",
+    "Software Requirements Engineering",
+    "Component Based Software Development",
+    "Computational Engineering",
+    "Software Development and Engineering"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2002"
+   ],
+   "projects": [
+    [
+     "A Human-Centred Explainable AI Framework for Responsible Software Engineering Education in Collaborative Learning Environments",
+     "2026",
+     "2028"
+    ],
+    [
+     "Development of Research Ethics System using NO Code OR Low Code Technology",
+     "2024",
+     "2026"
+    ],
+    [
+     "A New Advanced Clustering Model in Producing High-Dimensional Test Cases for Effective Test Case Prioritization",
+     "2024",
+     "2027"
+    ]
+   ],
+   "profile": "dayang"
+  },
+  {
+   "name": "Prof. Ts. Dr. Wan Mohd Nasir bin Wan Kadir",
+   "role": "Professor",
+   "department": "Software Engineering",
+   "email": "wnasir@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Computer Aided Software Engineering (CASE) Tools",
+    "Model-Driven Software Engineering",
+    "Software Verification and Validation",
+    "Software Testing and Quality Assurance",
+    "Software Configuration Management",
+    "Software Design and Architecture",
+    "Software Technology",
+    "Software Development and Engineering"
+   ],
+   "phd": [
+    "UNI. of Manchester INS. SC. & Tech, UK",
+    "2005"
+   ],
+   "projects": [
+    [
+     "Enhancing Global Research Visibility and High-Impact Publications Through a Centralized Academic Publishing Hub and Strategic International Collaboration",
+     "2025",
+     "2028"
+    ],
+    [
+     "A New Dynamic Pruning Approach in EFSM-based Test Case Generation to Address State Explosion",
+     "2024",
+     "2026"
+    ],
+    [
+     "A New Advanced Clustering Model in Producing High-Dimensional Test Cases for Effective Test Case Prioritization",
+     "2024",
+     "2027"
+    ]
+   ],
+   "profile": "wnasir"
+  },
+  {
+   "name": "Assoc. Prof. Dr. Hishamuddin bin Asmuni @ Hasmuni",
+   "role": "Associate Professor",
+   "department": "Software Engineering",
+   "email": "hishamudin@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Soft Computing",
+    "Pattern and Image Recognition",
+    "Software Technology",
+    "Computer Graphics, Image Processing, Multimedia and e-Games"
+   ],
+   "phd": [
+    "University of Nottingham, United Kingdom",
+    "2008"
+   ],
+   "projects": [
+    [
+     "NT 3.3: Quantum-Driven Software Framework for Future Ready Straight Through Processing (STP) System",
+     "2025",
+     "2028"
+    ],
+    [
+     "F4+ 3.2: Animated Data Visualization and Extended Reality Simulator of Human Circulatory System",
+     "2024",
+     "2027"
+    ],
+    [
+     "New Malay Polysemy Word Sense Disambiguation Method based on Fuzzy Hypergraph for Malay Text Summarization",
+     "2023",
+     "2025"
+    ]
+   ],
+   "profile": "hishamudin"
+  },
+  {
+   "name": "Assoc. Prof. Dr. Mohd Yazid bin Idris",
+   "role": "Associate Professor",
+   "department": "Software Engineering",
+   "email": "yazid@utm.my",
+   "topics": [
+    "Software Design and Architecture",
+    "Digital Twin",
+    "Computer Intrusion Detection and Prevention System",
+    "Software Development and Engineering",
+    "Virtual and Extended Reality",
+    "Digital and Cyber Security"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2008"
+   ],
+   "projects": [
+    [
+     "Coe/rg 3.4: Data Visualization and Dashboard for Real-Time Monitoring of Offshore Platform Integrity",
+     "2025",
+     "2028"
+    ],
+    [
+     "MG2-71.0 - Farming Futures : Leveraging on Digital Twins for Sustainable Farming in Oman",
+     "2025",
+     "2027"
+    ],
+    [
+     "MG2-71.1 - Smart Cities Vertical Farming Digital Twin",
+     "2025",
+     "2027"
+    ]
+   ],
+   "profile": "yazid"
+  },
+  {
+   "name": "Assoc. Prof. Dr. Radziah binti Mohamad",
+   "role": "Associate Professor",
+   "department": "Software Engineering",
+   "email": "radziahm@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Software Requirements Engineering",
+    "Software Testing and Quality Assurance",
+    "Software Development and Engineering"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2007"
+   ],
+   "projects": [
+    [
+     "Pemindahan Ilmu Model Penerimagunaan Bertanggungjawab bagi Kecerdasan Buatan Generatif Dalam Kalangan Peguam Syarie di Jabatan Kehakiman Syariah Malaysia",
+     "2026",
+     "2028"
+    ],
+    [
+     "Adaptive Test Cases Selection Model for Deep Learning System",
+     "2024",
+     "2026"
+    ],
+    [
+     "Ontology-Based Learning Analytics Framework for Students’ Digital Competencies Discovery",
+     "2024",
+     "2027"
+    ]
+   ],
+   "profile": "radziahm"
+  },
+  {
+   "name": "Assoc. Prof. Ts. Dr. Rohayanti binti Hassan",
+   "role": "Associate Professor",
+   "department": "Software Engineering",
+   "email": "rohayanti@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Software Requirements Engineering",
+    "Pattern and Image Recognition",
+    "Natural Language Processing",
+    "Computational Linguistic in Machine Learning",
+    "Software Testing and Quality Assurance",
+    "Software Development and Engineering",
+    "Computer Graphics, Image Processing, Multimedia and e-Games",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2011"
+   ],
+   "projects": [
+    [
+     "Pemindahan Ilmu Model Penerimagunaan Bertanggungjawab bagi Kecerdasan Buatan Generatif Dalam Kalangan Peguam Syarie di Jabatan Kehakiman Syariah Malaysia",
+     "2026",
+     "2028"
+    ],
+    [
+     "NT 3.3: Quantum-Driven Software Framework for Future Ready Straight Through Processing (STP) System",
+     "2025",
+     "2028"
+    ],
+    [
+     "Exploring Foundational Theories and Mechanisms for Dynamic 3D Cardiovascular Modeling in Human Digital Twin of Circulatory System",
+     "2025",
+     "2028"
+    ]
+   ],
+   "profile": "rohayanti"
+  },
+  {
+   "name": "Dr. Adila Firdaus binti Arbain",
+   "role": "Senior Lecturer",
+   "department": "Software Engineering",
+   "email": "adilafirdaus@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Software Tools",
+    "Software Development and Engineering"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2016"
+   ],
+   "projects": [
+    [
+     "Development of Volatile Commodity Forecast Prototype",
+     "2024",
+     "2025"
+    ],
+    [
+     "An Integrated Industry 4.0 Technology Framework in The Distribution of Inheritance of Muslim in Malaysia",
+     "2022",
+     "2026"
+    ],
+    [
+     "SOFTWARE TESTING AND SOFTWARE MAINTENANCE OF JOHOR STATE LEGISLATIVE ASSEMBLY MANAGEMENT INFORMATION SYSTEM (e-ADUN)",
+     "2021",
+     "2024"
+    ]
+   ],
+   "profile": "adilafirdaus"
+  },
+  {
+   "name": "Dr. Alif Ridzuan bin Khairuddin",
+   "role": "Senior Lecturer",
+   "department": "Software Engineering",
+   "email": "alifridzuan@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Software Testing and Quality Assurance",
+    "Predictive Analytics in Machine Learning",
+    "Software Development and Engineering",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2022"
+   ],
+   "projects": [
+    [
+     "The Johor Civic Perspectives, Public Opinion, and Behavioural Index (J-CPBI)",
+     "2026",
+     "2028"
+    ],
+    [
+     "Hibiscraft",
+     "2026",
+     "2027"
+    ],
+    [
+     "NT 3.2: STP Transactions Modelling for Quantum-based Financial Technology Solution",
+     "2025",
+     "2028"
+    ]
+   ],
+   "profile": "alifridzuan"
+  },
+  {
+   "name": "Dr. Asraful Syifaa' binti Ahmad",
+   "role": "Senior Lecturer",
+   "department": "Software Engineering",
+   "email": "asrafulsyifaa@utm.my",
+   "topics": [
+    "Computer System and Organisation"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2025"
+   ],
+   "profile": "asrafulsyifaa"
+  },
+  {
+   "name": "Dr. Jamilah binti Mahmood",
+   "role": "Senior Lecturer",
+   "department": "Software Engineering",
+   "email": "jamilah.mahmood@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Information System Implementation and Adoption",
+    "Information Systems"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2020"
+   ],
+   "projects": [
+    [
+     "LSPB 1.6 : Kajian dan Penyediaan Rangka Tindakan Green dan Smart Terminal Blueprint untuk Terminal Larkin Sentral: Bidang Tumpuan Infrastruktur Teknologi Pintar (Focus Area 6)",
+     "2024",
+     "2026"
+    ],
+    [
+     "Multi-Dimensional Model to Improve the Participation of Massive Open Online Course Instructors in Higher Education",
+     "2022",
+     "2024"
+    ]
+   ],
+   "profile": "jamilah.mahmood"
+  },
+  {
+   "name": "Ts. Dr. Johanna binti Ahmad",
+   "role": "Senior Lecturer",
+   "department": "Software Engineering",
+   "email": "johanna@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Computer Architecture",
+    "ICT Education and Extension",
+    "Predictive Analytics in Machine Learning",
+    "Software Testing and Quality Assurance",
+    "Software Metrics",
+    "Computer System and Organisation",
+    "Artificial Intelligence and Machine Learning",
+    "Software Development and Engineering"
+   ],
+   "phd": [
+    "Universiti Putra Malaysia",
+    "2019"
+   ],
+   "projects": [
+    [
+     "Pemindahan Ilmu Model Penerimagunaan Bertanggungjawab bagi Kecerdasan Buatan Generatif Dalam Kalangan Peguam Syarie di Jabatan Kehakiman Syariah Malaysia",
+     "2026",
+     "2028"
+    ],
+    [
+     "NT 3.3: Quantum-Driven Software Framework for Future Ready Straight Through Processing (STP) System",
+     "2025",
+     "2028"
+    ],
+    [
+     "NT 1.5: Rapid Prototyping for Cloud-Based Malay Machine Translation, MyTranslate",
+     "2025",
+     "2027"
+    ]
+   ],
+   "profile": "johanna"
+  },
+  {
+   "name": "Dr. Mohamad Razib bin Othman",
+   "role": "Senior Lecturer",
+   "department": "Software Engineering",
+   "email": "razib@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Mobility Service Integration",
+    "Software Process Models",
+    "Optimization in Machine Learning",
+    "Next Generation Networking and Internet of Thing (IOT) Infrastructure",
+    "Software Development and Engineering",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2008"
+   ],
+   "projects": [
+    [
+     "The Design of Command Centre Dashboard of Multi-Criteria Decision Making Using Business Intelligence and Big Data Analytics",
+     "2022",
+     "2025"
+    ],
+    [
+     "The Design of Full Feature IoT Solutions for Intelligent Real-Time Remote Tracking and Monitoring of Moveable Objects",
+     "2022",
+     "2025"
+    ],
+    [
+     "Pelaksanaan Kajian Penambahbaikan Proses Perniagaan untuk Badan Kawal Selia Air Johor (Bakaj)",
+     "2020",
+     "2021"
+    ]
+   ],
+   "profile": "razib"
+  },
+  {
+   "name": "Dr. Mohd Razak bin Samingan",
+   "role": "Senior Lecturer",
+   "department": "Software Engineering",
+   "email": "mrazak@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Component Based Software Development",
+    "Software Design and Architecture",
+    "Software Development and Engineering"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2017"
+   ],
+   "projects": [
+    [
+     "MG1-35.1 : Developing Web Application for Learning Computer Science (WALCS) Using Checklist-Based Framework",
+     "2024",
+     "2025"
+    ],
+    [
+     "MG1-35.0 : Lanjutan bagi Kajian dan Pelaksanaan Platform Digital di Wilayah KEJORA di bawah Centre for Advancement in Rural Education Informatics iCARE UTM-KEJORA",
+     "2023",
+     "2025"
+    ],
+    [
+     "Lanjutan bagi Kajian dan Pelaksanaan Platform Digital di Wilayah KEJORA di bawah Centre for Advancement in Rural Education Informatics iCARE UTM-KEJORA",
+     "2023",
+     "2025"
+    ]
+   ],
+   "profile": "mrazak"
+  },
+  {
+   "name": "Dr. Muhammad Khatibsyarbini",
+   "role": "Senior Lecturer",
+   "department": "Software Engineering",
+   "email": "khatibsyarbini@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Software Project Management",
+    "Software Process Models",
+    "Software Development and Engineering"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2022"
+   ],
+   "projects": [
+    [
+     "NT 3.2: STP Transactions Modelling for Quantum-based Financial Technology Solution",
+     "2025",
+     "2028"
+    ],
+    [
+     "Enhancing Firefly Algorithm with Grover’s Search into A Quantum-Based Swarm Techniques for String-Based Test Case Prioritization in Software Testing",
+     "2024",
+     "2026"
+    ],
+    [
+     "A New Advanced Clustering Model in Producing High-Dimensional Test Cases for Effective Test Case Prioritization",
+     "2024",
+     "2027"
+    ]
+   ],
+   "profile": "khatibsyarbini"
+  },
+  {
+   "name": "Dr. Muhammad Luqman bin Mohd Shafie",
+   "role": "Senior Lecturer",
+   "department": "Software Engineering",
+   "email": "muhammadluqman.ms@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Software Project Management",
+    "Software Process Models",
+    "Software Development and Engineering"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2023"
+   ],
+   "projects": [
+    [
+     "NFCC 5.1 : Research Study on the Development of the Virtual Assistant to Support the Duties of Criminal Investigating Officers",
+     "2026",
+     "2026"
+    ],
+    [
+     "Lightweight Adaptive Federated Tiny Learning as a Resource Conscious Framework for Federated Learning on Microcontroller Based IoT Devices",
+     "2025",
+     "2027"
+    ],
+    [
+     "NT 3.3: Quantum-Driven Software Framework for Future Ready Straight Through Processing (STP) System",
+     "2025",
+     "2028"
+    ]
+   ],
+   "profile": "muhammadluqman.ms"
+  },
+  {
+   "name": "Ts. Dr. Nor Azizah binti Sa'adon",
+   "role": "Senior Lecturer",
+   "department": "Software Engineering",
+   "email": "azizahsaadon@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Software Design and Architecture",
+    "Software Development and Engineering"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2017"
+   ],
+   "projects": [
+    [
+     "A Human-Centred Explainable AI Framework for Responsible Software Engineering Education in Collaborative Learning Environments",
+     "2026",
+     "2028"
+    ],
+    [
+     "Self Adaptive Service Discovery Theoretical Framework for Dynamic Mobile Environment",
+     "2021",
+     "2024"
+    ],
+    [
+     "Adaptive Learning Framework using Educational Robotics for Computational Thinking Education",
+     "2020",
+     "2023"
+    ]
+   ],
+   "profile": "azizahsaadon"
+  },
+  {
+   "name": "Dr. Noraini binti Ibrahim",
+   "role": "Senior Lecturer",
+   "department": "Software Engineering",
+   "email": "noraini_ib@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Software Requirements Engineering",
+    "Software Development and Engineering"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2015"
+   ],
+   "projects": [
+    [
+     "A Novel Multi-Layer Transformer Model in Producing Prioritized Non-Trivial Mutants for Effective and Affordable Software Mutation Testing",
+     "2023",
+     "2026"
+    ],
+    [
+     "A Framework for Software Quality Assurance for Data-Intensive System",
+     "2022",
+     "2022"
+    ],
+    [
+     "Kajian Keberkesanan Item-Item Penilaian Pengajaran ODL bagi Pensyarah Secara Elektronik",
+     "2021",
+     "2023"
+    ]
+   ],
+   "profile": "noraini_ib"
+  },
+  {
+   "name": "Dr. Norsham binti Idris",
+   "role": "Senior Lecturer",
+   "department": "Software Engineering",
+   "email": "norsham@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Soft Computing",
+    "Software Technology"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2015"
+   ],
+   "projects": [
+    [
+     "Ontology-Based Learning Analytics Framework for Students’ Digital Competencies Discovery",
+     "2024",
+     "2027"
+    ],
+    [
+     "MG1-35.1 : Developing Web Application for Learning Computer Science (WALCS) Using Checklist-Based Framework",
+     "2024",
+     "2025"
+    ],
+    [
+     "MG1-35.0 : Lanjutan bagi Kajian dan Pelaksanaan Platform Digital di Wilayah KEJORA di bawah Centre for Advancement in Rural Education Informatics iCARE UTM-KEJORA",
+     "2023",
+     "2025"
+    ]
+   ],
+   "profile": "norsham"
+  },
+  {
+   "name": "Dr. Ruhaidah binti Samsudin",
+   "role": "Senior Lecturer",
+   "department": "Software Engineering",
+   "email": "ruhaidah@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Predictive Analytics in Machine Learning",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2012"
+   ],
+   "projects": [
+    [
+     "Research and Development of a Secure Subscription-Based Framework for Energy Optimization Tool",
+     "2025",
+     "2026"
+    ],
+    [
+     "Kerangka Kebolehpasaran Kemahiran Teknologi Digital Pelajar Kejuruteraan Elektrik dan Elektronik di Institusi Pendidikan dan Latihan Teknikal dan Vokasional Di Malaysia",
+     "2024",
+     "2026"
+    ],
+    [
+     "Improved The Identification of Human-Object Interactions via The Interactivity Recognition Graph Neural Network (IR-GNN) Model",
+     "2023",
+     "2025"
+    ]
+   ],
+   "profile": "ruhaidah"
+  },
+  {
+   "name": "Dr. Shahliza binti Abd Halim",
+   "role": "Senior Lecturer",
+   "department": "Software Engineering",
+   "email": "shahliza@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Software Testing and Quality Assurance",
+    "Software Development and Engineering"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2016"
+   ],
+   "projects": [
+    [
+     "A Human-Centred Explainable AI Framework for Responsible Software Engineering Education in Collaborative Learning Environments",
+     "2026",
+     "2028"
+    ],
+    [
+     "A Framework for Software Quality Assurance for Data-Intensive System",
+     "2022",
+     "2022"
+    ],
+    [
+     "SOFTWARE TESTING AND SOFTWARE MAINTENANCE OF JOHOR STATE LEGISLATIVE ASSEMBLY MANAGEMENT INFORMATION SYSTEM (e-ADUN)",
+     "2021",
+     "2024"
+    ]
+   ],
+   "profile": "shahliza"
+  },
+  {
+   "name": "Dr. Sim Hiew Moi",
+   "role": "Senior Lecturer",
+   "department": "Software Engineering",
+   "email": "hiewmoi@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Neural network for Machine Learning",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2014"
+   ],
+   "projects": [
+    [
+     "Intelligent Video Server Setup and Abnormal Detection System Project",
+     "2026",
+     "2027"
+    ],
+    [
+     "NT 3.4 : Quantum Computational AI Models for Robust STP Transaction Processing",
+     "2025",
+     "2028"
+    ],
+    [
+     "F4+ 3.2: Animated Data Visualization and Extended Reality Simulator of Human Circulatory System",
+     "2024",
+     "2027"
+    ]
+   ],
+   "profile": "hiewmoi"
+  },
+  {
+   "name": "Dr. Ummu Hani' binti Hair Zaki",
+   "role": "Senior Lecturer",
+   "department": "Software Engineering",
+   "email": "ummu.hani@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Software Development and Engineering"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2025"
+   ],
+   "profile": "ummu.hani"
+  },
+  {
+   "name": "Dr. Zalmiyah binti Zakaria",
+   "role": "Senior Lecturer",
+   "department": "Software Engineering",
+   "email": "zalmiyah@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Optimization in Machine Learning",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2009"
+   ],
+   "projects": [
+    [
+     "F4+ 3.3: Integrating XAI for Automated Diagnosis and Generative AI for Smart Prescription for Cardiovascular Diseases",
+     "2024",
+     "2027"
+    ],
+    [
+     "Continuous Learning Code-Mixed Embeddings with Recurrent Neural Networks to Solve Code Mixing in Malay Chatbot",
+     "2024",
+     "2027"
+    ],
+    [
+     "Augmented Fine-Grained Multimodal User Interaction with Proximal Policy Optimization for Prioritizing Android Application Test Cases",
+     "2024",
+     "2027"
+    ]
+   ],
+   "profile": "zalmiyah"
+  },
+  {
+   "name": "Norizam bin Katmon",
+   "role": "Lecturer",
+   "department": "Software Engineering",
+   "email": "rizam@utm.my",
+   "group": "Software Engineering Research Group (SERG)",
+   "topics": [
+    "Software Design and Architecture",
+    "Software Development and Engineering"
+   ],
+   "projects": [
+    [
+     "Pemindahan Ilmu Model Penerimagunaan Bertanggungjawab bagi Kecerdasan Buatan Generatif Dalam Kalangan Peguam Syarie di Jabatan Kehakiman Syariah Malaysia",
+     "2026",
+     "2028"
+    ]
+   ],
+   "profile": "rizam"
+  },
+  {
+   "name": "Assoc. Prof. Ts. Dr. Farhan bin Mohamed",
+   "role": "Associate Professor",
+   "department": "Emergent Computing",
+   "email": "farhan@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Analysis of Algorithms and Complexity",
+    "Computation Theory and Mathematics"
+   ],
+   "phd": [
+    "University Wales Swansea U.K",
+    "2014"
+   ],
+   "projects": [
+    [
+     "E-Dronelab: a Digital Drone Unified Mobile-Web Ecosystem",
+     "2026",
+     "2027"
+    ],
+    [
+     "Alternating Direction Method of Multipliers-based Hybrid Diffusion and Total Variation Maximum a Posteriori Framework for Imaging Inverse Problems",
+     "2026",
+     "2029"
+    ],
+    [
+     "COE/RG 3.3: Advanced Digital Twin Model of Offshore Monopod Platform incorporating Real-Time Monitoring Data for Structure Remaining Capacity subject to Corrosion and Wave Impact",
+     "2025",
+     "2028"
+    ]
+   ],
+   "profile": "farhan",
+   "post": "Deputy Dean (Research, Innovation and Development) and Head of Emergent Computing",
+   "post_email": "tdpifc@utm.my"
+  },
+  {
+   "name": "Prof. Ts. Dr. Mohd Shafry bin Mohd Rahim",
+   "role": "Professor",
+   "department": "Emergent Computing",
+   "email": "shafry@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Digital Image Processing Algorithm and Techniques",
+    "Computer Graphics, Image Processing, Multimedia and e-Games"
+   ],
+   "phd": [
+    "Universiti Pertanian Malaysia",
+    "2008"
+   ],
+   "projects": [
+    [
+     "Multimodal AI-Driven XR Space with Lifelike Holographic Intelligent Avatar",
+     "2026",
+     "2028"
+    ],
+    [
+     "Kajian Lapangan Prestasi Pusat Khidmat Rakyat Parlimen Shah Alam",
+     "2024",
+     "2025"
+    ],
+    [
+     "BIL 1.3 : An Intelligent Text-Based Image Retrieval Techniques Using Hybrid Neural Network",
+     "2024",
+     "2028"
+    ]
+   ],
+   "profile": "shafry"
+  },
+  {
+   "name": "Prof. Dr. Mohd Shahrizal bin Sunar",
+   "role": "Professor",
+   "department": "Emergent Computing",
+   "email": "shahrizal@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Human Computer Interaction (HCI), User Interface, User Experience (UX)",
+    "Graphics Algorithm and Techniques",
+    "Gamification Techniques and Approaches",
+    "Virtual Reality",
+    "Digital Twin",
+    "Virtual and Extended Reality",
+    "Computer Graphics, Image Processing, Multimedia and e-Games"
+   ],
+   "phd": [
+    "Universiti Kebangsaan Malaysia",
+    "2008"
+   ],
+   "projects": [
+    [
+     "UTMsmartread: a Human-Centred Gamified Reading Application for the UTM Community",
+     "2026",
+     "2028"
+    ],
+    [
+     "New mHealth Gamification Framework based on Psychological Rehabilitation Factors of Chronic Illness Patients",
+     "2025",
+     "2028"
+    ],
+    [
+     "MG2-71.0 - Farming Futures : Leveraging on Digital Twins for Sustainable Farming in Oman",
+     "2025",
+     "2027"
+    ]
+   ],
+   "profile": "shahrizal"
+  },
+  {
+   "name": "Prof. Ts. Dr. Nor Azman bin Ismail",
+   "role": "Professor",
+   "department": "Emergent Computing",
+   "email": "azman@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Human Computer Interaction (HCI), User Interface, User Experience (UX)",
+    "Semantic Web",
+    "Interactive Multimedia (Multimodal Interaction, Adaptive Multimedia)",
+    "Virtual and Extended Reality",
+    "Web Technology",
+    "Computer Graphics, Image Processing, Multimedia and e-Games"
+   ],
+   "phd": [
+    "Louhborough Uni.of Tec,u.k",
+    "2007"
+   ],
+   "projects": [
+    [
+     "\"Sb-Cube (Sustainable Business: Community Upskilling & Business Ecosystem): Pemerkasaan Ekonomi Komuniti Sungai Balang Melalui Pengaktifan HAB Kafe Komuniti dan Pusat Pemasaran Produk Desa\"",
+     "2026",
+     "2028"
+    ],
+    [
+     "Enhancing Global Research Visibility and High-Impact Publications Through a Centralized Academic Publishing Hub and Strategic International Collaboration",
+     "2025",
+     "2028"
+    ],
+    [
+     "Development of AI-Driven Hologram of Tengku Abdul Rahman for Historical Education and Cultural Preservation",
+     "2024",
+     "2026"
+    ]
+   ],
+   "profile": "azman"
+  },
+  {
+   "name": "Assoc. Prof. Dr. Ajune Wanis binti Ismail",
+   "role": "Associate Professor",
+   "department": "Emergent Computing",
+   "email": "ajune@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Human Computer Interaction (HCI), User Interface, User Experience (UX)",
+    "Holographic and Real-Time Telepresence",
+    "Graphics Algorithm and Techniques",
+    "Virtual and Extended Reality",
+    "Virtual Reality",
+    "Computer Graphics, Image Processing, Multimedia and e-Games"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2017"
+   ],
+   "projects": [
+    [
+     "Multimodal AI-Driven XR Space with Lifelike Holographic Intelligent Avatar",
+     "2026",
+     "2028"
+    ],
+    [
+     "Iskandar Puteri Eco Warrior",
+     "2026",
+     "2027"
+    ],
+    [
+     "Langkah Warisan: An Extended Reality (XR) Zapin Dance Learning Prototype",
+     "2025",
+     "2027"
+    ]
+   ],
+   "profile": "ajune"
+  },
+  {
+   "name": "Assoc. Prof. Ts. Dr. Masitah binti Ghazali",
+   "role": "Associate Professor",
+   "department": "Emergent Computing",
+   "email": "masitah@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Human-Machine Interfacing",
+    "Software Quality",
+    "Human Computer Interaction (HCI), User Interface, User Experience (UX)",
+    "Personalised Digital Experience",
+    "Computer System and Organisation",
+    "Software Development and Engineering",
+    "Virtual and Extended Reality",
+    "Computer Graphics, Image Processing, Multimedia and e-Games"
+   ],
+   "phd": [
+    "University of Lancester, United Kingdom",
+    "2006"
+   ],
+   "projects": [
+    [
+     "New mHealth Gamification Framework based on Psychological Rehabilitation Factors of Chronic Illness Patients",
+     "2025",
+     "2028"
+    ],
+    [
+     "User Interface Design Approach for AI-assisted Learning Analytics Dashboard",
+     "2024",
+     "2027"
+    ],
+    [
+     "An Improved Adaptive Occlusion Resolving Method Based on Real-time Depth Sensing for Dynamic Objects in Mixed Reality",
+     "2024",
+     "2026"
+    ]
+   ],
+   "profile": "masitah",
+   "post": "Deputy Dean (Academic and Student Affairs)",
+   "post_email": "tdafc@utm.my"
+  },
+  {
+   "name": "Dr. Aida binti Ali",
+   "role": "Senior Lecturer",
+   "department": "Emergent Computing",
+   "email": "aida@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Human Computer Interaction (HCI), User Interface, User Experience (UX)",
+    "Pattern and Image Recognition",
+    "Predictive Analytics in Machine Learning",
+    "Virtual and Extended Reality",
+    "Computer Graphics, Image Processing, Multimedia and e-Games",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2014"
+   ],
+   "projects": [
+    [
+     "UTMSPC 2.3: UTM/UTMSPACE-SHYFTE Competency Training System",
+     "2023",
+     "2025"
+    ],
+    [
+     "Workforce Skill Sets Development for the IR4.0 Readiness",
+     "2020",
+     "2022"
+    ]
+   ],
+   "profile": "aida"
+  },
+  {
+   "name": "Dr. Cik Suhaimi bin Yusof",
+   "role": "Senior Lecturer",
+   "department": "Emergent Computing",
+   "email": "suhaimi@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Virtual and Extended Reality"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2023"
+   ],
+   "projects": [
+    [
+     "Readiness of Malaysian Youth on Digital Citizenship and Digital Leadership Towards Malaysian Smart Society",
+     "2024",
+     "2026"
+    ],
+    [
+     "AR MENU - Digital Twist To Menu Book",
+     "2020",
+     "2022"
+    ],
+    [
+     "A New Fast Method of Real-time 3D reconstruction using Multiples RGB-Depth Camera Streams for Mixed Reality Telepresence",
+     "2020",
+     "2023"
+    ]
+   ],
+   "profile": "suhaimi"
+  },
+  {
+   "name": "Dr. Fazliaty Edora binti Fadzli",
+   "role": "Senior Lecturer",
+   "department": "Emergent Computing",
+   "email": "fazliaty.edora@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Graphics Algorithm and Techniques",
+    "Computer Graphics, Image Processing, Multimedia and e-Games"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2022"
+   ],
+   "projects": [
+    [
+     "Multimodal AI-Driven XR Space with Lifelike Holographic Intelligent Avatar",
+     "2026",
+     "2028"
+    ],
+    [
+     "Iskandar Puteri Eco Warrior",
+     "2026",
+     "2027"
+    ],
+    [
+     "Dialect-aware Malay Colloquial Speech Translation Using Lightweight Neural Machine Translation for Augmented Reality Glasses",
+     "2025",
+     "2027"
+    ]
+   ],
+   "profile": "fazliaty.edora"
+  },
+  {
+   "name": "Ts. Dr. Goh Eg Su",
+   "role": "Senior Lecturer",
+   "department": "Emergent Computing",
+   "email": "eg.su@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Human Computer Interaction (HCI), User Interface, User Experience (UX)",
+    "Serious Games",
+    "Gamification Techniques and Approaches",
+    "Computer Graphics and Animations",
+    "Virtual and Extended Reality",
+    "Computer Graphics, Image Processing, Multimedia and e-Games"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2019"
+   ],
+   "projects": [
+    [
+     "Alternating Direction Method of Multipliers-based Hybrid Diffusion and Total Variation Maximum a Posteriori Framework for Imaging Inverse Problems",
+     "2026",
+     "2029"
+    ],
+    [
+     "F4+ 3.2: Animated Data Visualization and Extended Reality Simulator of Human Circulatory System",
+     "2024",
+     "2027"
+    ],
+    [
+     "Augmented Fine-Grained Multimodal User Interaction with Proximal Policy Optimization for Prioritizing Android Application Test Cases",
+     "2024",
+     "2027"
+    ]
+   ],
+   "profile": "eg.su"
+  },
+  {
+   "name": "Dr. Haswadi bin Hasan",
+   "role": "Senior Lecturer",
+   "department": "Emergent Computing",
+   "email": "haswadi@utm.my",
+   "group": "Applied Industrial Analytics (ALIAS)",
+   "topics": [
+    "Programming Techniques",
+    "Software Technology"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2014"
+   ],
+   "projects": [
+    [
+     "Public Sentiment Analysis Among Melaka Voters",
+     "2026",
+     "2027"
+    ],
+    [
+     "UTM-National Institute of Technology Kagoshima College on IOT and AI (Machine Learning) Training",
+     "2022",
+     "2025"
+    ],
+    [
+     "A Novel Approach for Classifying Forged Object in Video Forgery Detection using Convolutional Neural Network and Semantic Segmentation Algorithm",
+     "2020",
+     "2023"
+    ]
+   ],
+   "profile": "haswadi"
+  },
+  {
+   "name": "Dr. Md. Sah bin Salam",
+   "role": "Senior Lecturer",
+   "department": "Emergent Computing",
+   "email": "sah@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Artificial Intelligence and Machine Learning",
+    "Pattern and Image Recognition",
+    "Computer Graphics, Image Processing, Multimedia and e-Games"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2010"
+   ],
+   "projects": [
+    [
+     "Development of AI-Driven Hologram of Tengku Abdul Rahman for Historical Education and Cultural Preservation",
+     "2024",
+     "2026"
+    ],
+    [
+     "Object Detection Model in Manufacturing Processes based on Machine Learning Approach",
+     "2022",
+     "2024"
+    ],
+    [
+     "Text Dependent Speaker Identification",
+     "2022",
+     "2022"
+    ]
+   ],
+   "profile": "sah"
+  },
+  {
+   "name": "Dr. Muhammad Anwar bin Ahmad",
+   "role": "Senior Lecturer",
+   "department": "Emergent Computing",
+   "email": "muhammad.anwar@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Human Computer Interaction (HCI), User Interface, User Experience (UX)",
+    "Graphics Algorithm and Techniques",
+    "Virtual and Extended Reality",
+    "Computer Graphics, Image Processing, Multimedia and e-Games"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2024"
+   ],
+   "projects": [
+    [
+     "Iskandar Puteri Eco Warrior",
+     "2026",
+     "2027"
+    ],
+    [
+     "Langkah Warisan: An Extended Reality (XR) Zapin Dance Learning Prototype",
+     "2025",
+     "2027"
+    ],
+    [
+     "Dialect-aware Malay Colloquial Speech Translation Using Lightweight Neural Machine Translation for Augmented Reality Glasses",
+     "2025",
+     "2027"
+    ]
+   ],
+   "profile": "muhammad.anwar"
+  },
+  {
+   "name": "Nor Anita Fairos binti Ismail",
+   "role": "Senior Lecturer",
+   "department": "Emergent Computing",
+   "email": "noranita@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Human Computer Interaction (HCI), User Interface, User Experience (UX)",
+    "Interactive Multimedia (Multimodal Interaction, Adaptive Multimedia)",
+    "Virtual and Extended Reality",
+    "Computer Graphics, Image Processing, Multimedia and e-Games"
+   ],
+   "projects": [
+    [
+     "Digital Preservation of Zapin Dance on Metaverse",
+     "2024",
+     "2025"
+    ],
+    [
+     "Metaverse Transformative Digital Signage",
+     "2022",
+     "2023"
+    ],
+    [
+     "The Implementation of Gamification Module in Albayen Junior System",
+     "2021",
+     "2022"
+    ]
+   ],
+   "profile": "noranita"
+  },
+  {
+   "name": "Dr. Norhaida binti Mohd Suaib",
+   "role": "Senior Lecturer",
+   "department": "Emergent Computing",
+   "email": "haida@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Virtual Reality",
+    "Data Visualisation in Computer Graphics",
+    "Pattern and Image Recognition",
+    "Graphics Algorithm and Techniques",
+    "Serious Games",
+    "Virtual and Extended Reality",
+    "Computer Graphics, Image Processing, Multimedia and e-Games"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2015"
+   ],
+   "projects": [
+    [
+     "Multimodal AI-Driven XR Space with Lifelike Holographic Intelligent Avatar",
+     "2026",
+     "2028"
+    ],
+    [
+     "Langkah Warisan: An Extended Reality (XR) Zapin Dance Learning Prototype",
+     "2025",
+     "2027"
+    ],
+    [
+     "New mHealth Gamification Framework based on Psychological Rehabilitation Factors of Chronic Illness Patients",
+     "2025",
+     "2028"
+    ]
+   ],
+   "profile": "haida"
+  },
+  {
+   "name": "Dr. Nur Zuraifah Syazrah binti Othman",
+   "role": "Senior Lecturer",
+   "department": "Emergent Computing",
+   "email": "zuraifah@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Human Computer Interaction (HCI), User Interface, User Experience (UX)",
+    "Interactive Multimedia (Multimodal Interaction, Adaptive Multimedia)",
+    "Gamification Techniques and Approaches",
+    "Virtual and Extended Reality",
+    "Computer Graphics, Image Processing, Multimedia and e-Games"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2018"
+   ],
+   "projects": [
+    [
+     "New mHealth Gamification Framework based on Psychological Rehabilitation Factors of Chronic Illness Patients",
+     "2025",
+     "2028"
+    ],
+    [
+     "BIL 1.5 : Single mage to 3D Object with Multi-View Generation and 3D Diffusion for Intelligent Cargo and Baggage Screening Application",
+     "2024",
+     "2028"
+    ],
+    [
+     "User Interface Design Approach for AI-assisted Learning Analytics Dashboard",
+     "2024",
+     "2027"
+    ]
+   ],
+   "profile": "zuraifah"
+  },
+  {
+   "name": "Dr. Pang Yee Yong",
+   "role": "Senior Lecturer",
+   "department": "Emergent Computing",
+   "email": "yeeyongpang@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Interactive Multimedia (Multimodal Interaction, Adaptive Multimedia)",
+    "Computer Graphics, Image Processing, Multimedia and e-Games"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2016"
+   ],
+   "projects": [
+    [
+     "Nfcc 3.2 & Nfcc 3.3: Development of Eight (8) Elective Modules Under the Investigation Techniques Domain, Learning Multimedia. Support for Multimedia Content Development Multimedia Content Tool for Supporting Multimedia Content Development and Online Learning Platform; and Development of Cfip Accreditation for Academic Program",
+     "2026",
+     "2026"
+    ],
+    [
+     "Intelligent Video Server Setup and Abnormal Detection System Project",
+     "2026",
+     "2027"
+    ],
+    [
+     "Public Sentiment Analysis Among Johor Voters",
+     "2026",
+     "2027"
+    ]
+   ],
+   "profile": "yeeyongpang"
+  },
+  {
+   "name": "Ts. Dr. Sarina binti Sulaiman",
+   "role": "Senior Lecturer",
+   "department": "Emergent Computing",
+   "email": "sarina@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Predictive Analytics in Machine Learning",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2012"
+   ],
+   "projects": [
+    [
+     "User Interface Design Approach for AI-assisted Learning Analytics Dashboard",
+     "2024",
+     "2027"
+    ],
+    [
+     "Multi-Cropped Convolution Neural Network with Adaptive Weighted Loss Function for Ischemic Stroke Segmentation",
+     "2024",
+     "2027"
+    ],
+    [
+     "Study of Community Empowerment and Engagement using Computer-Mediated Platform",
+     "2023",
+     "2025"
+    ]
+   ],
+   "profile": "sarina"
+  },
+  {
+   "name": "Dr. Shafaatunnur binti Hassan",
+   "role": "Senior Lecturer",
+   "department": "Emergent Computing",
+   "email": "shafaatunnur@utm.my",
+   "group": "Cyber Physical System (CPS)",
+   "topics": [
+    "Neural, Evolutionary and Fuzzy Computation",
+    "Neural network for Machine Learning",
+    "Deep Learning for Machine Learning",
+    "Optimization in Machine Learning",
+    "Predictive Analytics in Machine Learning",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2014"
+   ],
+   "projects": [
+    [
+     "Quantum-Enhanced Medical Image Segmentation: a Hybrid Algorithmic Framework for Early-Stage Tumor Detection in Multi-Modal Scans",
+     "2026",
+     "2028"
+    ],
+    [
+     "Optimizing CNN Models through Adaptive Hyperparameter Tuning for Medical Images",
+     "2024",
+     "2025"
+    ],
+    [
+     "SWK 6.1 : The Socio-economic Impacts of Ecotourism for Wildlife Conservation and Sustainable Livelihood",
+     "2024",
+     "2026"
+    ]
+   ],
+   "profile": "shafaatunnur"
+  },
+  {
+   "name": "Dr. Suriati binti Sadimon",
+   "role": "Senior Lecturer",
+   "department": "Emergent Computing",
+   "email": "suriati@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Neural network for Machine Learning",
+    "Computer Graphics, Image Processing, Multimedia and e-Games",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2017"
+   ],
+   "projects": [
+    [
+     "Extrapolated Alternating Minimization Algorithms for Nonconvex Nonsmooth Optimization Problems",
+     "2021",
+     "2023"
+    ]
+   ],
+   "profile": "suriati"
+  },
+  {
+   "name": "Dr. Tarmizi bin Adam",
+   "role": "Senior Lecturer",
+   "department": "Emergent Computing",
+   "email": "tarmizi.adam@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Mathematics and Statistics for ICT",
+    "Digital Image Processing Algorithm and Techniques",
+    "Mathematics for Special Application",
+    "Computer Graphics, Image Processing, Multimedia and e-Games"
+   ],
+   "phd": [
+    "Universiti Malaya",
+    "2019"
+   ],
+   "projects": [
+    [
+     "AI-Enhanced Conditional Generative Adversarial Networks for Cloud-Free Super Resolution Satellite Imagery Towards Smart Sustainable Agriculture",
+     "2026",
+     "2028"
+    ],
+    [
+     "Alternating Direction Method of Multipliers-based Hybrid Diffusion and Total Variation Maximum a Posteriori Framework for Imaging Inverse Problems",
+     "2026",
+     "2029"
+    ],
+    [
+     "NT 3.4 : Quantum Computational AI Models for Robust STP Transaction Processing",
+     "2025",
+     "2028"
+    ]
+   ],
+   "profile": "tarmizi.adam"
+  },
+  {
+   "name": "Dr. Jumail bin Taliba",
+   "role": "Lecturer",
+   "department": "Emergent Computing",
+   "email": "jumail@utm.my",
+   "group": "Virtual, Visualization and Vision (ViCubeLab)",
+   "topics": [
+    "Programming Techniques",
+    "Pattern and Image Recognition",
+    "Digital Image Processing Algorithm and Techniques",
+    "Software Design and Architecture",
+    "Vision Computing",
+    "Software Technology",
+    "Computer Graphics, Image Processing, Multimedia and e-Games",
+    "Software Development and Engineering"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2017"
+   ],
+   "projects": [
+    [
+     "BIL 1.5 : Single mage to 3D Object with Multi-View Generation and 3D Diffusion for Intelligent Cargo and Baggage Screening Application",
+     "2024",
+     "2028"
+    ],
+    [
+     "Text Dependent Speaker Identification",
+     "2022",
+     "2022"
+    ],
+    [
+     "Knowledge Transfer and Supplier Engagement Study for Mobile Ordering System (IMOS) at Malaysian Marine and Heavy Engineering company (MMHE)",
+     "2020",
+     "2021"
+    ]
+   ],
+   "profile": "jumail"
+  },
+  {
+   "name": "Assoc. Prof. Ismail Fauzi bin Isnin",
+   "role": "Associate Professor",
+   "department": "Computer Science",
+   "email": "ismailfauzi@utm.my",
+   "group": "Pervasive Computing (PCRG)",
+   "topics": [
+    "Pervasive Computing",
+    "Sensor Networks",
+    "Ad-Hoc Computing",
+    "Mobile Computing",
+    "Computer System and Organisation",
+    "Next Generation Networking and Internet of Thing (IOT) Infrastructure"
+   ],
+   "phd": [
+    "University of Plymouth",
+    "2011"
+   ],
+   "projects": [
+    [
+     "Lightweight Adaptive Federated Tiny Learning as a Resource Conscious Framework for Federated Learning on Microcontroller Based IoT Devices",
+     "2025",
+     "2027"
+    ],
+    [
+     "NT 3.1: SCALE-Q: Scalable Quantum Emulation through Advanced Noise Modelling and Fault-Tolerant Testing Frameworks",
+     "2025",
+     "2028"
+    ],
+    [
+     "Novel Congestion Control Schemes for Enhancing Energy Efficiency in Named Data Networking-Based Wireless Mesh Networks for the Internet of Things",
+     "2024",
+     "2027"
+    ]
+   ],
+   "profile": "ismailfauzi",
+   "post": "Head of Computer Science",
+   "post_email": "hod-cs@utm.my"
+  },
+  {
+   "name": "Prof. Dr. Anazida binti Zainal",
+   "role": "Professor",
+   "department": "Computer Science",
+   "email": "anazida@utm.my",
+   "group": "Information Assurance and Security Research Group (IASRG)",
+   "topics": [
+    "Cyber Threat and Intelligence",
+    "Digital and Cyber Security"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2011"
+   ],
+   "projects": [
+    [
+     "Multimodal AI-Driven XR Space with Lifelike Holographic Intelligent Avatar",
+     "2026",
+     "2028"
+    ],
+    [
+     "NFCC 4.2 : Development of Structured Reposity&#44; Preparation and Compilation of Comprehensive Legal&#44; Case Law&#44; Research&#44; Typology&#44; Red Flag and Financial Crime Data",
+     "2026",
+     "2026"
+    ],
+    [
+     "NFCC 4.1: Strategic Development of a Lead Financial Crime Research Institution in Malaysia Through International Benchmarking",
+     "2026",
+     "2026"
+    ]
+   ],
+   "profile": "anazida"
+  },
+  {
+   "name": "Prof. Ts. Dr. Kamalrulnizam bin Abu Bakar",
+   "role": "Professor",
+   "department": "Computer Science",
+   "email": "knizam@utm.my",
+   "group": "Pervasive Computing (PCRG)",
+   "topics": [
+    "Software-Defined Networking (SDN)",
+    "Ad-Hoc Computing",
+    "Next Generation Networking and Internet of Thing (IOT) Infrastructure"
+   ],
+   "phd": [
+    "UNI. of Aston,birmingham, United Kingdom",
+    "2004"
+   ],
+   "projects": [
+    [
+     "Exploring Foundational Theories and Mechanisms for Dynamic 3D Cardiovascular Modeling in Human Digital Twin of Circulatory System",
+     "2025",
+     "2028"
+    ],
+    [
+     "Distributed Learning Models for Mobile Robo-Assistants with Early Diagnosis and Accurate Warning Features for Cardiovascular Patients using Federated Learning Framework",
+     "2025",
+     "2028"
+    ],
+    [
+     "F4+ 3.5: Multiplatform Mobile Application for Human Digital Twin of Circulatory System",
+     "2024",
+     "2027"
+    ]
+   ],
+   "profile": "knizam"
+  },
+  {
+   "name": "Prof. Ts. Dr. Md Asri bin Ngadi",
+   "role": "Professor",
+   "department": "Computer Science",
+   "email": "dr.asri@utm.my",
+   "group": "Pervasive Computing (PCRG)",
+   "topics": [
+    "Ad-Hoc Computing",
+    "Next Generation Networking and Internet of Thing (IOT) Infrastructure"
+   ],
+   "phd": [
+    "UNI. of Aston,birmingham, United Kingdom",
+    "2005"
+   ],
+   "projects": [
+    [
+     "Formulating Hybrid Intrusion Detection Algorithms with XGBoost Classifier for Fileless Malware Attack Detection",
+     "2025",
+     "2028"
+    ],
+    [
+     "Lightweight Machine Learning Intrusion Detection for Resource Constrained Smart Home Internet of Thing Networks",
+     "2025",
+     "2027"
+    ],
+    [
+     "Novel Congestion Control Schemes for Enhancing Energy Efficiency in Named Data Networking-Based Wireless Mesh Networks for the Internet of Things",
+     "2024",
+     "2027"
+    ]
+   ],
+   "profile": "dr.asri"
+  },
+  {
+   "name": "Prof. Ts. Dr. Shukor bin Abd Razak",
+   "role": "Professor",
+   "department": "Computer Science",
+   "email": "shukorar@utm.my",
+   "group": "Information Assurance and Security Research Group (IASRG)",
+   "topics": [
+    "Next Generation Networking and IOT Infrastructure",
+    "Next Generation Networking and Internet of Thing (IOT) Infrastructure"
+   ],
+   "phd": [
+    "University of Plymouth",
+    "2007"
+   ],
+   "projects": [
+    [
+     "Fog-Based Ransomware Detection for the Internet of Medical Things using Lightweight Machine Learning Algorithms",
+     "2022",
+     "2025"
+    ],
+    [
+     "A New Irregular Non-Gaussian Adaptive Dempster-Shafer-Based Kalman Filter Algorithm for Fake News Detection",
+     "2021",
+     "2025"
+    ],
+    [
+     "Redundancy and Latency Reduction in Content Centric Network Using Popularity and Maturity Techniques",
+     "2021",
+     "2023"
+    ]
+   ],
+   "profile": "shukorar"
+  },
+  {
+   "name": "Assoc. Prof. Dr. Mohd Murtadha bin Mohamad",
+   "department": "Computer Science",
+   "email": "murthadha@utm.my"
+  },
+  {
+   "name": "Assoc. Prof. Ts. Dr. Siti Hajar binti Othman",
+   "department": "Computer Science",
+   "email": "sitihajar@utm.my"
+  },
+  {
+   "name": "Dr. Danlami Gabi",
+   "role": "Senior Lecturer",
+   "department": "Computer Science",
+   "email": "gabi@utm.my",
+   "group": "Pervasive Computing (PCRG)",
+   "topics": [
+    "Quantum Computing",
+    "Cyber Threat and Intelligence",
+    "Computer System and Organisation",
+    "Digital and Cyber Security"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2018"
+   ],
+   "profile": "gabi"
+  },
+  {
+   "name": "Dr. Farkhana binti Muchtar",
+   "role": "Senior Lecturer",
+   "department": "Computer Science",
+   "email": "farkhana@utm.my",
+   "group": "Pervasive Computing (PCRG)",
+   "topics": [
+    "Next Generation Networking and IOT Infrastructure",
+    "Next Generation Networking and Internet of Thing (IOT) Infrastructure"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2022"
+   ],
+   "projects": [
+    [
+     "Lightweight Adaptive Federated Tiny Learning as a Resource Conscious Framework for Federated Learning on Microcontroller Based IoT Devices",
+     "2025",
+     "2027"
+    ],
+    [
+     "Lightweight Machine Learning Intrusion Detection for Resource Constrained Smart Home Internet of Thing Networks",
+     "2025",
+     "2027"
+    ],
+    [
+     "Artificial Intelligent Powered Taekwondo Coaching and Certification Platform for Inclusive Athlete Development (MAPPED)",
+     "2025",
+     "2026"
+    ]
+   ],
+   "profile": "farkhana"
+  },
+  {
+   "name": "Ts. Hazinah binti Kutty Mammi",
+   "role": "Senior Lecturer",
+   "department": "Computer Science",
+   "email": "hazinah@utm.my",
+   "group": "Information Assurance and Security Research Group (IASRG)",
+   "topics": [
+    "Digital Authentication System",
+    "Data Security Data and Digital Security and Privacy",
+    "Digital and Cyber Security"
+   ],
+   "projects": [
+    [
+     "NFCC 5.2 : Research Study on the Development of the Scam Matrixx Navigator to Support the Operations of Scam Prevention Officers",
+     "2026",
+     "2026"
+    ],
+    [
+     "NFCC 3.1: Development of Eight (8) Elective Modules Under the Crime Investigations and Investigation Techniques Domain, Comprising Study Guides, Case Studies, and Assessment Question Banks",
+     "2026",
+     "2026"
+    ],
+    [
+     "Kajian Pengenalpastian Faktor dan Pembangunan Modul Kaedah Pencegahan Masalah Reviktimisasi Penipuan Siber di Kalangan Orang Awam di Malaysia",
+     "2025",
+     "2026"
+    ]
+   ],
+   "profile": "hazinah"
+  },
+  {
+   "name": "Ts. Dr. Johan bin Mohamad Sharif",
+   "role": "Senior Lecturer",
+   "department": "Computer Science",
+   "email": "johan@utm.my",
+   "group": "Pervasive Computing (PCRG)",
+   "topics": [
+    "Sensor Networks",
+    "Next Generation Networking and Internet of Thing (IOT) Infrastructure"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2012"
+   ],
+   "projects": [
+    [
+     "Lightweight Machine Learning Intrusion Detection for Resource Constrained Smart Home Internet of Thing Networks",
+     "2025",
+     "2027"
+    ],
+    [
+     "Novel Congestion Control Schemes for Enhancing Energy Efficiency in Named Data Networking-Based Wireless Mesh Networks for the Internet of Things",
+     "2024",
+     "2027"
+    ],
+    [
+     "Scalable Practical Byzantine Fault Tolerance (PBFT) Based on Cryptographic Enhancements",
+     "2023",
+     "2027"
+    ]
+   ],
+   "profile": "johan"
+  },
+  {
+   "name": "Lizawati binti Mi Yusuf",
+   "role": "Senior Lecturer",
+   "department": "Computer Science",
+   "email": "lizawati@utm.my",
+   "group": "Intelligent Informatics Research Group (IIRG)",
+   "topics": [
+    "Optimization in Machine Learning",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "projects": [
+    [
+     "Decision-Grounded Routing for LLM-Guided Multi-Agent Orchestration",
+     "2025",
+     "2027"
+    ],
+    [
+     "Development of An Integrated AI & AR-Driven Tourism Module (AI Travel Buddy)",
+     "2025",
+     "2026"
+    ],
+    [
+     "Research and Development of a Secure Subscription-Based Framework for Energy Optimization Tool",
+     "2025",
+     "2026"
+    ]
+   ],
+   "profile": "lizawati"
+  },
+  {
+   "name": "Ts. Dr. Maheyzah binti Siraj",
+   "role": "Senior Lecturer",
+   "department": "Computer Science",
+   "email": "maheyzah@utm.my",
+   "group": "Information Assurance and Security Research Group (IASRG)",
+   "topics": [
+    "Computer Intrusion Detection and Prevention System",
+    "Data Security Data and Digital Security and Privacy",
+    "Digital and Cyber Security"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2012"
+   ],
+   "projects": [
+    [
+     "NFCC 5.2 : Research Study on the Development of the Scam Matrixx Navigator to Support the Operations of Scam Prevention Officers",
+     "2026",
+     "2026"
+    ],
+    [
+     "Nfcc 3.2 & Nfcc 3.3: Development of Eight (8) Elective Modules Under the Investigation Techniques Domain, Learning Multimedia. Support for Multimedia Content Development Multimedia Content Tool for Supporting Multimedia Content Development and Online Learning Platform; and Development of Cfip Accreditation for Academic Program",
+     "2026",
+     "2026"
+    ],
+    [
+     "Maximising Detection and Mitigation of DDoS Attacks in Software Defined Networks using Hybrid Machine Learning and Deep Learning Techniques",
+     "2026",
+     "2029"
+    ]
+   ],
+   "profile": "maheyzah"
+  },
+  {
+   "name": "Ts. Marina binti Arshad",
+   "department": "Computer Science",
+   "email": "marina@utm.my"
+  },
+  {
+   "name": "Dr. Mohd Kufaisal bin Mohd Sidik",
+   "role": "Senior Lecturer",
+   "department": "Computer Science",
+   "email": "kufaisal@utm.my",
+   "group": "Information Assurance and Security Research Group (IASRG)",
+   "topics": [
+    "Ad-Hoc Computing",
+    "Computer Intrusion Detection and Prevention System",
+    "Next Generation Networking and Internet of Thing (IOT) Infrastructure",
+    "Digital and Cyber Security"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2018"
+   ],
+   "projects": [
+    [
+     "Nfcc 3.2 & Nfcc 3.3: Development of Eight (8) Elective Modules Under the Investigation Techniques Domain, Learning Multimedia. Support for Multimedia Content Development Multimedia Content Tool for Supporting Multimedia Content Development and Online Learning Platform; and Development of Cfip Accreditation for Academic Program",
+     "2026",
+     "2026"
+    ],
+    [
+     "Lightweight Machine Learning Intrusion Detection for Resource Constrained Smart Home Internet of Thing Networks",
+     "2025",
+     "2027"
+    ],
+    [
+     "Novel Congestion Control Schemes for Enhancing Energy Efficiency in Named Data Networking-Based Wireless Mesh Networks for the Internet of Things",
+     "2024",
+     "2027"
+    ]
+   ],
+   "profile": "kufaisal"
+  },
+  {
+   "name": "Ts. Dr. Mohd Zamri bin Osman",
+   "role": "Senior Lecturer",
+   "department": "Computer Science",
+   "email": "mohdzamri.osman@utm.my",
+   "group": "Information Assurance and Security Research Group (IASRG)",
+   "topics": [
+    "Cyber Threat and Intelligence",
+    "Predictive Analytics in Machine Learning",
+    "Digital and Cyber Security",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2018"
+   ],
+   "projects": [
+    [
+     "NFCC 5.1 : Research Study on the Development of the Virtual Assistant to Support the Duties of Criminal Investigating Officers",
+     "2026",
+     "2026"
+    ],
+    [
+     "Nfcc 3.2 & Nfcc 3.3: Development of Eight (8) Elective Modules Under the Investigation Techniques Domain, Learning Multimedia. Support for Multimedia Content Development Multimedia Content Tool for Supporting Multimedia Content Development and Online Learning Platform; and Development of Cfip Accreditation for Academic Program",
+     "2026",
+     "2026"
+    ],
+    [
+     "Strengthening Data Governance and Integration: a Strategic Study for Janm’s BIG Data Platform",
+     "2026",
+     "2026"
+    ]
+   ],
+   "profile": "mohdzamri.osman"
+  },
+  {
+   "name": "Dr. Muhalim bin Mohamed Amin",
+   "role": "Senior Lecturer",
+   "department": "Computer Science",
+   "email": "muhalim@utm.my",
+   "group": "Information Assurance and Security Research Group (IASRG)",
+   "topics": [
+    "Computer Intrusion Detection and Prevention System",
+    "Digital and Cyber Security"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2021"
+   ],
+   "projects": [
+    [
+     "Penyelidikan Kandungan Kurikulum, Pemetaan Kompetensi dan Penilaian Kompetensi bagi Kajian Semula Program Certified Financial Investigator Program (Cfip)",
+     "2024",
+     "2025"
+    ],
+    [
+     "\"R.J130000.7613.4C438\" : Malaysian Institute of Higher Learning Cyber Security Awareness Assessment and Talet Development Research Programme (MyCS Research Programme)",
+     "2020",
+     "2022"
+    ],
+    [
+     "Malaysian Institute of Higher Learning Cyber Security Awareness Assessment and Talent Development Research Programme (MyCS Programme)",
+     "2020",
+     "2026"
+    ]
+   ],
+   "profile": "muhalim"
+  },
+  {
+   "name": "Dr. Muhammad Zafran bin Muhammad Zaly Shah",
+   "role": "Senior Lecturer",
+   "department": "Computer Science",
+   "email": "m.zafran@utm.my",
+   "group": "Information Assurance and Security Research Group (IASRG)",
+   "topics": [
+    "Cyber Threat and Intelligence",
+    "Data Mining",
+    "Digital and Cyber Security",
+    "Data Storage and Database Technology"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2023"
+   ],
+   "projects": [
+    [
+     "NFCC 4.2 : Development of Structured Reposity&#44; Preparation and Compilation of Comprehensive Legal&#44; Case Law&#44; Research&#44; Typology&#44; Red Flag and Financial Crime Data",
+     "2026",
+     "2026"
+    ],
+    [
+     "NFCC 5.2 : Research Study on the Development of the Scam Matrixx Navigator to Support the Operations of Scam Prevention Officers",
+     "2026",
+     "2026"
+    ],
+    [
+     "NFCC 5.4: Research Study on Graph Network Analytics to Support the Investigation of Offences under the Anti-Money Laundering, Anti-Terrorism Financing and Proceeds of Unlawful Activities Act 2001 (AMLA)- Second Schedule",
+     "2026",
+     "2026"
+    ]
+   ],
+   "profile": "m.zafran"
+  },
+  {
+   "name": "Ts. Dr. Nur Haliza binti Abdul Wahab",
+   "role": "Senior Lecturer",
+   "department": "Computer Science",
+   "email": "nur.haliza@utm.my",
+   "group": "Pervasive Computing (PCRG)",
+   "topics": [
+    "Next Generation Networking and IOT Infrastructure",
+    "Next Generation Networking and Internet of Thing (IOT) Infrastructure"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2017"
+   ],
+   "projects": [
+    [
+     "The Johor Civic Perspectives, Public Opinion, and Behavioural Index (J-CPBI)",
+     "2026",
+     "2028"
+    ],
+    [
+     "A Secure Textual Information Fusion for Inter-Hospitals using Blockchain",
+     "2025",
+     "2026"
+    ],
+    [
+     "Artificial Intelligent Powered Taekwondo Coaching and Certification Platform for Inclusive Athlete Development (MAPPED)",
+     "2025",
+     "2026"
+    ]
+   ],
+   "profile": "nur.haliza"
+  },
+  {
+   "name": "Dr. Nurfazrina binti Mohd Zamry",
+   "role": "Senior Lecturer",
+   "department": "Computer Science",
+   "email": "nurfazrina.mz@utm.my",
+   "group": "Information Assurance and Security Research Group (IASRG)",
+   "topics": [
+    "Cyber Threat and Intelligence",
+    "Artificial Intelligence and Machine Learning",
+    "Digital and Cyber Security"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2022"
+   ],
+   "projects": [
+    [
+     "NFCC 4.1: Strategic Development of a Lead Financial Crime Research Institution in Malaysia Through International Benchmarking",
+     "2026",
+     "2026"
+    ],
+    [
+     "NFCC 5.2 : Research Study on the Development of the Scam Matrixx Navigator to Support the Operations of Scam Prevention Officers",
+     "2026",
+     "2026"
+    ],
+    [
+     "NFCC 5.1 : Research Study on the Development of the Virtual Assistant to Support the Duties of Criminal Investigating Officers",
+     "2026",
+     "2026"
+    ]
+   ],
+   "profile": "nurfazrina.mz"
+  },
+  {
+   "name": "Ts. Dr. Raja Zahilah binti Raja Mohd. Radzi",
+   "role": "Senior Lecturer",
+   "department": "Computer Science",
+   "email": "zahilah@utm.my",
+   "group": "Pervasive Computing (PCRG)",
+   "topics": [
+    "Optical and Photonic Systems",
+    "Communication Engineering"
+   ],
+   "phd": [
+    "The Osaka Prefecture University",
+    "2012"
+   ],
+   "projects": [
+    [
+     "Metamodel-Driven AL Cybersecurity and Digital Forensics: UTM-Uts Strategic Mobility",
+     "2026",
+     "2027"
+    ],
+    [
+     "NFCC 3.1: Development of Eight (8) Elective Modules Under the Crime Investigations and Investigation Techniques Domain, Comprising Study Guides, Case Studies, and Assessment Question Banks",
+     "2026",
+     "2026"
+    ],
+    [
+     "Maximising Detection and Mitigation of DDoS Attacks in Software Defined Networks using Hybrid Machine Learning and Deep Learning Techniques",
+     "2026",
+     "2029"
+    ]
+   ],
+   "profile": "zahilah"
+  },
+  {
+   "name": "Rashidah binti Kadir",
+   "role": "Senior Lecturer",
+   "department": "Computer Science",
+   "email": "rashidah@utm.my",
+   "group": "Information Assurance and Security Research Group (IASRG)",
+   "topics": [
+    "Computer System Assurance, Audit and Certification",
+    "Digital and Cyber Security"
+   ],
+   "projects": [
+    [
+     "Nfcc 2.1 : Development of Module Guidebook, Scripts, Slides and Question Bank for Nine Modules Under the Certified Financial Programme (Cfip)",
+     "2024",
+     "2025"
+    ],
+    [
+     "KKP_SATELIT_5: Research Excellence Consortium in IoT Security",
+     "2021",
+     "2023"
+    ],
+    [
+     "KKP_2_Training : Malaysia Big Data Research Excellence Consortium (BiDaREC)",
+     "2021",
+     "2023"
+    ]
+   ],
+   "profile": "rashidah"
+  },
+  {
+   "name": "Dr. Yusliza binti Yusoff",
+   "role": "Senior Lecturer",
+   "department": "Computer Science",
+   "email": "yusliza@utm.my",
+   "group": "Applied Industrial Analytics (ALIAS)",
+   "topics": [
+    "Computer System Organisation",
+    "Computer System and Organisation"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2017"
+   ],
+   "projects": [
+    [
+     "A/compass : Artificial Intelligence Companion Framework for S Upporting Self-Regulated Learning in Open and Distance Learning",
+     "2026",
+     "2028"
+    ],
+    [
+     "Public Sentiment Analysis Among Melaka Voters",
+     "2026",
+     "2027"
+    ],
+    [
+     "NFCC 5.2 : Research Study on the Development of the Scam Matrixx Navigator to Support the Operations of Scam Prevention Officers",
+     "2026",
+     "2026"
+    ]
+   ],
+   "profile": "yusliza"
+  },
+  {
+   "name": "Dr. Zanariah binti Zainudin",
+   "role": "Senior Lecturer",
+   "department": "Computer Science",
+   "email": "zanariah.z@utm.my",
+   "group": "Information Assurance and Security Research Group (IASRG)",
+   "topics": [
+    "Computer System and Organisation"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2024"
+   ],
+   "projects": [
+    [
+     "Nfcc 3.2 & Nfcc 3.3: Development of Eight (8) Elective Modules Under the Investigation Techniques Domain, Learning Multimedia. Support for Multimedia Content Development Multimedia Content Tool for Supporting Multimedia Content Development and Online Learning Platform; and Development of Cfip Accreditation for Academic Program",
+     "2026",
+     "2026"
+    ]
+   ],
+   "profile": "zanariah.z"
+  },
+  {
+   "name": "Dr. Zuriahati binti Mohd Yunos",
+   "role": "Senior Lecturer",
+   "department": "Computer Science",
+   "email": "zuriahati@utm.my",
+   "group": "Applied Industrial Analytics (ALIAS)",
+   "topics": [
+    "Predictive Analytics in Machine Learning",
+    "Artificial Intelligence and Machine Learning"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2016"
+   ],
+   "projects": [
+    [
+     "Public Sentiment Analysis Among Melaka Voters",
+     "2026",
+     "2027"
+    ],
+    [
+     "AI-Enhanced Conditional Generative Adversarial Networks for Cloud-Free Super Resolution Satellite Imagery Towards Smart Sustainable Agriculture",
+     "2026",
+     "2028"
+    ],
+    [
+     "Hybrid Neural Depthwise Separable Convolution and LSTM for Spatial-Temporal Analysis in Malaysian Sign Language Recognition",
+     "2024",
+     "2027"
+    ]
+   ],
+   "profile": "zuriahati"
+  },
+  {
+   "name": "Adlina binti Abdul Samad",
+   "role": "Lecturer",
+   "department": "Computer Science",
+   "email": "adlina.as@utm.my",
+   "profile": "adlina.as"
+  },
+  {
+   "name": "Ahmad Fariz bin Ali",
+   "role": "Lecturer",
+   "department": "Computer Science",
+   "email": "ahmadfariz@utm.my",
+   "group": "Pervasive Computing (PCRG)",
+   "topics": [
+    "Computer System Organisation",
+    "Computer System and Organisation"
+   ],
+   "projects": [
+    [
+     "Design of Speech Dialogue Automatic Speech Recognition System for Learning English by Malaysian",
+     "2020",
+     "2023"
+    ]
+   ],
+   "profile": "ahmadfariz"
+  },
+  {
+   "name": "Firoz bin Yusuf Patel Dawoodi",
+   "role": "Lecturer",
+   "department": "Computer Science",
+   "email": "firoz@utm.my",
+   "group": "Pervasive Computing (PCRG)",
+   "topics": [
+    "Computer Architecture",
+    "Malware, Worms and Viruses",
+    "Digital Firewalls",
+    "Digital Authentication System",
+    "Computer System Organisation",
+    "Computer System and Organisation",
+    "Digital and Cyber Security"
+   ],
+   "projects": [
+    [
+     "NT 3.1: SCALE-Q: Scalable Quantum Emulation through Advanced Noise Modelling and Fault-Tolerant Testing Frameworks",
+     "2025",
+     "2028"
+    ],
+    [
+     "\"R.J130000.7613.4C438\" : Malaysian Institute of Higher Learning Cyber Security Awareness Assessment and Talet Development Research Programme (MyCS Research Programme)",
+     "2020",
+     "2022"
+    ],
+    [
+     "Malaysian Institute of Higher Learning Cyber Security Awareness Assessment and Talent Development Research Programme (MyCS Programme)",
+     "2020",
+     "2026"
+    ]
+   ],
+   "profile": "firoz"
+  },
+  {
+   "name": "Assoc. Prof. Ts. Dr. Suraya binti Miskon",
+   "role": "Associate Professor",
+   "department": "Information System",
+   "email": "suraya@utm.my",
+   "group": "Information and Service System Innovation (ISSI)",
+   "topics": [
+    "Executive Information System",
+    "Business Information System",
+    "Information System Implementation and Adoption",
+    "Strategic ICT",
+    "Data Exploration and Visualisation",
+    "Information Systems",
+    "ICT Planning and Management",
+    "Data and Information Management and Analytics"
+   ],
+   "phd": [
+    "Queensland University of Technology, Australia",
+    "2013"
+   ],
+   "projects": [
+    [
+     "An Integrated Framework for Medical Equipment End-of-Life (EOL) Management in Malaysian Private Hospitals",
+     "2025",
+     "2027"
+    ],
+    [
+     "Pengaruh Program Pendidikan Umrah Terhadap Transformasi Peribadi Jemaah",
+     "2024",
+     "2026"
+    ],
+    [
+     "Constructing a Digital Safety Framework for Adolescents in Malaysian Schools: A Proactive Strategy for Future Cybercrime Prevention",
+     "2024",
+     "2026"
+    ]
+   ],
+   "profile": "suraya",
+   "post": "Acting Head of Information System",
+   "post_email": "suraya@utm.my"
+  },
+  {
+   "name": "Assoc. Prof. Ab Razak bin Che Husin",
+   "role": "Associate Professor",
+   "department": "Information System",
+   "email": "abrazak@utm.my",
+   "group": "Information and Service System Innovation (ISSI)",
+   "topics": [
+    "Business Information System",
+    "Information System Implementation and Adoption",
+    "Information Systems"
+   ],
+   "phd": [
+    "UNI. of Manchester INS. SC. & Tech, UK",
+    "2006"
+   ],
+   "projects": [
+    [
+     "AI Adoption in SMEs: Redefining HR Roles and Responsibilities",
+     "2024",
+     "2026"
+    ],
+    [
+     "Enhancing AI Adoption in Healthcare: The Role of Explainable AI in Building Trust and Improving Decision-Making",
+     "2024",
+     "2026"
+    ],
+    [
+     "LSPB 1.6 : Kajian dan Penyediaan Rangka Tindakan Green dan Smart Terminal Blueprint untuk Terminal Larkin Sentral: Bidang Tumpuan Infrastruktur Teknologi Pintar (Focus Area 6)",
+     "2024",
+     "2026"
+    ]
+   ],
+   "profile": "abrazak"
+  },
+  {
+   "name": "Assoc. Prof. Dr. Mahadi bin Bahari",
+   "role": "Associate Professor",
+   "department": "Information System",
+   "email": "mahadi@utm.my",
+   "group": "Information and Service System Innovation (ISSI)",
+   "topics": [
+    "Business Information System",
+    "Information System Implementation and Adoption",
+    "Data and Information Management and Analytics",
+    "Information Systems"
+   ],
+   "phd": [
+    "Brunel University, United Kingdom",
+    "2013"
+   ],
+   "projects": [
+    [
+     "An Integrated Framework for Medical Equipment End-of-Life (EOL) Management in Malaysian Private Hospitals",
+     "2025",
+     "2027"
+    ],
+    [
+     "AI-Driven Sentiment Analytics for Sustainability Insights in Malaysia’s International Half Marathon Events",
+     "2025",
+     "2026"
+    ],
+    [
+     "Constructing a Digital Safety Framework for Adolescents in Malaysian Schools: A Proactive Strategy for Future Cybercrime Prevention",
+     "2024",
+     "2026"
+    ]
+   ],
+   "profile": "mahadi"
+  },
+  {
+   "name": "Assoc. Prof. Dr. Norasnita binti Ahmad",
+   "role": "Associate Professor",
+   "department": "Information System",
+   "email": "norasnita@utm.my",
+   "group": "Information and Service System Innovation (ISSI)",
+   "topics": [
+    "Business Information System",
+    "Design Science for Information System",
+    "Gamification Techniques and Approaches",
+    "ICT Education and Extension",
+    "Social Impact of ICT",
+    "Information Systems",
+    "Computer Graphics, Image Processing, Multimedia and e-Games"
+   ],
+   "phd": [
+    "University of Birmingham,united Kingdom",
+    "2014"
+   ],
+   "projects": [
+    [
+     "Enhancing AI Adoption in Healthcare: The Role of Explainable AI in Building Trust and Improving Decision-Making",
+     "2024",
+     "2026"
+    ],
+    [
+     "Integrated Model for Continuance Use of Digital Platforms by Gig Workers",
+     "2024",
+     "2026"
+    ],
+    [
+     "A Regulatory Framework for Transparent Algorithmic Management in the Digital Labour Platform",
+     "2024",
+     "2026"
+    ]
+   ],
+   "profile": "norasnita"
+  },
+  {
+   "name": "Assoc. Prof. Dr. Othman bin Ibrahim",
+   "role": "Associate Professor",
+   "department": "Information System",
+   "email": "othmanibrahim@utm.my",
+   "group": "Information and Service System Innovation (ISSI)",
+   "topics": [
+    "Design Science for Information System",
+    "Information Systems"
+   ],
+   "phd": [
+    "UNI. of Manchester INS. SC. & Tech, UK",
+    "2005"
+   ],
+   "projects": [
+    [
+     "Dokumentasi Pengetahuan Tradisi Lisan Hutan Lagenda Gunung Ledang: Kajian Pemeliharaan Warisan TAK Ketara Dalam Pemerkasaan Pelancongan Taman Negara Negeri Johor",
+     "2025",
+     "2026"
+    ],
+    [
+     "Constructing a Digital Safety Framework for Adolescents in Malaysian Schools: A Proactive Strategy for Future Cybercrime Prevention",
+     "2024",
+     "2026"
+    ],
+    [
+     "A Causal-Effect Decision Making Model Using Organisational Information Systems Theory for Digital Forensic Adoption in Malaysia",
+     "2023",
+     "2025"
+    ]
+   ],
+   "profile": "othmanibrahim"
+  },
+  {
+   "name": "Assoc. Prof. Dr. Syed Norris Hikmi bin Syed Abdullah",
+   "role": "Associate Professor",
+   "department": "Information System",
+   "email": "norris@utm.my",
+   "group": "Information and Service System Innovation (ISSI)",
+   "topics": [
+    "Business Information System",
+    "Design Science for Information System",
+    "Information System Implementation and Adoption",
+    "Strategic ICT",
+    "Data Analytics",
+    "Information Systems",
+    "ICT Planning and Management",
+    "Data and Information Management and Analytics"
+   ],
+   "phd": [
+    "University of Queensland, Australia",
+    "2013"
+   ],
+   "projects": [
+    [
+     "KTP-MRUN FASA 1/2025: Memperkasa Pedagogi Berasaskan Teknologi dan Etika Kecerdasan buatan (EduPEAK)",
+     "2025",
+     "2027"
+    ],
+    [
+     "Collaborative Online Platform With Ai Chatbot To Enhance Social Creativity Between Designers And Universities",
+     "2024",
+     "2025"
+    ],
+    [
+     "Enhancing AI Adoption in Healthcare: The Role of Explainable AI in Building Trust and Improving Decision-Making",
+     "2024",
+     "2026"
+    ]
+   ],
+   "profile": "norris"
+  },
+  {
+   "name": "Dr. Azra Ayue binti Abdul Rahman",
+   "role": "Senior Lecturer",
+   "department": "Information System",
+   "email": "azraayue@utm.my",
+   "group": "Information and Service System Innovation (ISSI)",
+   "topics": [
+    "Management Information System",
+    "Information Systems"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2018"
+   ],
+   "projects": [
+    [
+     "AI Adoption in SMEs: Redefining HR Roles and Responsibilities",
+     "2024",
+     "2026"
+    ],
+    [
+     "Kajian bagi Pembangunan Produk Pengurusan Sumber Manusia (HR)",
+     "2020",
+     "2020"
+    ]
+   ],
+   "profile": "azraayue"
+  },
+  {
+   "name": "Dr. Halina binti Mohamed Dahlan",
+   "department": "Information System"
+  },
+  {
+   "name": "Dr. Mohamad Haider bin Abu Yazid",
+   "role": "Senior Lecturer",
+   "department": "Information System",
+   "email": "mohamadhaider@utm.my",
+   "group": "Information and Service System Innovation (ISSI)",
+   "topics": [
+    "Information System Implementation and Adoption",
+    "Predictive Analytics in Machine Learning",
+    "Neural network for Machine Learning",
+    "Data Analytics",
+    "Information Systems",
+    "Artificial Intelligence and Machine Learning",
+    "Data and Information Management and Analytics"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2022"
+   ],
+   "projects": [
+    [
+     "Empowering Rural Communities Through Artificial Intelligence for Cultural Landscape Documentation and Conservation",
+     "2026",
+     "2028"
+    ],
+    [
+     "Correlation Between Dataset Characteristics and Convolutional Neural Network Accuracy Inpavement Crack Detection",
+     "2026",
+     "2029"
+    ],
+    [
+     "Kajian Pembangunan Model Penyertaan Pemain Industri Tempatan Dalam Negara bagi Rantaian Bekalan ZON Ekonomi Khas Johor-Singapura (Js-Sez)",
+     "2026",
+     "2027"
+    ]
+   ],
+   "profile": "mohamadhaider"
+  },
+  {
+   "name": "Dr. Nabil Hasan Saleh Al Kumaim",
+   "role": "Senior Lecturer",
+   "department": "Information System",
+   "email": "nabilhasansaleh@utm.my",
+   "group": "Information and Service System Innovation (ISSI)",
+   "topics": [
+    "Management Information System",
+    "Information Systems"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2017"
+   ],
+   "projects": [
+    [
+     "Constructing a Digital Safety Framework for Adolescents in Malaysian Schools: A Proactive Strategy for Future Cybercrime Prevention",
+     "2024",
+     "2026"
+    ]
+   ],
+   "profile": "nabilhasansaleh"
+  },
+  {
+   "name": "Dr. Nazmona binti Mat Ali",
+   "role": "Senior Lecturer",
+   "department": "Information System",
+   "email": "nazmona@utm.my",
+   "group": "Information and Service System Innovation (ISSI)",
+   "topics": [
+    "Business Information System",
+    "Information System Implementation and Adoption",
+    "Information Systems"
+   ],
+   "phd": [
+    "University of Reading,united Kingdom",
+    "2013"
+   ],
+   "projects": [
+    [
+     "Enhancing AI Adoption in Healthcare: The Role of Explainable AI in Building Trust and Improving Decision-Making",
+     "2024",
+     "2026"
+    ],
+    [
+     "Kajian Modal Kepulihan dan Pengesanan Klien Tamat Tempoh Program AADK",
+     "2022",
+     "2025"
+    ],
+    [
+     "Pembangunan Usahawan Digital Pengusaha Inap Desa",
+     "2021",
+     "2022"
+    ]
+   ],
+   "profile": "nazmona"
+  },
+  {
+   "name": "Dr. Rasha Najib Ahmed Abdullah Al-Jabali",
+   "role": "Senior Lecturer",
+   "department": "Information System",
+   "email": "rashanajib@utm.my",
+   "group": "Information and Service System Innovation (ISSI)",
+   "topics": [
+    "Management Information System",
+    "Information Systems"
+   ],
+   "phd": [
+    "Universiti Teknologi Malaysia",
+    "2025"
+   ],
+   "profile": "rashanajib"
+  },
+  {
+   "name": "Dr. Siti Aisyah binti Salim",
+   "role": "Senior Lecturer",
+   "department": "Information System",
+   "email": "aisyahsalim@utm.my",
+   "group": "Information and Service System Innovation (ISSI)",
+   "topics": [
+    "Business Information System",
+    "Information Systems"
+   ],
+   "phd": [
+    "Queensland University of Technology, Australia",
+    "2015"
+   ],
+   "projects": [
+    [
+     "An Integrated Framework for Medical Equipment End-of-Life (EOL) Management in Malaysian Private Hospitals",
+     "2025",
+     "2027"
+    ]
+   ],
+   "profile": "aisyahsalim"
+  }
+ ]
+}

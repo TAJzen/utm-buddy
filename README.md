@@ -1,6 +1,6 @@
 # UTM Buddy
 
-A chat helper for UTM students. Ask about buses, places, food and campus services.
+A chat helper for UTM students. Ask about buses, offices, courses, lecturers, events and campus life.
 
 - **Team:** Group 6, SCSE3103 Cognitive Computing
 - **Shahtaj:** understanding questions and languages
@@ -14,14 +14,21 @@ A chat helper for UTM students. Ask about buses, places, food and campus service
 - Chat in English, Malay, Chinese and Indonesian
 - Understand short names and typos, like "CP", "KDSE" and "libary"
 - Answer campus questions and show the source
+- Answer study questions: credits, exams, FYP, internship, dropping a course, visa, hostel
+- Say if an office is open now, or when you get there
+- Send you to the right office for a problem, like theft, account or fees
+- Tell you about Computing lecturers: their research, projects and email
+- Show coming UTM and UTMXCITE events, exam dates and holidays
 - Check the time and tell you which bus to take
 - Tell you when to be at the stop and where to get off
 - Join buses and walking in one trip
 - Tell you when buses are on a break
+- Know there are no buses on public holidays and semester breaks
 - Ask students for quicker ways
-- Use a student's tip only after it has been checked
+- Ask other students when it doesn't know, and tell you who to contact for now
+- Suggest an answer when 3 students agree, and say it is only a suggestion
+- Use a student's shortcut only after it has been checked
 - Let staff upload Word or text files, then answer from them
-- Save questions it can't answer, so someone can answer them later
 
 ## Try it
 
@@ -57,16 +64,24 @@ How to read this:
 
 - ✅ First campus facts, test questions and source list (Tarin)
 - ✅ More answers, now 62 with sources (Tarin, first version by Shahtaj)
+- ✅ 49 study and student-life answers from UTM's 2026 rules and pages (Tarin, first version by Shahtaj)
+- ✅ 26 offices with contacts, and opening hours when UTM shows them (Tarin, first version by Shahtaj)
+- ✅ The right office for 28 kinds of problems and needs (Tarin, first version by Shahtaj)
+- ✅ 119 Computing staff from UTM's public pages (Tarin, first version by Shahtaj)
+- ✅ Events, exam dates and holidays (Tarin, first version by Shahtaj)
 - ⬜ Replace the 7 sample answers with real ones (Tarin)
+- ⬜ Call the offices that show no opening hours, like UTMi (Tarin)
+- ⬜ Add new events every month (Tarin)
 
 ### 4. If it is a trip, the app plans the way
 
 - ✅ Bus times from UTM Fleet (Tanzid, first version by Shahtaj)
 - ✅ Walking paths from the map (Tanzid, first version by Shahtaj)
 - ✅ Join buses and walking by the clock (Tanzid, first version by Shahtaj)
+- ✅ Know public holidays and semester breaks (Tanzid, first version by Shahtaj)
+- ✅ Say if the office will be open when you arrive (Tanzid, first version by Shahtaj)
 - ⬜ Check the bus times against UTM's pictures (Tanzid)
 - ⬜ Try 12 real trips on campus (Tanzid)
-- ⬜ Add public holidays and semester breaks (Tanzid)
 
 ### 5. The app replies in the student's language
 
@@ -77,6 +92,9 @@ How to read this:
 ### 6. Students teach the app
 
 - ✅ Save questions it can't answer (Tarin, first version by Shahtaj)
+- ✅ Student forum: ask, answer, agree or disagree (Faysal and Tarin, first version by Shahtaj)
+- ✅ Suggest an answer in the chat when 3 students agree (Tarin, first version by Shahtaj)
+- ✅ Keep safety and health questions out of the forum (Tarin, first version by Shahtaj)
 - ✅ Ask students for quicker ways (Tanzid and Tarin, first version by Shahtaj)
 - ✅ Two students check a tip, then a moderator approves it (Tarin, first version by Shahtaj)
 - ✅ Approved shortcuts change the routes (Tanzid, first version by Shahtaj)
@@ -107,16 +125,18 @@ How to read this:
 - **Tarin**
   - ⬜ Replace the 7 sample answers
   - ⬜ Add PDF reading
-  - ⬜ Check the storage, tips and uploads
+  - ⬜ Check the storage, forum and uploads
+  - ⬜ Check the study answers, offices and lecturers
+  - ⬜ Call offices with no opening hours
+  - ⬜ Add new events every month
 - **Tanzid**
   - ⬜ Check the bus times
   - ⬜ Try 12 real trips
-  - ⬜ Add holidays and semester breaks
-  - ⬜ Check the route planner
+  - ⬜ Check the route planner and holidays
 - **Faysal**
   - ⬜ Choose this screen or Streamlit
   - ⬜ Add real logins
-  - ⬜ Check the chat screen
+  - ⬜ Check the chat and forum screens
 - **Everyone**
   - ⬜ Collect new questions from real students
   - ⬜ Check the translations
@@ -138,6 +158,8 @@ How to read this:
 - Times at stops along the way are estimates.
 - Sample answers are clearly marked.
 - AI helped write the code, answers and translations. People still need to check them.
+- Study rules are for bachelor's students. Some details are for Computing only.
+- Lecturer details come from UTM's own public pages, not LinkedIn.
 - Bus times: UTM Fleet, in force from 12 October 2026.
 - Walking paths: © OpenStreetMap contributors.
 

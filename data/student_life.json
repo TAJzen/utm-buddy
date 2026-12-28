@@ -1,0 +1,1155 @@
+{
+ "sources": {
+  "REG": {
+   "title": "UTM undergraduate academic regulations, 16th edition",
+   "url": "https://comp.utm.my/wp-content/uploads/2026/10/FT-UG-Academic-Regulations-16th-edition.pdf",
+   "checked_at": "2026-12-28"
+  },
+  "CFAQ": {
+   "title": "UTM course registration FAQ, June 2026",
+   "url": "https://amd.utm.my/wp-content/uploads/sites/460/2026/06/FAQS-for-Course-Registration-by-Senior-Bachelor-Degree-Student-linked.pdf",
+   "checked_at": "2026-12-28"
+  },
+  "WORK": {
+   "title": "Academic Management work schedule",
+   "url": "https://amd.utm.my/work-schedule/",
+   "checked_at": "2026-12-28"
+  },
+  "PSM": {
+   "title": "Faculty of Computing PSM page",
+   "url": "https://comp.utm.my/psm/",
+   "checked_at": "2026-12-28"
+  },
+  "PSM1": {
+   "title": "Faculty of Computing PSM 1 guide",
+   "url": "https://comp.utm.my/psm/psm-1/",
+   "checked_at": "2026-12-28"
+  },
+  "PSM2": {
+   "title": "Faculty of Computing PSM 2 guide",
+   "url": "https://comp.utm.my/psm/psm-2/",
+   "checked_at": "2026-12-28"
+  },
+  "PSMAI": {
+   "title": "PSM: Plagiarism and AI",
+   "url": "https://comp.utm.my/psm/2024/10/09/plagiarism-and-ai/",
+   "checked_at": "2026-12-28"
+  },
+  "SE": {
+   "title": "Software Engineering programme, Faculty of Computing",
+   "url": "https://comp.utm.my/secjh/",
+   "checked_at": "2026-12-28"
+  },
+  "SE26": {
+   "title": "Software Engineering programme (new students)",
+   "url": "https://comp.utm.my/bachelor-in-software-engineering-w-honours/",
+   "checked_at": "2026-12-28"
+  },
+  "DE": {
+   "title": "Data Engineering programme 2026",
+   "url": "https://comp.utm.my/bachelor-in-computer-science-data-engineering-2026/",
+   "checked_at": "2026-12-28"
+  },
+  "UG": {
+   "title": "Faculty of Computing undergraduate page",
+   "url": "https://comp.utm.my/undergraduate/",
+   "checked_at": "2026-12-28"
+  },
+  "TRANS": {
+   "title": "UTM transcript application",
+   "url": "https://amd.utm.my/transcript-application/",
+   "checked_at": "2026-12-28"
+  },
+  "CLUB": {
+   "title": "UTM clubs and associations",
+   "url": "https://studentaffairs.utm.my/clubs-association/",
+   "checked_at": "2026-12-28"
+  },
+  "AID": {
+   "title": "UTM financial aid",
+   "url": "https://studentaffairs.utm.my/financial-aid-web/",
+   "checked_at": "2026-12-28"
+  },
+  "VISA": {
+   "title": "UTM student pass renewal",
+   "url": "https://international.utm.my/renewal-student-pass/",
+   "checked_at": "2026-12-28"
+  },
+  "BED": {
+   "title": "UTM new student checklist",
+   "url": "https://studentaffairs.utm.my/freshies/before-you-arrive/checklist/",
+   "checked_at": "2026-12-28"
+  },
+  "ELEC": {
+   "title": "UTM hostel electrical items and charges",
+   "url": "https://studentaffairs.utm.my/freshies/before-you-arrive/checklist/electrical-items-to-declare-charge/",
+   "checked_at": "2026-12-28"
+  },
+  "LIVE": {
+   "title": "UTM college residential conditions",
+   "url": "https://studentaffairs.utm.my/college-residential-conditions/",
+   "checked_at": "2026-12-28"
+  },
+  "BOOK": {
+   "title": "Faculty of Computing room booking",
+   "url": "https://comp.utm.my/booking-regulation/",
+   "checked_at": "2026-12-28"
+  },
+  "FRESH": {
+   "title": "UTM new student guide",
+   "url": "https://studentaffairs.utm.my/freshies/",
+   "checked_at": "2026-12-28"
+  }
+ },
+ "topics": [
+  {
+   "id": "SUPERVISOR",
+   "match": [
+    "supervis|(?:sv|svs)(?![a-z])|prof|lecturer|advisor for|penyelia|pensyarah|dosen|pembimbing|导师|教授|老师|指导",
+    "fyp|psm ?[12]?(?![a-z])|final year project|projek (?:sarjana muda|tahun akhir)|tugas akhir|skripsi|毕业设计|毕业论文|毕业项目|thesis|tesis|supervisor|penyelia|pembimbing|导师",
+    "choos|chose|pick|select|find|get|look|need|approach|ask|when|how|which|tips?|good|pilih|memilih|cari|mencari|menghubungi|macam ?mana|bagaimana|bila|kapan|dapat|选|找|怎么|如何|什么时候"
+   ],
+   "exclude": "internship|industrial|latihan industri|magang|实习|email|who is|siapa(?:kah)? (?:prof|dr)",
+   "sources": [
+    "PSM1"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "To choose an FYP (PSM) supervisor:\n1. Talk to a few lecturers first.\n2. Pick one who knows your topic and is interested in it.\n3. Ask early, before the semester opens if you can.\n4. Get them to agree and sign your Project Proposal Form.\nThe same supervisor guides you for PSM 1 and PSM 2.\nTell me your topic, for example \"who can supervise AI?\", and I will list lecturers.",
+    "ms": "Cara memilih penyelia PSM (FYP):\n1. Berbincang dengan beberapa pensyarah dahulu.\n2. Pilih yang tahu dan berminat dengan topik anda.\n3. Tanya awal, sebelum semester bermula jika boleh.\n4. Dapatkan persetujuan dan tandatangan pada Borang Cadangan Projek.\nPenyelia yang sama membimbing PSM 1 dan PSM 2.\nBeritahu topik anda, contohnya \"siapa pakar AI?\", dan saya akan senaraikan pensyarah.",
+    "zh": "怎么选毕业设计（PSM）导师：\n1. 先和几位老师聊一聊。\n2. 选一位懂你的题目、也感兴趣的老师。\n3. 尽早联系，最好在开学前。\n4. 得到老师同意，并请老师在项目申请表上签名。\nPSM 1 和 PSM 2 由同一位导师指导。\n告诉我你的方向，例如“谁研究人工智能？”，我可以列出老师。",
+    "id": "Cara memilih pembimbing tugas akhir (PSM):\n1. Bicaralah dulu dengan beberapa dosen.\n2. Pilih yang paham dan tertarik dengan topikmu.\n3. Hubungi lebih awal, sebelum semester dimulai jika bisa.\n4. Minta persetujuan dan tanda tangan di Formulir Proposal Proyek.\nPembimbing yang sama untuk PSM 1 dan PSM 2.\nBeri tahu topikmu, misalnya \"siapa pakar AI?\", dan saya akan mencari dosennya."
+   },
+   "checked_at": "2026-12-28",
+   "people": true
+  },
+  {
+   "id": "PSMTOPIC",
+   "match": [
+    "fyp|psm ?[12]?(?![a-z])|final year project|projek (?:sarjana muda|tahun akhir)|tugas akhir|skripsi|毕业设计|毕业论文|毕业项目",
+    "topic|title|idea|tajuk|topik|judul|题目|选题"
+   ],
+   "exclude": "who|siapa|谁",
+   "sources": [
+    "PSM1",
+    "PSM"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "Your FYP (PSM) topic can be your own idea or one a supervisor suggests. Discuss it with them, then fill in the Project Proposal Form. The PSM page also has past titles and projects on offer.",
+    "ms": "Topik PSM (FYP) boleh datang daripada idea anda sendiri atau cadangan penyelia. Bincang dengan penyelia, kemudian isi Borang Cadangan Projek. Laman PSM juga ada contoh tajuk dan projek yang ditawarkan.",
+    "zh": "毕业设计（PSM）题目可以是自己的想法，也可以由导师建议。先和导师讨论，再填写项目申请表。PSM 页面还有往年题目和可选项目。",
+    "id": "Topik tugas akhir (PSM) bisa dari idemu sendiri atau saran pembimbing. Diskusikan dulu, lalu isi Formulir Proposal Proyek. Halaman PSM juga punya contoh judul dan proyek yang ditawarkan."
+   },
+   "checked_at": "2026-12-28",
+   "people": true
+  },
+  {
+   "id": "PSMAI",
+   "match": [
+    "chat ?gpt|gemini|copilot|(?:use|using|guna|pakai|用) (?:of )?ai(?![a-z])|ai tools?|plagiaris|turnitin|plagiat|抄袭|查重|用 ?ai|使用 ?ai"
+   ],
+   "exclude": "research|supervis|lecturer|pensyarah|who|penyelia|project on",
+   "sources": [
+    "REG",
+    "PSMAI"
+   ],
+   "offices": [],
+   "text": {
+    "en": "Copying other people's work without credit is plagiarism. The penalty can be zero marks for the course. The rules do not give one answer for AI tools, so ask your lecturer what is allowed for each assignment. For FYP, read the faculty's page on plagiarism and AI.",
+    "ms": "Menyalin kerja orang lain tanpa kredit ialah plagiat. Hukumannya boleh jadi markah sifar untuk kursus itu. Peraturan tidak memberi satu jawapan tentang alat AI, jadi tanya pensyarah untuk setiap tugasan. Untuk PSM, baca laman fakulti tentang plagiat dan AI.",
+    "zh": "抄袭他人作品而不注明来源属于学术不端，该课程可能记零分。校规没有对 AI 工具给出统一规定，所以每份作业请先问老师。毕业设计请看学院的“抄袭与 AI”页面。",
+    "id": "Menyalin karya orang lain tanpa menyebut sumber adalah plagiarisme. Hukumannya bisa nilai nol untuk mata kuliah itu. Aturan tidak memberi satu jawaban soal alat AI, jadi tanyakan dosen untuk tiap tugas. Untuk PSM, baca halaman fakultas tentang plagiarisme dan AI."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "PSMFORMS",
+   "match": [
+    "fyp|psm ?[12]?(?![a-z])|final year project|projek (?:sarjana muda|tahun akhir)|tugas akhir|skripsi|毕业设计|毕业论文|毕业项目",
+    "form|template|logbook|log book|format|report|borang|templat|laporan|calendar|deadline|due|submi|date|when|present|briefing|formulir|kalendar|tarikh|表|模板|报告|截止|日期|什么时候|答辩"
+   ],
+   "exclude": "",
+   "sources": [
+    "PSM"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "FYP (PSM) forms, the report template, briefing slides and this semester's PSM 1 and PSM 2 dates are all on the faculty's PSM page. Dates change each semester, so check there first.",
+    "ms": "Borang PSM (FYP), templat laporan, slaid taklimat dan tarikh PSM 1 dan PSM 2 semester ini ada di laman PSM fakulti. Tarikh berubah setiap semester, jadi semak di sana dahulu.",
+    "zh": "毕业设计（PSM）的表格、报告模板、说明会资料，以及本学期 PSM 1 和 PSM 2 的日期，都在学院的 PSM 页面。日期每学期会变，请先在那里确认。",
+    "id": "Formulir PSM, templat laporan, slide pengarahan, serta tanggal PSM 1 dan PSM 2 semester ini ada di halaman PSM fakultas. Tanggal berubah tiap semester, jadi cek di sana dulu."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "PSMCREDIT",
+   "match": [
+    "fyp|psm ?[12]?(?![a-z])|final year project|projek (?:sarjana muda|tahun akhir)|tugas akhir|skripsi|毕业设计|毕业论文|毕业项目",
+    "credit|kredit|sks(?![a-z])|学分|when|year|semester|before|need|require|prereq|take|start|how|what|register|difference|fail|bila|tahun|syarat|apa|macam ?mana|kapan|bagaimana|什么|哪年|条件|怎么|要求"
+   ],
+   "exclude": "who|siapa|谁",
+   "sources": [
+    "PSM1",
+    "PSM2"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "The final year project (FYP) is called PSM at UTM. For Computing:\n• PSM 1: 2 credits, usually Year 3 Semester 2. You need more than 80 credits first.\n• PSM 2: 4 credits. You must pass PSM 1 first, and register for it yourself.\nCheck your own course plan, because Data Engineering is different.",
+    "ms": "Projek tahun akhir (FYP) dipanggil PSM di UTM. Untuk Komputeran:\n• PSM 1: 2 kredit, biasanya Tahun 3 Semester 2. Anda perlu lebih 80 kredit dahulu.\n• PSM 2: 4 kredit. Mesti lulus PSM 1 dan daftar sendiri.\nSemak pelan pengajian anda, kerana Kejuruteraan Data berbeza.",
+    "zh": "UTM 的毕业设计（FYP）叫 PSM。计算机学院的要求：\n• PSM 1：2 学分，通常在大三第二学期，需先修满 80 学分以上。\n• PSM 2：4 学分，必须先通过 PSM 1，并自己注册。\n数据工程专业不同，请核对自己的课程计划。",
+    "id": "Proyek akhir (FYP) disebut PSM di UTM. Untuk Komputasi:\n• PSM 1: 2 kredit, biasanya Tahun 3 Semester 2. Kamu perlu lebih dari 80 kredit dulu.\n• PSM 2: 4 kredit. Harus lulus PSM 1 dan mendaftar sendiri.\nCek rencana studimu, karena Teknik Data berbeda."
+   },
+   "checked_at": "2026-12-28",
+   "people": true
+  },
+  {
+   "id": "INTERNSHIP",
+   "match": [
+    "intern(?:ship)?s?(?![a-z])|industrial training|practical training|latihan industri|(?:li|itp)(?![a-z])|magang|kerja praktik|实习",
+    "credit|kredit|sks(?![a-z])|学分|cgpa|require|eligib|qualif|when|how long|weeks?|months?|year|semester|need|before|graded|syarat|layak|bila|berapa lama|minggu|tahun|kapan|berapa|minimum|条件|要求|什么时候|多久|几周|多长|哪年"
+   ],
+   "exclude": "career|kerjaya",
+   "sources": [
+    "SE",
+    "DE"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "For Software Engineering, internship (industrial training) is 12 credits: 8 for the training (pass or fail) and 4 for the graded report.\nBefore you start, you need 92 credits and a CGPA of 2.00 or more. It is planned for Year 4 Semester 1.\nData Engineering is different: it has a 50-week industry placement.\nOther programmes and faculties can differ, so check your handbook or ask the academic office.",
+    "ms": "Untuk Kejuruteraan Perisian, latihan industri ialah 12 kredit: 8 untuk latihan (lulus atau gagal) dan 4 untuk laporan bergred.\nSebelum mula, anda perlu 92 kredit dan CGPA 2.00 ke atas. Ia dirancang pada Tahun 4 Semester 1.\nKejuruteraan Data berbeza: penempatan industri selama 50 minggu.\nProgram dan fakulti lain mungkin berbeza, jadi semak buku panduan atau tanya pejabat akademik.",
+    "zh": "软件工程专业的实习（industrial training）共 12 学分：实习 8 学分（只记通过或不通过），报告 4 学分（计成绩）。\n开始前需修满 92 学分，且 CGPA 不低于 2.00。计划安排在大四第一学期。\n数据工程不同：有 50 周的企业实习。\n其他专业和学院可能不同，请查看手册或询问教务办公室。",
+    "id": "Untuk Rekayasa Perangkat Lunak, magang (industrial training) bernilai 12 kredit: 8 untuk magang (lulus atau tidak) dan 4 untuk laporan yang dinilai.\nSebelum mulai, kamu perlu 92 kredit dan IPK (CGPA) minimal 2.00. Jadwalnya Tahun 4 Semester 1.\nTeknik Data berbeda: penempatan industri selama 50 minggu.\nProgram dan fakultas lain bisa berbeda, jadi cek buku panduan atau tanya kantor akademik."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "INTERNFIND",
+   "match": [
+    "intern(?:ship)?s?(?![a-z])|industrial training|practical training|latihan industri|(?:li|itp)(?![a-z])|magang|kerja praktik|实习"
+   ],
+   "exclude": "",
+   "sources": [
+    "UG"
+   ],
+   "offices": [
+    "CAREER",
+    "FCUG"
+   ],
+   "text": {
+    "en": "For finding an internship place or a company, start with the Career Centre. For forms, approval and faculty rules, ask your academic office. I have not found a current public step-by-step guide from UTM, so confirm the steps before you accept an offer.",
+    "ms": "Untuk mencari tempat latihan industri, mula dengan Pusat Kerjaya. Untuk borang, kelulusan dan peraturan fakulti, tanya pejabat akademik. Saya belum jumpa panduan awam UTM yang terkini, jadi sahkan langkahnya sebelum menerima tawaran.",
+    "zh": "找实习单位可以先联系就业中心。表格、批准和学院规定请问教务办公室。我没有找到 UTM 最新的公开步骤，所以接受录用前请先确认流程。",
+    "id": "Untuk mencari tempat magang, mulai dari Pusat Karier. Untuk formulir, persetujuan, dan aturan fakultas, tanya kantor akademik. Saya belum menemukan panduan publik UTM yang terbaru, jadi pastikan langkahnya sebelum menerima tawaran."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "EXAMSICK",
+   "match": [
+    "exam|finals(?![a-z])|peperiksaan|ujian|考试",
+    "sick|ill(?![a-z])|fever|mc(?![a-z])|medical|unwell|hospital|accident|death|passed away|sakit|demam|cuti sakit|kemalangan|meninggal|病|发烧|医生|意外"
+   ],
+   "exclude": "",
+   "sources": [
+    "REG"
+   ],
+   "offices": [
+    "EXAM",
+    "FCUG"
+   ],
+   "text": {
+    "en": "If you are too sick for a final exam:\n1. See a doctor before the exam starts and get a medical certificate.\n2. Send it to your Faculty Dean within 24 hours after the exam starts.\n3. Apply for the special exam with your proof.\nIf you fall sick during the exam, tell the invigilator at once. Accidents or a death in the family can count too, with documents.",
+    "ms": "Jika terlalu sakit untuk peperiksaan akhir:\n1. Jumpa doktor sebelum peperiksaan bermula dan dapatkan sijil cuti sakit.\n2. Hantar kepada Dekan Fakulti dalam 24 jam selepas peperiksaan bermula.\n3. Mohon peperiksaan khas dengan bukti.\nJika sakit semasa peperiksaan, beritahu pengawas segera. Kemalangan atau kematian keluarga juga boleh diterima dengan dokumen.",
+    "zh": "如果生病不能参加期末考试：\n1. 考试开始前看医生，拿到病假证明。\n2. 在考试开始后 24 小时内交给院长。\n3. 带上证明申请特别考试。\n考试中不舒服，请马上告诉监考老师。意外或亲人去世也可以申请，需附文件。",
+    "id": "Jika terlalu sakit untuk ujian akhir:\n1. Temui dokter sebelum ujian dimulai dan minta surat keterangan sakit.\n2. Serahkan ke Dekan Fakultas dalam 24 jam setelah ujian dimulai.\n3. Ajukan ujian khusus dengan bukti.\nJika sakit saat ujian, segera beri tahu pengawas. Kecelakaan atau kematian keluarga juga bisa diterima dengan dokumen."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "EXAMLATE",
+   "match": [
+    "exam|finals(?![a-z])|peperiksaan|ujian|考试",
+    "late|miss|absent|overslept|skip|lewat|terlepas|tak hadir|terlambat|telat|迟到|错过|缺考"
+   ],
+   "exclude": "fee|yuran|register",
+   "sources": [
+    "REG"
+   ],
+   "offices": [
+    "EXAM",
+    "FCUG"
+   ],
+   "text": {
+    "en": "You can enter a final exam up to 30 minutes late, but you get no extra time. After 30 minutes you cannot go in. If you missed it for a serious reason, such as illness or an accident, contact your faculty right away with proof and ask about the special exam.",
+    "ms": "Anda boleh masuk peperiksaan akhir sehingga 30 minit lewat, tetapi tiada masa tambahan. Selepas 30 minit anda tidak dibenarkan masuk. Jika terlepas kerana sebab serius seperti sakit atau kemalangan, hubungi fakulti segera dengan bukti dan tanya tentang peperiksaan khas.",
+    "zh": "期末考试迟到 30 分钟以内可以进场，但不会加时。超过 30 分钟就不能进场。如果因生病、意外等严重原因错过考试，请马上带证明联系学院，询问特别考试。",
+    "id": "Kamu boleh masuk ujian akhir paling lambat 30 menit setelah mulai, tetapi tanpa waktu tambahan. Lewat 30 menit kamu tidak boleh masuk. Jika terlewat karena alasan serius seperti sakit atau kecelakaan, segera hubungi fakultas dengan bukti dan tanyakan ujian khusus."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "EXAMBRING",
+   "match": [
+    "exam|finals(?![a-z])|peperiksaan|ujian|考试",
+    "bring|carry|calculator|phone|smart ?watch|allowed|rules?(?![a-z])|need to take|hall|bawa|kalkulator|telefon|peraturan|dewan|aturan|boleh|带|计算器|手机|规定"
+   ],
+   "exclude": "when|bila|kapan",
+   "sources": [
+    "REG"
+   ],
+   "offices": [
+    "EXAM"
+   ],
+   "text": {
+    "en": "For a final exam, bring your matric card or ID and your course registration slip.\nDo not bring phones, smartwatches, notes or a programmable calculator unless the chief invigilator allows it. You cannot leave in the first 30 minutes or the last 15.",
+    "ms": "Untuk peperiksaan akhir, bawa kad matrik atau pengenalan diri dan slip pendaftaran kursus.\nJangan bawa telefon, jam pintar, nota atau kalkulator boleh atur cara kecuali dibenarkan ketua pengawas. Anda tidak boleh keluar pada 30 minit pertama atau 15 minit terakhir.",
+    "zh": "期末考试请带学生证或身份证件，以及课程注册单。\n未经主监考允许，不能带手机、智能手表、笔记或可编程计算器。开考后 30 分钟内和结束前 15 分钟不能离场。",
+    "id": "Untuk ujian akhir, bawa kartu mahasiswa atau identitas dan slip registrasi mata kuliah.\nJangan bawa ponsel, jam tangan pintar, catatan, atau kalkulator terprogram kecuali diizinkan kepala pengawas. Kamu tidak boleh keluar pada 30 menit pertama atau 15 menit terakhir."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "EXAMTIME",
+   "match": [
+    "exam|finals(?![a-z])|peperiksaan|ujian|考试",
+    "time ?table|schedule|venue|slip|which hall|where|jadual|jadwal|tempat|di ?mana|考场|时间表|在哪"
+   ],
+   "exclude": "offic|pejabat|kantor|unit",
+   "sources": [
+    "WORK",
+    "UG"
+   ],
+   "offices": [
+    "EXAM"
+   ],
+   "text": {
+    "en": "I cannot see your own exam timetable. Look in the MyUTM Portal (my.utm.my) or ask the exam unit. You can print the course registration slip from week 10 of lectures.",
+    "ms": "Saya tidak dapat melihat jadual peperiksaan anda. Lihat di Portal MyUTM (my.utm.my) atau tanya unit peperiksaan. Slip pendaftaran kursus boleh dicetak mulai minggu ke-10 kuliah.",
+    "zh": "我看不到你个人的考试时间表。请登录 MyUTM 门户（my.utm.my）查看，或问考试组。课程注册单从第 10 教学周起可以打印。",
+    "id": "Saya tidak bisa melihat jadwal ujianmu. Lihat di Portal MyUTM (my.utm.my) atau tanya unit ujian. Slip registrasi mata kuliah bisa dicetak mulai minggu ke-10 kuliah."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "APPEALOUT",
+   "match": [
+    "appeal|rayuan|banding|merayu|申诉|上诉",
+    "dismiss|kicked|terminat|kg(?![a-z])|failed standing|expel|status|digugurkan|diberhentikan|dibuang|退学|开除"
+   ],
+   "exclude": "",
+   "sources": [
+    "REG"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "You can appeal a fail status (KG) or dismissal once. Send it to your faculty within 2 weeks after the Senate confirms your results. It is not accepted if your CGPA is below 1.70, you had three conditional semesters (KS) in a row, or you failed again after re-registering.",
+    "ms": "Anda boleh merayu status gagal (KG) atau pemberhentian sekali sahaja. Hantar kepada fakulti dalam 2 minggu selepas Senat mengesahkan keputusan. Rayuan tidak diterima jika CGPA bawah 1.70, tiga semester KS berturut-turut, atau gagal lagi selepas daftar semula.",
+    "zh": "对不及格状态（KG）或退学决定只能申诉一次。请在校务会确认成绩后 2 周内交给学院。CGPA 低于 1.70、连续三学期 KS，或重新注册后再次不及格，都不能申诉。",
+    "id": "Kamu bisa banding atas status gagal (KG) atau pemberhentian satu kali saja. Kirim ke fakultas dalam 2 minggu setelah Senat mengesahkan hasil. Tidak diterima jika CGPA di bawah 1.70, tiga semester KS berturut-turut, atau gagal lagi setelah daftar ulang."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "APPEAL",
+   "match": [
+    "appeal|re-?check|re-?mark|wrong (?:grade|mark|result)|unfair (?:grade|mark)|rayuan|semak semula|banding|nilai (?:saya )?salah|复查|申诉|成绩(?:有误|错)",
+    "grade|mark|result|exam|paper|gred|markah|keputusan|nilai|hasil|peperiksaan|成绩|考试|分数|试卷"
+   ],
+   "exclude": "",
+   "sources": [
+    "REG"
+   ],
+   "offices": [
+    "EXAM",
+    "FCUG"
+   ],
+   "text": {
+    "en": "To question a grade:\n1. Talk to the course lecturer first, within the appeal period.\n2. If you still disagree, submit an appeal and pay RM50 per course.\n3. Give the form and receipt to the faculty that offers the course.\nYour mark cannot go down, and the result is final.",
+    "ms": "Untuk merayu gred:\n1. Jumpa pensyarah kursus dahulu dalam tempoh rayuan.\n2. Jika masih tidak setuju, hantar rayuan dan bayar RM50 setiap kursus.\n3. Serahkan borang dan resit kepada fakulti yang menawarkan kursus.\nMarkah anda tidak akan turun, dan keputusan adalah muktamad.",
+    "zh": "对成绩有疑问：\n1. 先在申诉期内找任课老师谈。\n2. 仍不同意，可提交申诉，每门课 RM50。\n3. 把表格和收据交给开课学院。\n分数不会降低，复查结果为最终结果。",
+    "id": "Untuk mempertanyakan nilai:\n1. Temui dosen mata kuliah dulu dalam masa banding.\n2. Jika masih tidak setuju, ajukan banding dan bayar RM50 per mata kuliah.\n3. Serahkan formulir dan kuitansi ke fakultas penyelenggara.\nNilaimu tidak bisa turun, dan hasilnya final."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "DEANLIST",
+   "match": [
+    "dean'?s? (?:list|honou?r|award|cert)|anugerah dekan|sijil dekan|daftar dekan|cum laude|first class|院长(?:名单|奖|嘉许)|优秀生"
+   ],
+   "exclude": "",
+   "sources": [
+    "REG"
+   ],
+   "offices": [],
+   "text": {
+    "en": "To get the Dean's Honour Certificate for a semester, you need a GPA of 3.67 or more and at least 12 credits. Audit, attendance-only and repeated courses do not count towards the 12. Graduating with a CGPA of 3.67 or more earns the Dean's Honour Medal.",
+    "ms": "Untuk Sijil Anugerah Dekan, anda perlu GPA 3.67 ke atas dan sekurang-kurangnya 12 kredit pada semester itu. Kursus audit, hadir wajib dan ulangan tidak dikira. Bergraduat dengan CGPA 3.67 ke atas mendapat Pingat Anugerah Dekan.",
+    "zh": "要获得学期院长荣誉证书，GPA 需达到 3.67 以上，并修至少 12 学分。旁听、只计出勤和重修的课程不算在内。毕业时 CGPA 达 3.67 以上可获院长荣誉奖章。",
+    "id": "Untuk Sertifikat Dekan, kamu perlu GPA 3.67 ke atas dan minimal 12 kredit pada semester itu. Mata kuliah audit, wajib hadir, dan ulangan tidak dihitung. Lulus dengan CGPA 3.67 ke atas mendapat Medali Dekan."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "IMPROVE",
+   "match": [
+    "(?:improve|increase|raise|better|replace|redo|upgrade) (?:my |a |the )?(?:grade|cgpa|gpa|result|pointer)|grade (?:replacement|improvement)|ulang gred|ug status|(?:repeat|retake).{0,14} (?:b|c)[+-]?(?= |$|\\?)|(?:repeat|retake).*(?:passed|already pass)|(?:naik|menaik|baiki|membaiki|memperbaiki|tingkat|meningkat)\\w* (?:gred|cgpa|pointer|nilai|ipk)|(?:提高|刷).{0,4}(?:成绩|绩点|分)"
+   ],
+   "exclude": "",
+   "sources": [
+    "REG",
+    "CFAQ"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "You can retake a course to improve a grade of B- or below (status UG), with faculty approval. Each course can be retaken once, up to 15 credits in your whole degree. It costs RM75 per credit. The better grade counts in your CGPA.",
+    "ms": "Anda boleh ulang kursus untuk baiki gred B- ke bawah (status UG) dengan kelulusan fakulti. Setiap kursus sekali sahaja, maksimum 15 kredit sepanjang pengajian. Bayarannya RM75 setiap kredit. Gred yang lebih baik dikira dalam CGPA.",
+    "zh": "B- 或以下的成绩可以申请重修来提高（状态 UG），需学院批准。每门课只能一次，整个学位最多 15 学分，每学分 RM75。CGPA 取较好的成绩。",
+    "id": "Kamu bisa mengulang mata kuliah dengan nilai B- ke bawah untuk memperbaikinya (status UG), dengan izin fakultas. Tiap mata kuliah sekali saja, maksimal 15 kredit selama studi. Biayanya RM75 per kredit. Nilai terbaik masuk CGPA."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "REPEAT",
+   "match": [
+    "fail|repeat|retake|resit|re-?sit|gagal|ulang|mengulang|不及格|挂科|重修|补考",
+    "course|subject|class(?:es)?(?![a-z])|kursus|subjek|mata ?kuliah|kuliah|kelas|课|科目|paper|exam|module|peperiksaan|ujian|考|挂科|重修"
+   ],
+   "exclude": "improv|better grade|regist\\w* fail|(?:fail|gagal)\\w* (?:to |utk |untuk )?(?:regist|daftar|log)|error",
+   "sources": [
+    "REG",
+    "CFAQ"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "If you fail a core or general course, you must repeat it (status UK) until you pass. Take it in the next semester it is offered. The new grade replaces the old one in your CGPA.\nIf you fail an elective, you can repeat it or take another elective.",
+    "ms": "Jika gagal kursus teras atau umum, anda mesti mengulang (status UK) sehingga lulus. Ambil pada semester terdekat ia ditawarkan. Gred baharu menggantikan yang lama dalam CGPA.\nJika gagal elektif, anda boleh ulang atau ambil elektif lain.",
+    "zh": "核心课或通识课不及格，必须重修（状态 UK）直到通过。请在最近开课的学期重修。新成绩会取代旧成绩计入 CGPA。\n选修课不及格，可以重修，也可以改修另一门选修课。",
+    "id": "Jika gagal mata kuliah inti atau umum, kamu harus mengulang (status UK) sampai lulus. Ambil di semester terdekat saat ditawarkan. Nilai baru menggantikan yang lama dalam CGPA.\nJika gagal mata kuliah pilihan, kamu bisa mengulang atau mengambil pilihan lain."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "STANDING",
+   "match": [
+    "probation|conditional (?:pass|standing)|good standing|academic (?:status|standing)|(?:ks|kg|kb) status|status (?:ks|kg|kb)|(?:minimum|lowest|low|below|under|bad|poor|drop\\w*|min) (?:my )?(?:cgpa|gpa|pointer)|(?:cgpa|gpa|pointer|ipk) (?:is |below|under|rendah|bawah|too low|drop|minimum|di bawah)|kicked out|dismissed|绩点(?:太低|低|最低)|(?:最低|低于).{0,4}(?:绩点|cgpa|gpa)|(?:cgpa|gpa|绩点).{0,4}(?:最低|要多少|至少|要求)|留校察看"
+   ],
+   "exclude": "intern(?:ship)?s?(?![a-z])|industrial training|practical training|latihan industri|(?:li|itp)(?![a-z])|magang|kerja praktik|实习|dean",
+   "sources": [
+    "REG"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "UTM checks your CGPA each regular semester:\n• 2.00 or more: good standing (KB).\n• 1.70 to 1.99: conditional (KS). You can take only 9 to 12 credits next semester.\n• Below 1.70: fail (KG), and you are dismissed.\nThree KS in a row also means dismissal. If your grades are dropping, see your academic advisor early.",
+    "ms": "UTM menyemak CGPA setiap semester biasa:\n• 2.00 ke atas: kedudukan baik (KB).\n• 1.70 hingga 1.99: bersyarat (KS). Hanya 9 hingga 12 kredit semester depan.\n• Bawah 1.70: gagal (KG) dan diberhentikan.\nTiga KS berturut-turut juga diberhentikan. Jika gred menurun, jumpa penasihat akademik awal.",
+    "zh": "UTM 每个正常学期都会检查 CGPA：\n• 2.00 以上：良好（KB）。\n• 1.70 至 1.99：有条件（KS），下学期只能修 9 至 12 学分。\n• 低于 1.70：不及格（KG），会被退学。\n连续三次 KS 也会被退学。成绩下滑时，请尽早找学业导师。",
+    "id": "UTM memeriksa CGPA setiap semester reguler:\n• 2.00 ke atas: baik (KB).\n• 1.70 sampai 1.99: bersyarat (KS). Semester depan hanya 9 sampai 12 kredit.\n• Di bawah 1.70: gagal (KG) dan diberhentikan.\nTiga KS berturut-turut juga diberhentikan. Jika nilaimu menurun, segera temui penasihat akademik."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "PASSMARK",
+   "match": [
+    "pass(?:ing)? (?:mark|grade)|(?:what|which) (?:grade|mark)s? (?:is|to|do i need)|grading (?:system|scale|scheme)|grade (?:scale|point)|marks? (?:for|to get|is) (?:an? )?[a-e][+-]?(?![a-z])|markah lulus|gred lulus|sistem gred|skala (?:gred|nilai)|nilai (?:lulus|minimum)|及格(?:分|线)|评分|等级|多少分"
+   ],
+   "exclude": "muet|ielts",
+   "sources": [
+    "REG"
+   ],
+   "offices": [],
+   "text": {
+    "en": "UTM grades by marks: A+ 90, A 80, A- 75, B+ 70, B 65, B- 60, C+ 55, C 50, C- 45, D+ 40. D, D- and E are fails.\nThe usual lowest pass is D+ (40 marks), but a faculty can set a higher pass for some courses.",
+    "ms": "Gred UTM ikut markah: A+ 90, A 80, A- 75, B+ 70, B 65, B- 60, C+ 55, C 50, C- 45, D+ 40. D, D- dan E adalah gagal.\nLulus paling rendah biasanya D+ (40 markah), tetapi fakulti boleh menetapkan lebih tinggi untuk sesetengah kursus.",
+    "zh": "UTM 按分数评级：A+ 90，A 80，A- 75，B+ 70，B 65，B- 60，C+ 55，C 50，C- 45，D+ 40。D、D- 和 E 为不及格。\n一般最低及格是 D+（40 分），但学院可为某些课程定更高标准。",
+    "id": "Nilai UTM menurut skor: A+ 90, A 80, A- 75, B+ 70, B 65, B- 60, C+ 55, C 50, C- 45, D+ 40. D, D-, dan E tidak lulus.\nLulus terendah biasanya D+ (skor 40), tetapi fakultas bisa menetapkan lebih tinggi untuk beberapa mata kuliah."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "CGPA",
+   "match": [
+    "cgpa|gpa(?![a-z])|pointer|ipk|绩点",
+    "calculat|count|formula|work out|what (?:is|does)|difference|kira|hitung|maksud|beza|apa|怎么算|计算|是什么|区别"
+   ],
+   "exclude": "",
+   "sources": [
+    "REG"
+   ],
+   "offices": [],
+   "text": {
+    "en": "GPA is for one semester. CGPA is for all your semesters.\nFor each course, multiply grade points by credits. Add them up, then divide by total credits.\nPoints: A+ and A 4.00, A- 3.67, B+ 3.33, B 3.00, B- 2.67, C+ 2.33, C 2.00, C- 1.67, D+ 1.33.",
+    "ms": "GPA untuk satu semester. CGPA untuk semua semester.\nBagi setiap kursus, darab mata gred dengan kredit. Jumlahkan, kemudian bahagi dengan jumlah kredit.\nMata: A+ dan A 4.00, A- 3.67, B+ 3.33, B 3.00, B- 2.67, C+ 2.33, C 2.00, C- 1.67, D+ 1.33.",
+    "zh": "GPA 是一个学期的绩点，CGPA 是所有学期的累计绩点。\n每门课用绩点乘学分，加总后除以总学分。\n绩点：A+ 和 A 4.00，A- 3.67，B+ 3.33，B 3.00，B- 2.67，C+ 2.33，C 2.00，C- 1.67，D+ 1.33。",
+    "id": "GPA untuk satu semester. CGPA untuk semua semester.\nUntuk tiap mata kuliah, kalikan poin nilai dengan kredit. Jumlahkan, lalu bagi dengan total kredit.\nPoin: A+ dan A 4.00, A- 3.67, B+ 3.33, B 3.00, B- 2.67, C+ 2.33, C 2.00, C- 1.67, D+ 1.33."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "ATTENDANCE",
+   "match": [
+    "attendance|(?:skip|miss|absent|ponteng|bolos|tak hadir|tidak hadir)\\w* (?:from )?(?:a |my |the |too many )?(?:class|lecture|lab|tutorial|kelas|kuliah)|how many (?:classes|absences)|kehadiran|出勤|缺课|逃课|旷课"
+   ],
+   "exclude": "",
+   "sources": [
+    "REG"
+   ],
+   "offices": [],
+   "text": {
+    "en": "You must attend at least 80% of the meetings for every course. Below that without an accepted reason, you get zero for the course and cannot continue it. If you will miss a class, tell the lecturer as soon as you can and keep your proof.",
+    "ms": "Anda mesti hadir sekurang-kurangnya 80% pertemuan setiap kursus. Jika kurang tanpa sebab yang diterima, markah kursus itu sifar dan anda tidak boleh meneruskannya. Jika tidak dapat hadir, beritahu pensyarah secepat mungkin dan simpan bukti.",
+    "zh": "每门课至少要出席 80%。低于这个比例又没有被接受的理由，该课程记零分，也不能继续上。如果要缺课，请尽快告诉老师，并保留证明。",
+    "id": "Kamu harus hadir minimal 80% pertemuan tiap mata kuliah. Jika kurang tanpa alasan yang diterima, nilainya nol dan kamu tidak bisa melanjutkan. Jika akan absen, segera beri tahu dosen dan simpan buktinya."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "LATEREG",
+   "match": [
+    "late|miss|forgot|after|lewat|terlepas|lupa|terlambat|telat|错过|忘记|逾期",
+    "(?:course |subject )?regist|enrol|daftar|注册|选课"
+   ],
+   "exclude": "event|hostel|asrama|library",
+   "sources": [
+    "CFAQ",
+    "WORK"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "If you missed course registration, ask your faculty about the Late Registration Period. You need faculty approval and pay RM100 per course. Do it quickly: students who do not register at all can be dismissed.",
+    "ms": "Jika terlepas pendaftaran kursus, tanya fakulti tentang Tempoh Pendaftaran Lewat. Anda perlu kelulusan fakulti dan bayar RM100 setiap kursus. Buat segera: pelajar yang langsung tidak mendaftar boleh diberhentikan.",
+    "zh": "错过选课，请向学院询问补注册期。需要学院批准，每门课罚款 RM100。请尽快办理：完全没有注册的学生可能会被退学。",
+    "id": "Jika terlewat registrasi mata kuliah, tanyakan Masa Registrasi Terlambat ke fakultas. Perlu izin fakultas dan biaya RM100 per mata kuliah. Segera urus: mahasiswa yang sama sekali tidak mendaftar bisa diberhentikan."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "SECTION",
+   "match": [
+    "section|seksyen|slot|seat|quota|kelas|班|名额|位子",
+    "full|penuh|no (?:more )?(?:seat|slot|place)|满|没有名额"
+   ],
+   "exclude": "bus|hostel|parking|library",
+   "sources": [
+    "CFAQ"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "If a course section is full, choose another section or ask your academic office for help. A seat is yours only after you press submit, so register early.",
+    "ms": "Jika seksyen penuh, pilih seksyen lain atau minta bantuan pejabat akademik. Tempat hanya milik anda selepas menekan hantar, jadi daftar awal.",
+    "zh": "如果班级已满，请选其他班，或请教务办公室帮忙。只有提交后名额才算你的，所以要早注册。",
+    "id": "Jika kelas penuh, pilih kelas lain atau minta bantuan kantor akademik. Tempat baru jadi milikmu setelah menekan kirim, jadi daftar lebih awal."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "REGDEBT",
+   "match": [
+    "regist|daftar|注册|选课",
+    "debt|outstanding|unpaid|owe|tunggak|hutang|utang|belum bayar|欠费|欠款"
+   ],
+   "exclude": "",
+   "sources": [
+    "CFAQ"
+   ],
+   "offices": [
+    "FEES"
+   ],
+   "text": {
+    "en": "You must clear unpaid fees before you can register for courses. Contact the Bursary, pay, then register before the deadline. If you cannot pay, ask Student Affairs about help early.",
+    "ms": "Anda mesti menjelaskan yuran tertunggak sebelum mendaftar kursus. Hubungi Bendahari, bayar, kemudian daftar sebelum tarikh akhir. Jika tidak mampu, tanya Hal Ehwal Pelajar tentang bantuan lebih awal.",
+    "zh": "有欠费时不能选课。请联系财务处，缴清后在截止日前注册。如果付不起，请尽早向学生事务处询问援助。",
+    "id": "Tunggakan biaya harus dilunasi sebelum registrasi mata kuliah. Hubungi Bendahari, bayar, lalu daftar sebelum batas waktu. Jika tidak mampu, segera tanya Urusan Mahasiswa tentang bantuan."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "WITHDRAWCOURSE",
+   "match": [
+    "\\(?td\\)?(?= |$|\\?)|(?:withdraw|drop|gugur|menggugur|tarik diri|batal|membatal|mundur|quit)\\w* (?:from |out of )?(?:a |my |the |one |this |dari |daripada )?(?:course|subject|class|kursus|subjek|mata kuliah|kelas)|course withdrawal|退课|退选"
+   ],
+   "exclude": "",
+   "sources": [
+    "REG",
+    "WORK"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "To drop a course:\n• Weeks 1 and 2: change your registration free. Week 3 costs RM100 per course.\n• Weeks 3 to 8: apply for course withdrawal (TD). Tell the lecturer and your academic advisor, then give the form to your faculty by the last working day of week 8.\nTD shows on your transcript, and you normally must keep at least 12 credits.",
+    "ms": "Untuk menggugurkan kursus:\n• Minggu 1 dan 2: pinda pendaftaran percuma. Minggu 3 dikenakan RM100 setiap kursus.\n• Minggu 3 hingga 8: mohon tarik diri (TD). Beritahu pensyarah dan penasihat akademik, kemudian hantar borang kepada fakulti sebelum hari bekerja terakhir minggu 8.\nTD tertera pada transkrip, dan biasanya anda mesti kekal 12 kredit.",
+    "zh": "退课方法：\n• 第 1、2 周：可免费更改选课。第 3 周每门课 RM100。\n• 第 3 至 8 周：申请退课（TD）。先告诉任课老师和学业导师，再在第 8 周最后一个工作日前把表格交给学院。\nTD 会显示在成绩单上，通常仍要保留至少 12 学分。",
+    "id": "Untuk membatalkan mata kuliah:\n• Minggu 1 dan 2: ubah registrasi gratis. Minggu 3 dikenai RM100 per mata kuliah.\n• Minggu 3 sampai 8: ajukan pengunduran (TD). Beri tahu dosen dan penasihat akademik, lalu serahkan formulir ke fakultas paling lambat hari kerja terakhir minggu 8.\nTD tertulis di transkrip, dan biasanya kamu harus tetap punya 12 kredit."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "AMENDCOURSE",
+   "match": [
+    "(?:add|change|swap|amend|tukar|tambah|pinda|ganti)\\w* (?:a |my |the |one )?(?:course|subject|section|class|kursus|subjek|seksyen|mata kuliah|kelas)|course (?:amendment|registration amendment)|加课|换课|改选"
+   ],
+   "exclude": "",
+   "sources": [
+    "REG",
+    "WORK"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "You can add or change courses for free in weeks 1 and 2 of the semester. In week 3 it costs RM100 per course. Use Course Registration in the MyUTM Portal (my.utm.my), then check your slip.",
+    "ms": "Anda boleh tambah atau tukar kursus secara percuma pada minggu 1 dan 2. Pada minggu 3, bayaran RM100 setiap kursus. Guna Pendaftaran Kursus di Portal MyUTM (my.utm.my), kemudian semak slip anda.",
+    "zh": "学期第 1、2 周可免费加课或换课。第 3 周每门课 RM100。请在 MyUTM 门户（my.utm.my）的课程注册中办理，然后核对注册单。",
+    "id": "Kamu bisa menambah atau mengganti mata kuliah gratis pada minggu 1 dan 2. Minggu 3 dikenai RM100 per mata kuliah. Gunakan Registrasi Mata Kuliah di Portal MyUTM (my.utm.my), lalu cek slipmu."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "REGISTER",
+   "match": [
+    "(?:course|subject) regist|(?:regist|enrol)\\w* (?:for |in )?(?:a |my |the |next )?(?:course|subject|class|semester)|(?:when|how).{0,20}regist\\w*(?: for)? (?:course|subject)|(?:daftar|pendaftaran) (?:kursus|subjek)|(?:registrasi|daftar|ambil|krs).{0,6}(?:mata kuliah|krs)|选课|注册课程|课程注册"
+   ],
+   "exclude": "",
+   "sources": [
+    "CFAQ",
+    "REG",
+    "WORK"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "To register for courses:\n1. Check your study plan or ask your academic advisor.\n2. Log in to the MyUTM Portal (my.utm.my) and open Course Registration.\n3. Submit, not just save as draft. Submitted courses are approved automatically.\nRegistration normally runs in weeks 14 and 15 for the next semester. Exact dates are in the work schedule.",
+    "ms": "Untuk mendaftar kursus:\n1. Semak pelan pengajian atau tanya penasihat akademik.\n2. Log masuk Portal MyUTM (my.utm.my) dan buka Pendaftaran Kursus.\n3. Tekan hantar, bukan simpan draf sahaja. Kursus yang dihantar diluluskan secara automatik.\nPendaftaran biasanya pada minggu 14 dan 15 untuk semester berikutnya. Tarikh tepat ada dalam jadual kerja.",
+    "zh": "选课步骤：\n1. 查看学习计划，或问学业导师。\n2. 登录 MyUTM 门户（my.utm.my），打开课程注册。\n3. 要点击提交，不能只存草稿。提交后会自动批准。\n通常在第 14、15 周为下学期选课，准确日期见工作日程。",
+    "id": "Untuk registrasi mata kuliah:\n1. Cek rencana studi atau tanya penasihat akademik.\n2. Masuk ke Portal MyUTM (my.utm.my) dan buka Course Registration.\n3. Tekan kirim, jangan hanya simpan draf. Yang terkirim disetujui otomatis.\nBiasanya dibuka minggu 14 dan 15 untuk semester berikutnya. Tanggal pastinya ada di jadwal kerja."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "SHORTSEM",
+   "match": [
+    "short semester|summer semester|semester pendek|sem pendek|短学期"
+   ],
+   "exclude": "",
+   "sources": [
+    "REG"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "The short semester is 8 weeks long and starts about a week after Semester 2 ends. You can take up to 8 credits. There are extra fees, and each faculty decides which courses open.",
+    "ms": "Semester pendek berlangsung 8 minggu dan bermula kira-kira seminggu selepas Semester 2 tamat. Maksimum 8 kredit. Ada yuran tambahan, dan fakulti menentukan kursus yang dibuka.",
+    "zh": "短学期为 8 周，在第 2 学期结束约一周后开始。最多可修 8 学分。需另外缴费，开哪些课由学院决定。",
+    "id": "Semester pendek berlangsung 8 minggu dan dimulai sekitar seminggu setelah Semester 2 selesai. Maksimal 8 kredit. Ada biaya tambahan, dan fakultas menentukan mata kuliah yang dibuka."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "DEFER",
+   "match": [
+    "defer|gap year|(?:take|taking) (?:a )?(?:semester|sem|year) off|pause my stud|leave of absence|tangguh|menangguh|menunda (?:kuliah|studi)|cuti (?:belajar|kuliah|semester satu)|cuti akademik|休学"
+   ],
+   "exclude": "exam|peperiksaan|ujian",
+   "sources": [
+    "REG",
+    "WORK"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "To defer (pause) your studies, write to your Faculty Dean.\n• Personal reasons: apply by the last working day of week 9. That semester still counts towards your time limit.\n• Health reasons: up to 2 semesters each time, with a doctor's proof. It does not count.\nInternational students and sponsored students should first ask how it affects their visa or sponsorship.",
+    "ms": "Untuk menangguhkan pengajian, tulis kepada Dekan Fakulti.\n• Sebab peribadi: mohon sebelum hari bekerja terakhir minggu 9. Semester itu tetap dikira.\n• Sebab kesihatan: sehingga 2 semester setiap kali, dengan pengesahan doktor. Tidak dikira.\nPelajar antarabangsa dan tajaan patut tanya dahulu kesannya pada visa atau tajaan.",
+    "zh": "申请休学需写信给院长。\n• 个人原因：第 9 周最后一个工作日前申请，该学期仍计入学习年限。\n• 健康原因：每次最多 2 个学期，需医生证明，不计入年限。\n国际生和受资助学生请先问清对签证或资助的影响。",
+    "id": "Untuk menunda (cuti) studi, tulis surat ke Dekan Fakultas.\n• Alasan pribadi: ajukan paling lambat hari kerja terakhir minggu 9. Semester itu tetap dihitung.\n• Alasan kesehatan: sampai 2 semester tiap kali, dengan bukti dokter. Tidak dihitung.\nMahasiswa internasional dan penerima sponsor sebaiknya tanya dulu dampaknya pada visa atau sponsor."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "CHANGEPROG",
+   "match": [
+    "(?:change|switch|transfer|swap)\\w* (?:my |to another |to a different |to other )?(?:programme|program|major|faculty|faculties|degree)|(?:tukar|menukar|pindah|berpindah|ganti|mengganti) (?:program|fakulti|fakultas|jurusan|kos)|转专业|换专业|转系|转学院"
+   ],
+   "exclude": "mobility|exchange",
+   "sources": [
+    "REG",
+    "WORK"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "You can apply to change programme once, after at least 1 semester and no later than your 4th semester. Apply within 2 weeks after results come out. Both faculties must approve. Sponsored students and students with a fail status (KG) cannot transfer.",
+    "ms": "Anda boleh mohon tukar program sekali sahaja, selepas sekurang-kurangnya 1 semester dan tidak lewat dari semester ke-4. Mohon dalam 2 minggu selepas keputusan keluar. Kedua-dua fakulti mesti meluluskan. Pelajar tajaan dan berstatus gagal (KG) tidak boleh bertukar.",
+    "zh": "只能申请一次转专业：至少读完 1 个学期，最迟在第 4 学期。请在成绩公布后 2 周内申请，两个学院都要批准。受资助学生和状态为 KG 的学生不能转。",
+    "id": "Kamu bisa mengajukan pindah program sekali saja, setelah minimal 1 semester dan paling lambat semester ke-4. Ajukan dalam 2 minggu setelah hasil keluar. Kedua fakultas harus menyetujui. Penerima sponsor dan mahasiswa berstatus gagal (KG) tidak bisa pindah."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "TRANSFER",
+   "match": [
+    "(?:credit|kredit|学分).{0,12}(?:transfer|exempt|pindah|pengecualian|转|免)|(?:transfer|pindah|exempt|转|免)\\w*.{0,14}(?:credit|kredit|学分)|mooc|apel"
+   ],
+   "exclude": "",
+   "sources": [
+    "REG"
+   ],
+   "offices": [
+    "FCUG",
+    "AMD"
+   ],
+   "text": {
+    "en": "New students with a diploma can apply for credit transfer until week 2 of their first semester. The course must match at least 80%, with grade C or better, and up to 50% of your degree can be transferred. For courses from another programme or university, also apply by week 2 of the semester.",
+    "ms": "Pelajar baharu berdiploma boleh mohon pindah kredit sehingga minggu 2 semester pertama. Kursus mesti sepadan sekurang-kurangnya 80% dengan gred C ke atas, dan maksimum 50% daripada ijazah. Untuk kursus dari program atau universiti lain, mohon juga sebelum minggu 2 semester itu.",
+    "zh": "持文凭的新生可在第一学期第 2 周前申请学分转移。课程内容至少 80% 相同，成绩 C 或以上，最多转移学位学分的 50%。其他专业或大学的课程，也要在该学期第 2 周前申请。",
+    "id": "Mahasiswa baru lulusan diploma bisa mengajukan transfer kredit sampai minggu 2 semester pertama. Materi harus cocok minimal 80% dengan nilai C ke atas, dan maksimal 50% dari total gelar. Untuk mata kuliah dari program atau kampus lain, ajukan juga sebelum minggu 2 semester itu."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "PSC",
+   "match": [
+    "psc(?![a-z])|professional skills? cert|skills certificate|sijil kemahiran profesional|专业技能证书"
+   ],
+   "exclude": "",
+   "sources": [
+    "REG",
+    "SE26"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "UTM PSC means Professional Skills Certificate. Bachelor's students take 5 of these short courses: 3 compulsory and 2 electives. They have no credits, but you cannot graduate without them.",
+    "ms": "UTM PSC ialah Sijil Kemahiran Profesional. Pelajar ijazah mengambil 5 kursus pendek: 3 wajib dan 2 elektif. Tiada kredit, tetapi anda tidak boleh bergraduat tanpanya.",
+    "zh": "UTM PSC 是专业技能证书。本科生要修 5 门短课：3 门必修，2 门选修。没有学分，但不完成就不能毕业。",
+    "id": "UTM PSC adalah Sertifikat Keterampilan Profesional. Mahasiswa sarjana mengambil 5 kursus singkat: 3 wajib dan 2 pilihan. Tidak ada kredit, tetapi wajib untuk lulus."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "GRADUATE",
+   "match": [
+    "graduat|finish my degree|complete my degree|bergraduat|tamat pengajian|graduasi|lulus kuliah|毕业",
+    "need|require|credit|how many|condition|eligib|can i|must|muet|syarat|perlu|berapa|kredit|layak|harus|条件|要求|学分|多少|需要"
+   ],
+   "exclude": "ceremony|convocation|gown|konvo",
+   "sources": [
+    "REG",
+    "UG",
+    "SE26"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "To graduate with a bachelor's degree at UTM you must:\n• pass every course in your programme, including PSM and internship if it has them\n• have a CGPA of 2.00 or more\n• finish 5 Professional Skills Certificate (PSC) courses\n• meet the English requirement, such as MUET\nTotal credits depend on your programme and intake. Computing pages list 128 or 130, so check your own handbook.",
+    "ms": "Untuk bergraduat dengan ijazah sarjana muda UTM, anda mesti:\n• lulus semua kursus program, termasuk PSM dan latihan industri jika ada\n• mempunyai CGPA 2.00 ke atas\n• tamatkan 5 kursus Sijil Kemahiran Profesional (PSC)\n• memenuhi syarat bahasa Inggeris seperti MUET\nJumlah kredit bergantung pada program dan pengambilan. Laman Komputeran menyebut 128 atau 130, jadi semak buku panduan anda.",
+    "zh": "UTM 本科毕业需要：\n• 通过专业的全部课程，包括毕业设计和实习（如有）\n• CGPA 达到 2.00 以上\n• 完成 5 门专业技能证书（PSC）课程\n• 达到英语要求，例如 MUET\n总学分因专业和入学年份而异。计算机学院网页列出 128 或 130，请查看自己的手册。",
+    "id": "Untuk lulus sarjana di UTM kamu harus:\n• lulus semua mata kuliah program, termasuk PSM dan magang jika ada\n• punya CGPA minimal 2.00\n• menyelesaikan 5 kursus Professional Skills Certificate (PSC)\n• memenuhi syarat bahasa Inggris seperti MUET\nTotal kredit tergantung program dan angkatan. Halaman Komputasi menyebut 128 atau 130, jadi cek buku panduanmu."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "MAXSTUDY",
+   "match": [
+    "(?:maximum|max|longest|how (?:long|many (?:years|semesters))).{0,30}(?:study|degree|finish|programme|program|bachelor)|extend my stud|tempoh (?:maksimum|pengajian)|lama (?:studi|kuliah)|学制|最长.{0,4}(?:学习|年限)|读几年"
+   ],
+   "exclude": "",
+   "sources": [
+    "REG"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "You can take up to 1.5 times the normal length of your degree. A 4-year degree has a limit of 6 years (12 semesters). Students in good standing can appeal for up to 2 more semesters. Credit transfer can make the limit shorter.",
+    "ms": "Tempoh maksimum ialah 1.5 kali tempoh biasa ijazah. Ijazah 4 tahun hadnya 6 tahun (12 semester). Pelajar berkedudukan baik boleh merayu tambahan sehingga 2 semester. Pindah kredit boleh memendekkan had ini.",
+    "zh": "最长学习年限是正常学制的 1.5 倍。4 年制最长 6 年（12 个学期）。状态良好的学生可申诉延长最多 2 个学期。学分转移可能会缩短年限。",
+    "id": "Lama studi maksimal 1.5 kali masa normal. Program 4 tahun batasnya 6 tahun (12 semester). Mahasiswa berstatus baik bisa banding untuk tambahan sampai 2 semester. Transfer kredit bisa memperpendek batas ini."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "MINOR",
+   "match": [
+    "minor (?:programme|program|degree|course|in)|(?:take|do|add) a minor|program minor|辅修"
+   ],
+   "exclude": "",
+   "sources": [
+    "REG"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "You can add a minor if your academic advisor and the faculty that offers it agree. You need to pass all its courses, and you get no extra study time. Minor grades count in your CGPA, and you cannot switch to a different minor later.",
+    "ms": "Anda boleh ambil program minor jika penasihat akademik dan fakulti yang menawarkannya bersetuju. Semua kursusnya mesti lulus dan tiada tambahan tempoh pengajian. Gred minor dikira dalam CGPA, dan minor tidak boleh ditukar kemudian.",
+    "zh": "学业导师和开设学院同意后，可以加修辅修。必须通过全部辅修课程，且不延长学习年限。辅修成绩计入 CGPA，之后不能更换辅修。",
+    "id": "Kamu bisa menambah program minor jika penasihat akademik dan fakultas penyelenggara setuju. Semua mata kuliahnya harus lulus dan tidak ada tambahan masa studi. Nilai minor masuk CGPA, dan minor tidak bisa diganti."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "QUIT",
+   "match": [
+    "(?:quit|leave|withdraw from|drop out(?: of| from)?|stop) (?:my |the )?(?:university|utm|uni(?![a-z])|stud|degree|programme)|drop ?out|berhenti (?:belajar|pengajian|kuliah)|tarik diri dari(?:pada)? (?:universiti|utm|pengajian)|退学"
+   ],
+   "exclude": "",
+   "sources": [
+    "REG"
+   ],
+   "offices": [
+    "FCUG",
+    "COUNSEL"
+   ],
+   "text": {
+    "en": "To leave UTM, write to your faculty. The Dean must approve it. You still have to pay any unpaid fees, and sponsors may ask for money back.\nBefore you decide, you could ask about deferring instead, or talk to a counsellor. It is free to ask.",
+    "ms": "Untuk berhenti dari UTM, tulis kepada fakulti. Dekan mesti meluluskannya. Yuran tertunggak masih perlu dibayar, dan penaja mungkin menuntut bayaran balik.\nSebelum membuat keputusan, anda boleh tanya tentang penangguhan atau berbual dengan kaunselor.",
+    "zh": "要从 UTM 退学，需写信给学院并由院长批准。未缴的费用仍要付清，资助方也可能要求还款。\n决定之前，可以先问问休学，或和辅导老师谈谈。",
+    "id": "Untuk keluar dari UTM, tulis surat ke fakultas. Dekan harus menyetujuinya. Tunggakan tetap harus dibayar, dan sponsor mungkin meminta pengembalian dana.\nSebelum memutuskan, kamu bisa bertanya tentang cuti studi atau berbicara dengan konselor."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "CREDITLOAD",
+   "match": [
+    "credit|kredit|sks(?![a-z])|学分",
+    "how many|how much|minimum|min(?![a-z])|maximum|max(?![a-z])|most|least|limit|berapa|maksimum|maksimal|had |多少|几个|几学分|最多|最少|上限|per semester|a semester|this semester|each semester|sesemester|18|21|setiap|每学期|一学期"
+   ],
+   "exclude": "card|kad kredit|zakat|信用卡",
+   "sources": [
+    "REG",
+    "CFAQ"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "In a normal semester you must take 12 to 18 credits.\n• More than 18 needs the Dean's approval, and 20 is the top limit.\n• On conditional status (KS): 9 to 12 credits.\n• Short semester: up to 8 credits.\n• In your last two semesters these limits do not apply.",
+    "ms": "Pada semester biasa anda mesti ambil 12 hingga 18 kredit.\n• Lebih 18 perlu kelulusan Dekan, dan had tertinggi ialah 20.\n• Status bersyarat (KS): 9 hingga 12 kredit.\n• Semester pendek: maksimum 8 kredit.\n• Had ini tidak terpakai pada dua semester terakhir.",
+    "zh": "正常学期必须修 12 至 18 学分。\n• 超过 18 需院长批准，最多 20。\n• 有条件状态（KS）：9 至 12 学分。\n• 短学期：最多 8 学分。\n• 最后两个学期不受此限制。",
+    "id": "Pada semester normal kamu harus mengambil 12 sampai 18 kredit.\n• Lebih dari 18 perlu izin Dekan, dan batas tertingginya 20.\n• Status bersyarat (KS): 9 sampai 12 kredit.\n• Semester pendek: maksimal 8 kredit.\n• Batas ini tidak berlaku di dua semester terakhir."
+   },
+   "checked_at": "2026-12-28",
+   "ug": true
+  },
+  {
+   "id": "ADVISOR",
+   "match": [
+    "academic advis|(?:who|find) .*advis[eo]r|penasihat akademik|(?:dosen|penasihat) (?:wali|akademik)|学业导师|班导"
+   ],
+   "exclude": "fyp|psm ?[12]?(?![a-z])|final year project|projek (?:sarjana muda|tahun akhir)|tugas akhir|skripsi|毕业设计|毕业论文|毕业项目",
+   "sources": [
+    "REG"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "Your faculty gives you an academic advisor, a lecturer who helps you plan courses and checks your registration. See them if you are unsure what to take or your grades are dropping. If you do not know who yours is, ask your academic office.",
+    "ms": "Fakulti melantik penasihat akademik untuk anda, iaitu pensyarah yang membantu merancang kursus dan menyemak pendaftaran. Jumpa mereka jika tidak pasti kursus atau gred menurun. Jika tidak tahu siapa, tanya pejabat akademik.",
+    "zh": "学院会给你安排学业导师，帮助你规划课程并检查选课。不确定选什么课或成绩下滑时，可以找导师。不知道是谁，请问教务办公室。",
+    "id": "Fakultas menunjuk penasihat akademik untukmu, yaitu dosen yang membantu merencanakan mata kuliah dan memeriksa registrasi. Temui mereka jika bingung memilih atau nilaimu turun. Jika tidak tahu siapa, tanya kantor akademik."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "TIMETABLE",
+   "match": [
+    "(?:class|lecture|course|study|my) (?:time ?table|schedule)|time ?table (?:for|of) (?:class|course|my)|jadual (?:kelas|kuliah|waktu)|jadwal (?:kelas|kuliah)|study plan|course (?:structure|plan)|pelan pengajian|struktur kursus|rencana studi|handbook|buku panduan|课表|课程表|学习计划|学生手册"
+   ],
+   "exclude": "bus|bas(?![a-z])|exam|shuttle",
+   "sources": [
+    "UG"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "I cannot see your own class timetable. The Faculty of Computing undergraduate page has this semester's timetables, the programme handbook with study plans, and registration dates. For other faculties, use your faculty's website.",
+    "ms": "Saya tidak dapat melihat jadual kelas anda. Laman prasiswazah Fakulti Komputeran ada jadual waktu semester ini, buku panduan program dengan pelan pengajian, dan tarikh pendaftaran. Untuk fakulti lain, guna laman web fakulti anda.",
+    "zh": "我看不到你个人的课表。计算机学院本科页面有本学期课表、含学习计划的专业手册和选课日期。其他学院请看各自网站。",
+    "id": "Saya tidak bisa melihat jadwal kelasmu. Halaman sarjana Fakultas Komputasi punya jadwal semester ini, buku panduan dengan rencana studi, dan tanggal registrasi. Untuk fakultas lain, lihat situs fakultasmu."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "TRANSCRIPT",
+   "match": [
+    "transcript|transkrip|成绩单"
+   ],
+   "exclude": "",
+   "sources": [
+    "TRANS"
+   ],
+   "offices": [
+    "AMD",
+    "EXAM"
+   ],
+   "text": {
+    "en": "Apply for an academic transcript online with the UTM Transcript Application System (UTMTrAS), linked on the page below. Students who enrolled before 2000 use the manual form and email it to amdexam@utm.my.",
+    "ms": "Mohon transkrip akademik dalam talian melalui Sistem Permohonan Transkrip UTM (UTMTrAS), pautannya di laman di bawah. Pelajar yang mendaftar sebelum tahun 2000 guna borang manual dan e-mel ke amdexam@utm.my.",
+    "zh": "成绩单请通过 UTM 成绩单申请系统（UTMTrAS）在线申请，链接在下面的页面。2000 年前入学的学生用纸质表格，发邮件到 amdexam@utm.my。",
+    "id": "Ajukan transkrip akademik online lewat Sistem Permohonan Transkrip UTM (UTMTrAS), tautannya ada di halaman di bawah. Mahasiswa yang masuk sebelum tahun 2000 memakai formulir manual dan mengirimnya ke amdexam@utm.my."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "LETTER",
+   "match": [
+    "(?:confirmation|verification|student status|enrol?ment|bank|support|recommendation) letter|letter (?:to confirm|for (?:bank|visa|sponsor))|surat (?:pengesahan|sokongan|keterangan)|在读证明|证明信"
+   ],
+   "exclude": "",
+   "sources": [
+    "UG"
+   ],
+   "offices": [
+    "FCUG"
+   ],
+   "text": {
+    "en": "For a letter that proves you are a student, ask your faculty's academic office. International students who need a letter for a bank or visa can also ask UTM International. I could not find a public page with the exact steps.",
+    "ms": "Untuk surat pengesahan pelajar, tanya pejabat akademik fakulti. Pelajar antarabangsa yang perlu surat untuk bank atau visa boleh juga tanya UTM International. Saya tidak jumpa laman awam dengan langkah tepat.",
+    "zh": "需要在读证明，请问学院教务办公室。国际生需要银行或签证信，也可以问 UTM International。我没有找到写明具体步骤的公开页面。",
+    "id": "Untuk surat keterangan mahasiswa, tanya kantor akademik fakultas. Mahasiswa internasional yang butuh surat untuk bank atau visa bisa juga bertanya ke UTM International. Saya tidak menemukan halaman publik dengan langkah pastinya."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ZAKAT",
+   "match": [
+    "zakat|food (?:bank|voucher|aid)|free food|bantuan makanan|makanan percuma|makanan gratis|(?:bus|fyp|internship) (?:aid|money|allowance)|免费食物|食物援助"
+   ],
+   "exclude": "",
+   "sources": [
+    "AID"
+   ],
+   "offices": [
+    "HEP"
+   ],
+   "text": {
+    "en": "UTM can help students who need money or food:\n• Zakat: tuition up to RM1000 a semester, living costs RM300 to RM600, FYP RM100, internship RM100 to RM300, bus fare RM50 to RM150.\n• Food vouchers from RM200 a semester, through the UTM Care form.\n• Free food: college food banks and the Islamic Centre's charity corner.\nEach has its own conditions, so check the page and ask Student Affairs.",
+    "ms": "UTM boleh membantu pelajar yang memerlukan wang atau makanan:\n• Zakat: yuran sehingga RM1000 satu semester, sara hidup RM300 hingga RM600, PSM RM100, latihan industri RM100 hingga RM300, tambang bas RM50 hingga RM150.\n• Baucar makanan dari RM200 satu semester melalui borang UTM Care.\n• Makanan percuma: bank makanan kolej dan sudut amal Pusat Islam.\nSetiap satu ada syarat, jadi semak laman dan tanya Hal Ehwal Pelajar.",
+    "zh": "UTM 可以帮助经济或饮食困难的学生：\n• Zakat 援助：学费每学期最多 RM1000，生活费 RM300 至 RM600，毕业设计 RM100，实习 RM100 至 RM300，车费 RM50 至 RM150。\n• 餐券每学期 RM200 起，填写 UTM Care 表格申请。\n• 免费食物：各学院食物银行和伊斯兰中心爱心角。\n各有条件，请查看页面并询问学生事务处。",
+    "id": "UTM bisa membantu mahasiswa yang butuh uang atau makanan:\n• Zakat: biaya kuliah sampai RM1000 per semester, biaya hidup RM300 sampai RM600, PSM RM100, magang RM100 sampai RM300, ongkos bus RM50 sampai RM150.\n• Voucher makan mulai RM200 per semester lewat formulir UTM Care.\n• Makanan gratis: bank makanan kolej dan pojok amal Pusat Islam.\nMasing-masing ada syaratnya, jadi cek halamannya dan tanya Urusan Mahasiswa."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "VISARENEW",
+   "match": [
+    "visa(?![a-z])|student pass|pas pelajar|签证|学生准证",
+    "renew|expir|extend|late|fine|how long|when|perbaharui|perpanjang|tamat|lanjut|habis|denda|更新|续|到期|过期|延"
+   ],
+   "exclude": "",
+   "sources": [
+    "VISA"
+   ],
+   "offices": [
+    "VISA"
+   ],
+   "text": {
+    "en": "Renew your student pass about 3 months (90 days) before it expires, through the MyUTM Portal.\n• It takes about 2 months. Do not buy flight tickets until you have your passport back.\n• Late fines start at RM50 at 5 to 7 weeks before expiry. In the last 2 weeks it is RM150 plus RM1,020.\n• You need attendance above 80%, and a CGPA under 2.00 is a risk.",
+    "ms": "Perbaharui pas pelajar kira-kira 3 bulan (90 hari) sebelum tamat, melalui Portal MyUTM.\n• Proses kira-kira 2 bulan. Jangan beli tiket penerbangan sehingga pasport dipulangkan.\n• Denda lewat bermula RM50 pada 5 hingga 7 minggu sebelum tamat. Dalam 2 minggu terakhir, RM150 tambah RM1,020.\n• Kehadiran mesti lebih 80%, dan CGPA bawah 2.00 berisiko.",
+    "zh": "请在学生准证到期前约 3 个月（90 天）通过 MyUTM 门户续签。\n• 约需 2 个月。拿回护照前不要买机票。\n• 到期前 5 至 7 周申请起罚 RM50；最后 2 周内为 RM150 加 RM1,020。\n• 出勤需高于 80%，CGPA 低于 2.00 有风险。",
+    "id": "Perpanjang student pass sekitar 3 bulan (90 hari) sebelum habis, lewat Portal MyUTM.\n• Prosesnya sekitar 2 bulan. Jangan beli tiket pesawat sebelum paspor kembali.\n• Denda terlambat mulai RM50 pada 5 sampai 7 minggu sebelum habis. Dalam 2 minggu terakhir, RM150 ditambah RM1,020.\n• Kehadiran harus di atas 80%, dan CGPA di bawah 2.00 berisiko."
+   },
+   "checked_at": "2026-12-28",
+   "first": true
+  },
+  {
+   "id": "ELECTRIC",
+   "match": [
+    "kettle|\\biron|iron(?![a-z])|toaster|hair ?dryer|rice cooker|fridge|electric(?:al)? (?:item|appliance|device)|fan |cerek|seterika|periuk|peti sejuk|barang elektrik|setrika|kulkas|电器|水壶|熨斗|电饭锅|吹风机|冰箱",
+    "room|hostel|college|bring|allow|use|can i|charge|fee|asrama|bilik|kolej|boleh|bawa|kamar|宿舍|房间|可以|带|用"
+   ],
+   "exclude": "broken|rosak|rusak|坏",
+   "sources": [
+    "ELEC"
+   ],
+   "offices": [
+    "HOSTEL"
+   ],
+   "text": {
+    "en": "In UTM hostels you declare electrical items. Phone chargers and laptops are free. An iron, kettle or toaster is RM10 each per semester, and a hair dryer is RM5. Rice cookers and fridges are not on UTM's list, so ask your college office before you bring one.",
+    "ms": "Di asrama UTM, barang elektrik perlu diisytiharkan. Pengecas telefon dan komputer riba percuma. Seterika, cerek atau pembakar roti RM10 setiap satu satu semester, pengering rambut RM5. Periuk nasi dan peti sejuk tiada dalam senarai, jadi tanya pejabat kolej dahulu.",
+    "zh": "UTM 宿舍的电器需要申报。手机充电器和电脑免费。熨斗、电水壶、烤面包机每件每学期 RM10，吹风机 RM5。电饭锅和冰箱不在清单上，带之前请先问学院办公室。",
+    "id": "Di asrama UTM, barang listrik harus dilaporkan. Pengisi daya ponsel dan laptop gratis. Setrika, ketel, atau pemanggang roti RM10 per barang per semester, pengering rambut RM5. Penanak nasi dan kulkas tidak ada di daftar, jadi tanya kantor kolej dulu."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "PACKING",
+   "match": [
+    "what (?:should|do|to|must) (?:i |we )?(?:need to )?(?:bring|pack)(?! (?:to|for) (?:the )?(?:clinic|exam|pku))|packing list|(?:apa|barang).{0,20}(?:perlu|patut|harus).{0,8}(?:dibawa|bawa)|开学.{0,6}带|带什么"
+   ],
+   "exclude": "",
+   "sources": [
+    "BED",
+    "FRESH"
+   ],
+   "offices": [
+    "HEP"
+   ],
+   "text": {
+    "en": "For your hostel room, UTM suggests: 2 dark curtains with hooks (190 cm wide, 200 cm long), pillows, a single bedsheet and blanket, hangers, a laundry bag, cutlery, a mug and food containers. The room already has a bed, mattress, desk, chair and wardrobe. The checklist page also covers documents.",
+    "ms": "Untuk bilik asrama, UTM cadangkan: 2 langsir gelap dengan cangkuk (lebar 190 cm, panjang 200 cm), bantal, cadar katil bujang dan selimut, penyangkut baju, beg dobi, sudu garpu, cawan dan bekas makanan. Bilik sudah ada katil, tilam, meja, kerusi dan almari. Laman senarai semak juga ada dokumen yang perlu.",
+    "zh": "UTM 建议宿舍准备：2 片深色带钩窗帘（宽 190 厘米、长 200 厘米）、枕头、单人床单和被子、衣架、洗衣袋、餐具、杯子和饭盒。房间已有床、床垫、书桌、椅子和衣柜。清单页面还列出所需文件。",
+    "id": "Untuk kamar asrama, UTM menyarankan: 2 tirai gelap dengan pengait (lebar 190 cm, panjang 200 cm), bantal, seprai single dan selimut, gantungan baju, kantong cucian, alat makan, gelas, dan wadah makanan. Kamar sudah punya ranjang, kasur, meja, kursi, dan lemari. Halaman daftar juga memuat dokumen yang diperlukan."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "HOSTELRULES",
+   "match": [
+    "hostel|college|asrama|kolej|dorm|room|bilik|kamar|宿舍",
+    "rules?(?![a-z])|curfew|visitor|guest|overnight|friend.* (?:stay|sleep|visit)|boyfriend|girlfriend|pets?(?![a-z])|cat(?![a-z])|cook|smok|peraturan|pelawat|tetamu|masak|merokok|aturan|tamu|规定|门禁|访客|留宿|做饭|抽烟|宠物"
+   ],
+   "exclude": "meeting room|discussion|library|visitor park|campus",
+   "sources": [
+    "LIVE"
+   ],
+   "offices": [
+    "HOSTEL"
+   ],
+   "text": {
+    "en": "UTM's public hostel rules say: keep your room clean, do not disturb others, save water and electricity, do not hang clothes at the windows, and pay for damage. The page does not give rules for curfew, guests, cooking or pets, so ask your college office about those.",
+    "ms": "Peraturan asrama awam UTM: jaga kebersihan bilik, jangan ganggu orang lain, jimat air dan elektrik, jangan sidai baju di tingkap, dan bayar jika merosakkan harta. Laman itu tidak menyebut waktu masuk, tetamu, memasak atau haiwan, jadi tanya pejabat kolej.",
+    "zh": "UTM 公开的宿舍规定：保持房间整洁，不打扰他人，节约水电，不在窗口晾衣服，损坏要赔偿。页面没有写门禁、访客、做饭或宠物的规定，请问学院办公室。",
+    "id": "Aturan asrama UTM yang dipublikasikan: jaga kebersihan kamar, jangan ganggu orang lain, hemat air dan listrik, jangan jemur baju di jendela, dan ganti kerusakan. Halaman itu tidak menyebut jam malam, tamu, memasak, atau hewan, jadi tanya kantor kolej."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "CLUBS",
+   "match": [
+    "clubs?(?![a-z])|societ(?:y|ies)|student (?:association|organi[sz]ation|bod)|extracurricular|co-?curricul|persatuan|kelab|kokurikulum|organisasi mahasiswa|ukm|社团|学生会|俱乐部"
+   ],
+   "exclude": "where is|di mana",
+   "sources": [
+    "CLUB"
+   ],
+   "offices": [
+    "HEP"
+   ],
+   "text": {
+    "en": "UTM has many student clubs, both academic and for fun, such as Toastmasters and silat. Computing students have PESAKA, the Computer Science Society. The list below links to each club's page. Message the club you like, or ask Student Affairs.",
+    "ms": "UTM ada banyak persatuan dan kelab, akademik dan bukan akademik, contohnya Toastmasters dan silat. Pelajar Komputeran ada PESAKA, Persatuan Sains Komputer. Senarai di bawah ada pautan ke laman setiap kelab. Hubungi kelab pilihan anda atau tanya Hal Ehwal Pelajar.",
+    "zh": "UTM 有很多学生社团，有学术类也有兴趣类，例如演讲会和武术（silat）。计算机学生有 PESAKA（计算机科学学会）。下面的名单有各社团页面链接。可以直接联系社团，或问学生事务处。",
+    "id": "UTM punya banyak organisasi mahasiswa, akademik dan nonakademik, misalnya Toastmasters dan silat. Mahasiswa Komputasi punya PESAKA, Himpunan Ilmu Komputer. Daftar di bawah memuat tautan ke halaman tiap klub. Hubungi klub pilihanmu atau tanya Urusan Mahasiswa."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "BOOKROOM",
+   "match": [
+    "book|reserve|rent|tempah|sewa|pesan|预订|借用|预约",
+    "(?:lecture|class|seminar|meeting)? ?(?:room|hall|lab)|bilik|dewan|makmal|ruang|教室|礼堂|实验室"
+   ],
+   "exclude": "library|psz|perpustakaan|study room|discussion|hostel|asrama|sport|court|图书馆|自习|counsel|book (?:about|on)|studio",
+   "sources": [
+    "BOOK"
+   ],
+   "offices": [
+    "FC"
+   ],
+   "text": {
+    "en": "To book a Faculty of Computing room, send 2 copies of the reservation form to the facility manager at least 3 days before. Pay 50% after approval and the rest 2 days before the event. The form and contact are on the page below. For other buildings, ask that faculty.",
+    "ms": "Untuk menempah bilik Fakulti Komputeran, hantar 2 salinan borang tempahan kepada pengurus fasiliti sekurang-kurangnya 3 hari sebelum acara. Bayar 50% selepas kelulusan dan baki 2 hari sebelum acara. Borang dan nombor ada di laman bawah. Untuk bangunan lain, tanya fakulti berkenaan.",
+    "zh": "预订计算机学院的场地，请至少提前 3 天把两份预订表交给设施经理。批准后付 50%，其余在活动前 2 天付清。表格和联系方式在下面页面。其他楼请问相应学院。",
+    "id": "Untuk memesan ruang Fakultas Komputasi, serahkan 2 salinan formulir ke manajer fasilitas minimal 3 hari sebelum acara. Bayar 50% setelah disetujui dan sisanya 2 hari sebelum acara. Formulir dan kontak ada di halaman di bawah. Untuk gedung lain, tanya fakultasnya."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "DRESS",
+   "match": [
+    "dress code|what (?:to|should i|can i) wear|(?:wear|pakai) (?:shorts|slippers|jeans|selipar|sandals)|etika (?:pakaian|berpakaian)|kod pakaian|aturan berpakaian|着装|穿什么|穿短裤"
+   ],
+   "exclude": "",
+   "sources": [
+    "FRESH"
+   ],
+   "offices": [
+    "HEP"
+   ],
+   "text": {
+    "en": "UTM has a student dress code, but I could not read the full rules on its public page. It is under \"Know your rights\" in the new student guide. When unsure, dress neatly for class, offices and exams, and ask Student Affairs for the exact rules.",
+    "ms": "UTM ada kod pakaian pelajar, tetapi saya tidak dapat membaca peraturan penuh di laman awamnya. Ia di bawah \"Know your rights\" dalam panduan pelajar baharu. Jika tidak pasti, berpakaian kemas ke kelas, pejabat dan peperiksaan, dan tanya Hal Ehwal Pelajar.",
+    "zh": "UTM 有学生着装规定，但公开页面上看不到完整内容。它在新生指南的“Know your rights”部分。不确定时，上课、去办公室和考试请穿得整齐，并向学生事务处询问具体规定。",
+    "id": "UTM punya aturan berpakaian, tetapi saya tidak bisa membaca aturan lengkapnya di halaman publik. Letaknya di bagian \"Know your rights\" pada panduan mahasiswa baru. Jika ragu, berpakaian rapi ke kelas, kantor, dan ujian, lalu tanya Urusan Mahasiswa."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "POSTGRAD",
+   "match": [
+    "master'?s?(?![a-z])|ph\\.?d|postgrad|doctora|sarjana(?! muda)|pascasiswazah|pascasarjana|硕士|博士|研究生",
+    "credit|cgpa|gpa|exam|regist|defer|graduat|fail|repeat|attend|withdraw|supervis|proposal|viva|thesis|extend|semester|kredit|daftar|penyelia|tesis|学分|成绩|导师|论文|毕业|注册"
+   ],
+   "exclude": "",
+   "sources": [
+    "WORK"
+   ],
+   "offices": [
+    "FCPG"
+   ],
+   "text": {
+    "en": "My saved study rules are for bachelor's degrees, and postgraduate rules are different. Ask the postgraduate office for your programme. Postgraduate registration and exam dates are in the work schedule below.",
+    "ms": "Peraturan pengajian yang saya simpan adalah untuk ijazah sarjana muda, dan peraturan pascasiswazah berbeza. Tanya pejabat pascasiswazah program anda. Tarikh pendaftaran dan peperiksaan pascasiswazah ada dalam jadual kerja di bawah.",
+    "zh": "我保存的是本科规定，研究生规定不同。请问你专业的研究生办公室。研究生注册和考试日期见下面的工作日程。",
+    "id": "Aturan studi yang saya simpan untuk jenjang sarjana, dan aturan pascasarjana berbeda. Tanya kantor pascasarjana programmu. Tanggal registrasi dan ujian pascasarjana ada di jadwal kerja di bawah."
+   },
+   "checked_at": "2026-12-28",
+   "people": true
+  }
+ ]
+}

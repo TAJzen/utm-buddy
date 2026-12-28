@@ -32,6 +32,15 @@ Branch: `shahtaj-answers-and-classifier`.
 - Several of these parts belong to teammates in the plan. They are first versions for the
   person in charge to check, change or replace. No teammate review is claimed here.
 
-AI assistance: Claude Code wrote most of this code, the answers, translations, tests and
+## Shahtaj Zimly Shiney: campus knowledge and student forum, 28 December 2026
+
+Branch: `shahtaj-campus-knowledge`.
+
+- Added study and student-life answers, offices with opening hours, Computing lecturers,
+  events, holidays and semester breaks, and the student forum with suggestions.
+- Data and storage belong to Tarin, routes to Tanzid and the screen to Faysal. These are
+  first versions for them to check. No teammate review is claimed here.
+
+AI assistance for both 28 December entries: Claude Code wrote most of this code, the answers, translations, tests and
 documentation, and read the bus timetables from UTM Fleet's pictures. Shahtaj directed the
 work, tried the app and supplied campus knowledge about stops and walking routes.

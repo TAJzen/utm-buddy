@@ -299,6 +299,228 @@
    "ms": "Tip pelajar, disemak oleh dua pelajar dan seorang moderator: ",
    "zh": "学生提供的信息，已由两名学生和一名管理员核实：",
    "id": "Tips mahasiswa, sudah diperiksa dua mahasiswa dan seorang moderator: "
+  },
+  "today": {
+   "en": "today",
+   "ms": "hari ini",
+   "zh": "今天",
+   "id": "hari ini"
+  },
+  "tomorrow": {
+   "en": "tomorrow",
+   "ms": "esok",
+   "zh": "明天",
+   "id": "besok"
+  },
+  "now_on": {
+   "en": "now",
+   "ms": "sekarang",
+   "zh": "现在",
+   "id": "sekarang"
+  },
+  "office_open": {
+   "en": "{office} is open now, until {time}.",
+   "ms": "{office} dibuka sekarang, sehingga {time}.",
+   "zh": "{office} 现在开放，到 {time}。",
+   "id": "{office} buka sekarang, sampai pukul {time}."
+  },
+  "office_closing": {
+   "en": "{office} is open now but closes at {time}, in {minutes} min.",
+   "ms": "{office} dibuka sekarang tetapi tutup pada {time}, lagi {minutes} minit.",
+   "zh": "{office} 现在开放，但 {time} 关门，还有 {minutes} 分钟。",
+   "id": "{office} buka sekarang tetapi tutup pukul {time}, {minutes} menit lagi."
+  },
+  "office_closed": {
+   "en": "{office} is closed now. It opens {day} at {time}.",
+   "ms": "{office} ditutup sekarang. Ia dibuka {day} pada {time}.",
+   "zh": "{office} 现在关门。{day} {time} 开放。",
+   "id": "{office} tutup sekarang. Buka {day} pukul {time}."
+  },
+  "office_open_arrive": {
+   "en": "{office} will be open when you arrive, until {time}.",
+   "ms": "{office} dibuka semasa anda tiba, sehingga {time}.",
+   "zh": "你到达时 {office} 开放，到 {time}。",
+   "id": "{office} buka saat Anda tiba, sampai pukul {time}."
+  },
+  "office_closing_arrive": {
+   "en": "Hurry: {office} closes at {time}, about {minutes} min after you arrive.",
+   "ms": "Cepat: {office} tutup pada {time}, kira-kira {minutes} minit selepas anda tiba.",
+   "zh": "请抓紧：{office} {time} 关门，大约在你到达后 {minutes} 分钟。",
+   "id": "Cepat: {office} tutup pukul {time}, sekitar {minutes} menit setelah Anda tiba."
+  },
+  "office_closed_arrive": {
+   "en": "{office} will be closed when you arrive. It opens {day} at {time}.",
+   "ms": "{office} ditutup semasa anda tiba. Ia dibuka {day} pada {time}.",
+   "zh": "你到达时 {office} 已关门。{day} {time} 开放。",
+   "id": "{office} tutup saat Anda tiba. Buka {day} pukul {time}."
+  },
+  "office_unsure": {
+   "en": "I couldn't confirm when {office} is open. Check first: {contact}.",
+   "ms": "Saya tidak dapat sahkan waktu buka {office}. Semak dahulu: {contact}.",
+   "zh": "我无法确认 {office} 的开放时间。请先联系：{contact}。",
+   "id": "Saya tidak bisa memastikan jam buka {office}. Tanyakan dulu: {contact}."
+  },
+  "holiday_today": {
+   "en": "Today is a public holiday ({name}).",
+   "ms": "Hari ini cuti umum ({name}).",
+   "zh": "今天是公共假期（{name}）。",
+   "id": "Hari ini hari libur ({name})."
+  },
+  "no_bus_today": {
+   "en": "No campus buses today: {reason}.",
+   "ms": "Tiada bas kampus hari ini: {reason}.",
+   "zh": "今天没有校园班车：{reason}。",
+   "id": "Tidak ada bus kampus hari ini: {reason}."
+  },
+  "trip_next_bus_day": {
+   "en": "Here is the first trip on {day}.",
+   "ms": "Ini perjalanan pertama pada {day}.",
+   "zh": "下面是 {day} 的首班行程。",
+   "id": "Ini perjalanan pertama pada {day}."
+  },
+  "events_intro": {
+   "en": "Coming up:",
+   "ms": "Akan datang:",
+   "zh": "即将举行：",
+   "id": "Yang akan datang:"
+  },
+  "event_no_place": {
+   "en": "Place not announced on the UTM page",
+   "ms": "Tempat belum diumumkan di halaman UTM",
+   "zh": "UTM 网页尚未公布地点",
+   "id": "Tempat belum diumumkan di halaman UTM"
+  },
+  "events_none": {
+   "en": "I don't have any upcoming events saved. Check the UTM events calendar.",
+   "ms": "Saya tiada acara akan datang yang disimpan. Semak kalendar acara UTM.",
+   "zh": "我没有已保存的近期活动。请查看 UTM 活动日历。",
+   "id": "Saya tidak punya acara mendatang yang tersimpan. Lihat kalender acara UTM."
+  },
+  "person_group": {
+   "en": "Research group: ",
+   "ms": "Kumpulan penyelidikan: ",
+   "zh": "研究小组：",
+   "id": "Kelompok riset: "
+  },
+  "person_topics": {
+   "en": "Works on: ",
+   "ms": "Bidang: ",
+   "zh": "研究方向：",
+   "id": "Bidang: "
+  },
+  "person_phd": {
+   "en": "PhD: ",
+   "ms": "PhD: ",
+   "zh": "博士：",
+   "id": "S3: "
+  },
+  "person_projects": {
+   "en": "Recent projects:",
+   "ms": "Projek terkini:",
+   "zh": "近期项目：",
+   "id": "Proyek terbaru:"
+  },
+  "person_email": {
+   "en": "Email: ",
+   "ms": "E-mel: ",
+   "zh": "邮箱：",
+   "id": "Email: "
+  },
+  "person_no_email": {
+   "en": "I couldn't confirm an email. Ask the faculty office: computing@utm.my.",
+   "ms": "Saya tidak dapat sahkan e-mel. Tanya pejabat fakulti: computing@utm.my.",
+   "zh": "我无法确认邮箱。请问学院办公室：computing@utm.my。",
+   "id": "Saya tidak bisa memastikan emailnya. Tanyakan ke kantor fakultas: computing@utm.my."
+  },
+  "people_which": {
+   "en": "Which one do you mean?",
+   "ms": "Yang mana satu maksud anda?",
+   "zh": "你指的是哪一位？",
+   "id": "Yang mana maksud Anda?"
+  },
+  "people_posts": {
+   "en": "At the Faculty of Computing:",
+   "ms": "Di Fakulti Komputeran:",
+   "zh": "计算机学院：",
+   "id": "Di Fakultas Komputasi:"
+  },
+  "people_topic": {
+   "en": "These Computing lecturers research this area:",
+   "ms": "Pensyarah Komputeran ini mengkaji bidang ini:",
+   "zh": "这些计算机学院教师研究这个领域：",
+   "id": "Dosen Komputasi ini meneliti bidang ini:"
+  },
+  "people_topic_note": {
+   "en": "This shows research areas, not who teaches each class. Email them to ask about supervision.",
+   "ms": "Ini menunjukkan bidang kajian, bukan pengajar setiap kelas. E-mel mereka untuk bertanya tentang penyeliaan.",
+   "zh": "这里显示的是研究方向，不是各课程的任课教师。想找导师请发邮件询问。",
+   "id": "Ini menunjukkan bidang riset, bukan pengajar tiap kelas. Kirim email untuk bertanya soal bimbingan."
+  },
+  "people_unknown": {
+   "en": "I only know Faculty of Computing lecturers so far, and I can't find that name.",
+   "ms": "Setakat ini saya hanya tahu pensyarah Fakulti Komputeran, dan nama itu tiada.",
+   "zh": "目前我只有计算机学院教师的资料，没有找到这个名字。",
+   "id": "Sejauh ini saya hanya tahu dosen Fakultas Komputasi, dan nama itu tidak ada."
+  },
+  "suggestion_label": {
+   "en": "Suggestion from students, not checked by UTM: ",
+   "ms": "Cadangan pelajar, tidak disemak oleh UTM: ",
+   "zh": "学生建议，未经 UTM 核实：",
+   "id": "Saran mahasiswa, belum diperiksa UTM: "
+  },
+  "asked_students": {
+   "en": "I've asked other students too. Your name isn't shown.",
+   "ms": "Saya juga sudah bertanya kepada pelajar lain. Nama anda tidak dipaparkan.",
+   "zh": "我也已经问了其他同学，不会显示你的名字。",
+   "id": "Saya juga sudah bertanya kepada mahasiswa lain. Namamu tidak ditampilkan."
+  },
+  "meanwhile": {
+   "en": "For now, you can ask: {contact}",
+   "ms": "Buat masa ini, anda boleh tanya: {contact}",
+   "zh": "你可以先咨询：{contact}",
+   "id": "Untuk sekarang, Anda bisa bertanya ke: {contact}"
+  },
+  "not_holiday": {
+   "en": "No, {day} is not a public holiday in Johor. Next ones:",
+   "ms": "Tidak, {day} bukan cuti umum di Johor. Yang seterusnya:",
+   "zh": "不是，{day}不是柔佛的公共假期。接下来的假期：",
+   "id": "Bukan, {day} bukan hari libur di Johor. Berikutnya:"
+  },
+  "department": {
+   "en": "{name} department",
+   "ms": "Jabatan {name}",
+   "zh": "{name} 系",
+   "id": "Departemen {name}"
+  },
+  "trip_none_today": {
+   "en": "No more buses make this trip today.",
+   "ms": "Tiada lagi bas untuk perjalanan ini hari ini.",
+   "zh": "今天没有这段行程的班车了。",
+   "id": "Tidak ada bus lagi untuk perjalanan ini hari ini."
+  },
+  "is_holiday": {
+   "en": "Yes, {day} is a public holiday in Johor:",
+   "ms": "Ya, {day} cuti umum di Johor:",
+   "zh": "是的，{day}是柔佛的公共假期：",
+   "id": "Ya, {day} hari libur nasional di Johor:"
+  },
+  "no_route_to_office": {
+   "en": "I can't plan the bus trip there yet. This is where it is:",
+   "ms": "Saya belum dapat merancang perjalanan bas ke sana. Ini lokasinya:",
+   "zh": "我还不能规划去那里的班车路线。地点如下：",
+   "id": "Saya belum bisa merencanakan rute bus ke sana. Ini lokasinya:"
+  },
+  "early_reply": {
+   "en": "A student has replied, but not enough students agree yet. You can read it in the student forum.",
+   "ms": "Seorang pelajar sudah menjawab, tetapi belum cukup pelajar yang bersetuju. Anda boleh membacanya di forum pelajar.",
+   "zh": "已有同学回复，但同意的人还不够多。你可以在学生论坛查看。",
+   "id": "Seorang mahasiswa sudah menjawab, tetapi belum cukup yang setuju. Kamu bisa membacanya di forum mahasiswa."
+  },
+  "students_agree": {
+   "en": "{count} students agree",
+   "ms": "{count} pelajar bersetuju",
+   "zh": "{count} 位同学同意",
+   "id": "{count} mahasiswa setuju"
   }
  },
  "answers": {
@@ -548,9 +770,9 @@
    "id": "Untuk pertanyaan biaya kuliah, hubungi Unit Keuangan Mahasiswa, Bendahari: 07-5333597 atau bendahari-ukp@utm.my."
   },
   "MATRIC": {
-   "ms": "Untuk bantuan kad matrik, hubungi Jabatan Pendaftar: 07-5333419 atau identitycard@utm.my.",
-   "zh": "学生证问题请联系注册处：07-5333419 或 identitycard@utm.my。",
-   "id": "Untuk bantuan kartu mahasiswa, hubungi Department of Registry: 07-5333419 atau identitycard@utm.my."
+   "ms": "Kad matrik diurus di UTM Campus Connect Hub, Blok F54. Anda juga boleh tanya 07-5333419 atau identitycard@utm.my.",
+   "zh": "学生证在 F54 楼的 UTM Campus Connect Hub 办理。也可以联系 07-5333419 或 identitycard@utm.my。",
+   "id": "Kartu matrik diurus di UTM Campus Connect Hub, Blok F54. Anda juga bisa bertanya ke 07-5333419 atau identitycard@utm.my."
   },
   "ARKED": {
    "ms": "UTM menyenaraikan lima arked (medan selera): Meranti, Lestari, Cengal, Angkasa dan Kolej Datin Seri Endon. Laman itu tidak memberi nombor blok.",

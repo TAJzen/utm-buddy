@@ -49,7 +49,7 @@ class TestReplies(unittest.TestCase):
 
     def test_chosen_language_wins_and_english_original_is_available(self):
         question = "PSZ buka pukul berapa?"
-        self.assertEqual(answer_question(question, "zh")["answer"], DATA["answers"]["LIB-HOURS"]["zh"])
+        self.assertTrue(answer_question(question, "zh")["answer"].startswith(DATA["answers"]["LIB-HOURS"]["zh"]))
         self.assertTrue(answer_question(question, "en")["answer"].startswith("The main library"))
 
     def test_untranslated_record_falls_back_to_english(self):

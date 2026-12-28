@@ -94,10 +94,9 @@
    "source_url": "https://library.utm.my/libfaq/",
    "checked_at": "2026-12-28",
    "match": [
-    "print|photocop|cetak|fotokopi|打印|复印",
-    "@lib"
+    "print|photocop|cetak|fotokopi|打印|复印"
    ],
-   "exclude": "",
+   "exclude": "3d|card|kad|blueprint|slip|transcript",
    "prefer": 0,
    "questions": [
     "Can I print my notes at the library?",
@@ -464,7 +463,7 @@
    "checked_at": "2026-12-28",
    "match": [
     "@bus",
-    "timetable|schedule|time|when|first|last|start|late|jadual|jadwal|pukul|jam(?![a-z])|时刻|几点|时间|next|how often|frequen|every|berikut|seterusnya|下一班|多久|末班|首班|terakhir|pertama|sunday|saturday|weekend|holiday|sabtu|ahad|minggu|akhir pekan|cuti|周末|假期"
+    "timetable|schedule|time|when|first|last|start|late|jadual|jadwal|pukul|jam(?![a-z])|时刻|几点|时间|next|how often|frequen|every|berikut|seterusnya|下一班|多久|末班|首班|terakhir|pertama|sunday|saturday|weekend|holiday|sabtu|ahad|minggu|akhir pekan|cuti|周末|假期|running|operat|(?:on|every) (?:mon|tues|wednes|thurs|fri)day|beroperasi|运行"
    ],
    "exclude": "arriv",
    "prefer": 0,
@@ -1016,8 +1015,8 @@
    "status": "official",
    "language": "en",
    "place_id": null,
-   "answer": "For matric card help, contact the Department of Registry: 07-5333419 or identitycard@utm.my.",
-   "source_url": "https://studentaffairs.utm.my/freshies/before-you-arrive/useful-contact/johor-bahru/",
+   "answer": "Matric cards are handled at the UTM Campus Connect Hub, Block F54. You can also ask 07-5333419 or identitycard@utm.my.",
+   "source_url": "https://registrar.utm.my/security/kad-matrik/",
    "checked_at": "2026-12-28",
    "match": [
     "matric card|student (?:id )?card|kad matrik|kartu mahasiswa|学生证"

@@ -58,6 +58,7 @@ class FaqService:
                 (say(prefix, used_language) if prefix else "") + answer,
                 used_language,
                 knowledge_status="synthetic_demo" if demo else record["status"],
+                **({} if demo else {"record_id": record["id"]}),
                 sources=[] if demo else [{
                     "title": record["title"],
                     "url": record["source_url"],

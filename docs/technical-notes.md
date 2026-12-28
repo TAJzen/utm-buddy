@@ -41,14 +41,14 @@ models are separate experiments documented in [the NLP handoff](p3-nlp.md).
 ## Answers and trained classifier (28 December 2026)
 
 See it on screen: run `python3 -B -m src.web`, then open http://127.0.0.1:8765.
-It needs no installs. The chat is the main page. Team tools holds Student tips, Upload
-documents, Review and Progress.
+It needs no installs. The chat is the main page, with the Student forum beside it. Team tools
+holds Upload documents, Review and Progress.
 
 - `src/routing.py`: Dijkstra route planner and next departures. Times come from the
   timetables UTM Fleet posted on Facebook on 5 October 2026 (in force from 12 October).
   Stops between the named ones come from its 2023 shuttle map. AI read both from
-  pictures, so a person should check `data/route_links.json`. It cannot tell when a
-  public holiday or semester break is on. The A to E links are the design example.
+  pictures, so a person should check `data/route_links.json`. Public
+  holidays and semester breaks come from `data/campus.json`. The A to E links are the design example.
   Walks were measured along OpenStreetMap paths (© OpenStreetMap contributors, ODbL)
   at 4.5 km/h, so minutes are estimates. KDOJ, V01 and L51 were not on that map, so
   they have buses but no walks. The planner joins walks and buses in one trip.
@@ -60,6 +60,22 @@ documents, Review and Progress.
   way. With walking minutes, an approved tip becomes a new link in the planner and can
   join any trip. Without minutes, it is shown as advice on that one trip. Two student
   checks and a moderator approval come first, and a moderator can take it down.
+- `src/campus.py` with `data/campus.json`: offices, opening hours, which office handles a
+  problem, the 2026/2027 academic calendar, Johor holidays and events. Hours that UTM does
+  not publish stay `null`, and the reply says so. Events expire by date but new ones are
+  added by hand. The calendar must be replaced each academic year.
+- `data/student_life.json`: 49 study and student-life topics in four languages. Study rules
+  come from the 16th edition of UTM's undergraduate academic regulations. Topics marked
+  `ug` are skipped for postgraduate questions. Matching uses word rules, not a model, and
+  the first matching topic wins, so keep narrow topics above broad ones.
+- `src/people.py` with `data/people.json`: work details that UTM publishes on the Faculty of
+  Computing staff list and UTM Scholar. Nothing comes from LinkedIn.
+- `src/forum.py`: unanswered questions become forum questions, without the asker's name. A
+  reply counts its writer plus each student who agrees, minus two for each who disagrees.
+  At 3 the chat shows it with a "not checked by UTM" label and a null `knowledge_status`.
+  A near-copy of an earlier reply counts as agreeing. Official answers always come first.
+  Safety, health, visa and scam questions never use student replies. With pretend logins,
+  one person could agree several times, so real sign-in is needed before going online.
 - `src/documents.py`: staff can upload Word or text files. After moderator approval the
   chat quotes the best matching passage. It does not rewrite or translate it, and it
   cannot read PDF files. This feature is not in the design document yet.

@@ -50,7 +50,8 @@ class TestRouting(unittest.TestCase):
         self.assertIn("It leaves KDOJ at 10:00 and should reach you around 10:05.", answer[2])
         self.assertIn("Get off at CP.", answer[3])
         self.assertEqual(answer[4], "4. Walk to PSZ library, about 5 min.")
-        self.assertEqual(self.at("2026-12-28T10:00", "cp to library"), "Walk to PSZ library, about 5 min.")
+        self.assertEqual(self.at("2026-12-28T10:00", "cp to library"),
+                         "Walk to PSZ library, about 5 min.\nPSZ library will be open when you arrive, until 22:00.")
 
     def test_measured_walks_are_sensible(self):
         for a, b, minutes, *_ in _DATA["walks"]:

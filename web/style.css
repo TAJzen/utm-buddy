@@ -88,3 +88,10 @@ details li b { font-weight:normal; }
   #starters { grid-template-columns:1fr; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+.question { font-weight:600; }
+.reply { margin:12px 0; padding:12px 14px; border-left:4px solid var(--gold); background:#fffaf0; border-radius:0 10px 10px 0; }
+.reply button[aria-pressed=true] { background:var(--gold); border-color:var(--gold); }
+.link, .link:hover { display:block; margin-top:8px; padding:6px 0; border:0; background:none; color:var(--main); text-decoration:underline; font-size:15px; }
+#help-others:not(:empty) { margin-top:28px; text-align:center; }
+#help-others p { margin:0 0 6px; }
+#forum-ask { margin-top:16px; }

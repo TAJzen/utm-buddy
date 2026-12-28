@@ -58,6 +58,42 @@
      "why": "Every saved answer is translated."
     },
     {
+     "name": "Answer study and student-life questions",
+     "status": "done",
+     "who": "Tarin",
+     "why": "49 topics, such as credits, FYP, internship, exams and visa."
+    },
+    {
+     "name": "Offices, hours and who to ask",
+     "status": "done",
+     "who": "Tarin",
+     "why": "26 offices. It says so when UTM doesn't show the hours."
+    },
+    {
+     "name": "Lecturers and their projects",
+     "status": "done",
+     "who": "Tarin",
+     "why": "119 Computing staff from UTM's public pages."
+    },
+    {
+     "name": "Events, exam dates and holidays",
+     "status": "done",
+     "who": "Tarin",
+     "why": "From UTM's calendar and UTMXCITE."
+    },
+    {
+     "name": "Call offices with no opening hours",
+     "status": "people",
+     "who": "Tarin",
+     "why": "For example UTMi, Career Centre and Security."
+    },
+    {
+     "name": "Add new events every month",
+     "status": "people",
+     "who": "Tarin",
+     "why": "Old events disappear by themselves. New ones are added by hand."
+    },
+    {
      "name": "Fluent speakers check the replies",
      "status": "people",
      "who": "Everyone",
@@ -123,10 +159,10 @@
      "why": "Your document asks for this."
     },
     {
-     "name": "Add the semester break dates",
-     "status": "todo",
+     "name": "Know holidays and semester breaks",
+     "status": "done",
      "who": "Tanzid",
-     "why": "The chat can't tell when a break is on."
+     "why": "The chat says no buses run, and gives the next bus day."
     }
    ]
   },
@@ -140,10 +176,16 @@
      "why": "Private details are removed first."
     },
     {
-     "name": "Let students add tips",
+     "name": "Student forum",
+     "status": "done",
+     "who": "Faysal and Tarin",
+     "why": "Students ask, answer, agree or disagree."
+    },
+    {
+     "name": "Suggest what 3 students agree on",
      "status": "done",
      "who": "Tarin",
-     "why": "Food and route tips."
+     "why": "Always marked as a suggestion, not checked by UTM."
     },
     {
      "name": "Two student checks, then a moderator",

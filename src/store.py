@@ -53,9 +53,19 @@ CREATE TABLE IF NOT EXISTS documents (
   document_id TEXT PRIMARY KEY, title TEXT NOT NULL, filename TEXT NOT NULL, text TEXT NOT NULL,
   uploaded_by TEXT NOT NULL, created_at TEXT NOT NULL, reviewer_id TEXT REFERENCES profiles, reviewed_at TEXT,
   status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','approved','rejected','withdrawn')));
+CREATE TABLE IF NOT EXISTS replies (
+  reply_id TEXT PRIMARY KEY, gap_task_id TEXT NOT NULL REFERENCES gaps, contributor_id TEXT NOT NULL REFERENCES profiles,
+  content TEXT NOT NULL, created_at TEXT NOT NULL, record_id TEXT REFERENCES records,
+  status TEXT NOT NULL DEFAULT 'visible' CHECK (status IN ('visible','approved','hidden')),
+  UNIQUE (gap_task_id, contributor_id));
+CREATE TABLE IF NOT EXISTS reactions (
+  reply_id TEXT NOT NULL REFERENCES replies, contributor_id TEXT NOT NULL REFERENCES profiles,
+  decision TEXT NOT NULL CHECK (decision IN ('agree','disagree')), created_at TEXT NOT NULL,
+  PRIMARY KEY (reply_id, contributor_id));
 """
 DEMO_PROFILES = (("STUDENT-1", "contributor"), ("STUDENT-2", "contributor"),
-                 ("STUDENT-3", "contributor"), ("MODERATOR-1", "moderator"))
+                 ("STUDENT-3", "contributor"), ("STUDENT-4", "contributor"),
+                 ("STUDENT-5", "contributor"), ("MODERATOR-1", "moderator"))
 _PRIVATE = (
     (re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"), "[email]"),
     (re.compile(r"\b[A-Za-z]{1,2}\d{2}[A-Za-z]{2}\d{4}\b"), "[matric number]"),
@@ -278,6 +288,7 @@ class Store:
             db.execute("UPDATE records SET status='withdrawn' WHERE id=?", (record_id,))
             db.execute("UPDATE contributions SET status='withdrawn' WHERE contribution_id=?",
                        (record["contribution_id"],))
+            db.execute("UPDATE replies SET status='hidden' WHERE record_id=?", (record_id,))
             db.execute("UPDATE gaps SET status='New', review_action='withdrawn' WHERE gap_task_id=?",
                        (record["gap_task_id"],))
             self._version(db, record_id, moderator, "withdraw")
