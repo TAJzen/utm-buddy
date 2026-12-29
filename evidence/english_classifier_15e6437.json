@@ -1,0 +1,314 @@
+{
+  "train_count": 30,
+  "held_out": [
+    {
+      "question": "How can I find the official website for the Faculty of Electrical Engineering?",
+      "expected_intent": "faq",
+      "current": "place",
+      "keyword": "place",
+      "logistic": "faq"
+    },
+    {
+      "question": "Where can I find the University Health Centre's contact number?",
+      "expected_intent": "faq",
+      "current": "place",
+      "keyword": "faq",
+      "logistic": "faq"
+    },
+    {
+      "question": "Where is the UTM International office?",
+      "expected_intent": "place",
+      "current": "place",
+      "keyword": "place",
+      "logistic": "place"
+    },
+    {
+      "question": "Where is Kolej 9 and 10?",
+      "expected_intent": "place",
+      "current": "place",
+      "keyword": "place",
+      "logistic": "place"
+    },
+    {
+      "question": "How can I get from Kolej Datin Seri Endon to Perpustakaan Sultanah Zanariah?",
+      "expected_intent": "route",
+      "current": "route",
+      "keyword": "route",
+      "logistic": "route"
+    },
+    {
+      "question": "Is there a way to get from Kolej 9 and 10 to the Faculty of Computing by shuttle?",
+      "expected_intent": "route",
+      "current": "route",
+      "keyword": "route",
+      "logistic": "route"
+    },
+    {
+      "question": "Where can I get breakfast near Kolej Tun Fatimah?",
+      "expected_intent": "food",
+      "current": "place",
+      "keyword": "food",
+      "logistic": "food"
+    },
+    {
+      "question": "Are there food stalls in Arked Angkasa?",
+      "expected_intent": "food",
+      "current": "food",
+      "keyword": "food",
+      "logistic": "food"
+    },
+    {
+      "question": "Can you access my personal class timetable?",
+      "expected_intent": "unsupported",
+      "current": "place",
+      "keyword": "faq",
+      "logistic": "unsupported"
+    },
+    {
+      "question": "Can you give me live football scores?",
+      "expected_intent": "unsupported",
+      "current": "place",
+      "keyword": "unsupported",
+      "logistic": "unsupported"
+    }
+  ],
+  "scores": {
+    "current": {
+      "correct": 5,
+      "accuracy": 0.5,
+      "macro_f1": 0.4222222222222222,
+      "by_intent": {
+        "faq": {
+          "correct": 0,
+          "support": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "place": {
+          "correct": 2,
+          "support": 2,
+          "precision": 0.2857142857142857,
+          "recall": 1.0,
+          "f1": 0.4444444444444444
+        },
+        "route": {
+          "correct": 2,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "food": {
+          "correct": 1,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "unsupported": {
+          "correct": 0,
+          "support": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix_actual_to_predicted": {
+        "faq": {
+          "faq": 0,
+          "place": 2,
+          "route": 0,
+          "food": 0,
+          "unsupported": 0
+        },
+        "place": {
+          "faq": 0,
+          "place": 2,
+          "route": 0,
+          "food": 0,
+          "unsupported": 0
+        },
+        "route": {
+          "faq": 0,
+          "place": 0,
+          "route": 2,
+          "food": 0,
+          "unsupported": 0
+        },
+        "food": {
+          "faq": 0,
+          "place": 1,
+          "route": 0,
+          "food": 1,
+          "unsupported": 0
+        },
+        "unsupported": {
+          "faq": 0,
+          "place": 2,
+          "route": 0,
+          "food": 0,
+          "unsupported": 0
+        }
+      }
+    },
+    "keyword": {
+      "correct": 8,
+      "accuracy": 0.8,
+      "macro_f1": 0.7933333333333333,
+      "by_intent": {
+        "faq": {
+          "correct": 1,
+          "support": 2,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "place": {
+          "correct": 2,
+          "support": 2,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "route": {
+          "correct": 2,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "food": {
+          "correct": 2,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "unsupported": {
+          "correct": 1,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        }
+      },
+      "confusion_matrix_actual_to_predicted": {
+        "faq": {
+          "faq": 1,
+          "place": 1,
+          "route": 0,
+          "food": 0,
+          "unsupported": 0
+        },
+        "place": {
+          "faq": 0,
+          "place": 2,
+          "route": 0,
+          "food": 0,
+          "unsupported": 0
+        },
+        "route": {
+          "faq": 0,
+          "place": 0,
+          "route": 2,
+          "food": 0,
+          "unsupported": 0
+        },
+        "food": {
+          "faq": 0,
+          "place": 0,
+          "route": 0,
+          "food": 2,
+          "unsupported": 0
+        },
+        "unsupported": {
+          "faq": 1,
+          "place": 0,
+          "route": 0,
+          "food": 0,
+          "unsupported": 1
+        }
+      }
+    },
+    "logistic": {
+      "correct": 10,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "by_intent": {
+        "faq": {
+          "correct": 2,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "place": {
+          "correct": 2,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "route": {
+          "correct": 2,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "food": {
+          "correct": 2,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "unsupported": {
+          "correct": 2,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_matrix_actual_to_predicted": {
+        "faq": {
+          "faq": 2,
+          "place": 0,
+          "route": 0,
+          "food": 0,
+          "unsupported": 0
+        },
+        "place": {
+          "faq": 0,
+          "place": 2,
+          "route": 0,
+          "food": 0,
+          "unsupported": 0
+        },
+        "route": {
+          "faq": 0,
+          "place": 0,
+          "route": 2,
+          "food": 0,
+          "unsupported": 0
+        },
+        "food": {
+          "faq": 0,
+          "place": 0,
+          "route": 0,
+          "food": 2,
+          "unsupported": 0
+        },
+        "unsupported": {
+          "faq": 0,
+          "place": 0,
+          "route": 0,
+          "food": 0,
+          "unsupported": 2
+        }
+      }
+    }
+  }
+}

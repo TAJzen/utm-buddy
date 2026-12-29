@@ -1,0 +1,174 @@
+[
+  {
+    "question": "Nak pergi library from KDSE",
+    "nlp": {
+      "normalised_text": "nak pergi PLACE_PSZ from PLACE_KDSE",
+      "detected_language": "ms",
+      "reply_language": "ms",
+      "intent": "route",
+      "confidence": 0.7235,
+      "origin_id": "PLACE_KDSE",
+      "destination_id": "PLACE_PSZ",
+      "place_id": null,
+      "clarification_needed": false
+    },
+    "planner_handoff": {
+      "ready": true,
+      "available_endpoints": {
+        "origin_id": "PLACE_KDSE",
+        "destination_id": "PLACE_PSZ"
+      },
+      "planner_connected": false,
+      "planner_called": false,
+      "received_by_planner": null,
+      "execution_stops_at": "src.service._answer_question: route fallback"
+    },
+    "service_response": {
+      "status": "fallback",
+      "answer": "Walking and bus directions are unavailable in this build.",
+      "reply_language": "en",
+      "sources": [],
+      "knowledge_status": null,
+      "route": null,
+      "gap_task_id": null
+    },
+    "student_sees": "Walking and bus directions are unavailable in this build."
+  },
+  {
+    "question": "Nak pergi library from KDSE or KTDI",
+    "nlp": {
+      "normalised_text": "nak pergi PLACE_PSZ from PLACE_KDSE or PLACE_KTDI",
+      "detected_language": "ms",
+      "reply_language": "ms",
+      "intent": "route",
+      "confidence": 0.6991,
+      "origin_id": null,
+      "destination_id": "PLACE_PSZ",
+      "place_id": null,
+      "clarification_needed": true
+    },
+    "planner_handoff": {
+      "ready": false,
+      "available_endpoints": {
+        "origin_id": null,
+        "destination_id": "PLACE_PSZ"
+      },
+      "planner_connected": false,
+      "planner_called": false,
+      "received_by_planner": null,
+      "execution_stops_at": null
+    },
+    "service_response": {
+      "status": "clarify",
+      "answer": "Which UTM place are you starting from?",
+      "reply_language": "en",
+      "sources": [],
+      "knowledge_status": null,
+      "route": null,
+      "gap_task_id": null
+    },
+    "student_sees": "Which UTM place are you starting from?"
+  },
+  {
+    "question": "Are halal and vegetarian meals available at Arked Cengal?",
+    "nlp": {
+      "normalised_text": "are halal and vegetarian meals available at PLACE_ARKED_CENGAL",
+      "detected_language": "unknown",
+      "reply_language": "en",
+      "intent": "food",
+      "confidence": 0.3017,
+      "origin_id": null,
+      "destination_id": null,
+      "place_id": "PLACE_ARKED_CENGAL",
+      "clarification_needed": false
+    },
+    "planner_handoff": {
+      "ready": false,
+      "available_endpoints": null,
+      "planner_connected": false,
+      "planner_called": false,
+      "received_by_planner": null,
+      "execution_stops_at": null
+    },
+    "service_response": {
+      "status": "fallback",
+      "answer": "I don’t have a verified answer for that in the FAQ demo.",
+      "reply_language": "en",
+      "sources": [],
+      "knowledge_status": null,
+      "route": null,
+      "gap_task_id": null
+    },
+    "student_sees": "I don’t have a verified answer for that in the FAQ demo."
+  },
+  {
+    "question": "Check my exam grades and CGPA",
+    "nlp": {
+      "normalised_text": "check my exam grades and cgpa",
+      "detected_language": "unknown",
+      "reply_language": "en",
+      "intent": "unsupported",
+      "confidence": 0.9262,
+      "origin_id": null,
+      "destination_id": null,
+      "place_id": null,
+      "clarification_needed": false
+    },
+    "planner_handoff": {
+      "ready": false,
+      "available_endpoints": null,
+      "planner_connected": false,
+      "planner_called": false,
+      "received_by_planner": null,
+      "execution_stops_at": null
+    },
+    "service_response": {
+      "status": "fallback",
+      "answer": "I don’t have a verified answer for that in the FAQ demo.",
+      "reply_language": "en",
+      "sources": [],
+      "knowledge_status": null,
+      "route": null,
+      "gap_task_id": null
+    },
+    "student_sees": "I don’t have a verified answer for that in the FAQ demo."
+  },
+  {
+    "question": "Who manages the campus shuttle service?",
+    "nlp": {
+      "normalised_text": "who manages the campus shuttle service",
+      "detected_language": "en",
+      "reply_language": "en",
+      "intent": "place",
+      "confidence": 0.3181,
+      "origin_id": null,
+      "destination_id": null,
+      "place_id": null,
+      "clarification_needed": true
+    },
+    "planner_handoff": {
+      "ready": false,
+      "available_endpoints": null,
+      "planner_connected": false,
+      "planner_called": false,
+      "received_by_planner": null,
+      "execution_stops_at": null
+    },
+    "service_response": {
+      "status": "answered",
+      "answer": "UTM Fleet manages campus shuttle buses to help students travel to their faculties. The Fleet Unit can be contacted for transport information. Confirm current timetables, stops and service changes with UTM Fleet; this record does not establish a specific bus route or live arrival time.",
+      "reply_language": "en",
+      "sources": [
+        {
+          "title": "Campus Shuttle Services and Transport",
+          "url": "https://dvcdev.utm.my/utm-fleet/about-utm-fleet/",
+          "checked_at": "2026-12-18"
+        }
+      ],
+      "knowledge_status": "official",
+      "route": null,
+      "gap_task_id": null
+    },
+    "student_sees": "UTM Fleet manages campus shuttle buses to help students travel to their faculties. The Fleet Unit can be contacted for transport information. Confirm current timetables, stops and service changes with UTM Fleet; this record does not establish a specific bus route or live arrival time."
+  }
+]

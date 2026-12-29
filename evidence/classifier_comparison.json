@@ -1,0 +1,88 @@
+{
+  "labelled test, English": {
+    "questions": 10,
+    "old": {
+      "correct": 6,
+      "macro_f1": 0.5
+    },
+    "new": {
+      "correct": 9,
+      "macro_f1": 0.893
+    },
+    "new_mistakes": [
+      {
+        "question": "Where can I find the University Health Centre's contact number?",
+        "expected": "faq",
+        "predicted": "place"
+      }
+    ]
+  },
+  "labelled test, ms/zh/id": {
+    "questions": 15,
+    "old": {
+      "correct": 7,
+      "macro_f1": 0.363
+    },
+    "new": {
+      "correct": 12,
+      "macro_f1": 0.808
+    },
+    "new_mistakes": [
+      {
+        "question": "我怎样才能找到电气工程学院的官方网站？",
+        "expected": "faq",
+        "predicted": "unsupported"
+      },
+      {
+        "question": "Di manakah saya boleh mendapatkan sarapan berhampiran Kolej Tun Fatimah?",
+        "expected": "food",
+        "predicted": "faq"
+      },
+      {
+        "question": "Bolehkah anda mengakses jadual kelas peribadi saya?",
+        "expected": "unsupported",
+        "predicted": "faq"
+      }
+    ]
+  },
+  "p3_intent_fresh": {
+    "questions": 40,
+    "old": {
+      "correct": 23,
+      "macro_f1": 0.564
+    },
+    "new": {
+      "correct": 37,
+      "macro_f1": 0.92
+    },
+    "new_mistakes": [
+      {
+        "question": "Write my lab report about shuttle scheduling.",
+        "expected": "unsupported",
+        "predicted": "faq"
+      },
+      {
+        "question": "What will the stock market do tomorrow?",
+        "expected": "unsupported",
+        "predicted": "faq"
+      },
+      {
+        "question": "Where can I find cheap flights to Tokyo?",
+        "expected": "unsupported",
+        "predicted": "food"
+      }
+    ]
+  },
+  "nlp_review, mixed languages": {
+    "questions": 25,
+    "old": {
+      "correct": 19,
+      "macro_f1": 0.726
+    },
+    "new": {
+      "correct": 25,
+      "macro_f1": 1.0
+    },
+    "new_mistakes": []
+  }
+}

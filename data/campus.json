@@ -1,0 +1,1557 @@
+{
+ "calendar": {
+  "starts": "2026-10-12",
+  "ends": "2027-10-03",
+  "source": {
+   "title": "UTM academic calendar 2026/2027",
+   "url": "https://comp.utm.my/wp-content/uploads/2026/10/Final_Kalendar-Akademik-Sarjana-Muda.Sarjana.Kedoktoran-20262027-14.5.2026-pembetulan.pdf",
+   "checked_at": "2026-12-28"
+  },
+  "periods": [
+   {
+    "kind": "lectures",
+    "start": "2026-10-12",
+    "end": "2026-11-29",
+    "name": {
+     "en": "Lectures, Semester 1",
+     "ms": "Kuliah, Semester 1",
+     "zh": "第一学期上课",
+     "id": "Kuliah, Semester 1"
+    }
+   },
+   {
+    "kind": "break",
+    "start": "2026-11-30",
+    "end": "2026-12-06",
+    "name": {
+     "en": "Mid-semester break",
+     "ms": "Cuti pertengahan semester",
+     "zh": "学期中假期",
+     "id": "Libur tengah semester"
+    }
+   },
+   {
+    "kind": "lectures",
+    "start": "2026-12-07",
+    "end": "2027-01-24",
+    "name": {
+     "en": "Lectures, Semester 1",
+     "ms": "Kuliah, Semester 1",
+     "zh": "第一学期上课",
+     "id": "Kuliah, Semester 1"
+    }
+   },
+   {
+    "kind": "revision",
+    "start": "2027-01-25",
+    "end": "2027-01-30",
+    "name": {
+     "en": "Revision week",
+     "ms": "Minggu ulang kaji",
+     "zh": "复习周",
+     "id": "Minggu tenang"
+    }
+   },
+   {
+    "kind": "exams",
+    "start": "2027-01-31",
+    "end": "2027-02-19",
+    "name": {
+     "en": "Final exams",
+     "ms": "Peperiksaan akhir",
+     "zh": "期末考试",
+     "id": "Ujian akhir"
+    }
+   },
+   {
+    "kind": "break",
+    "start": "2027-02-20",
+    "end": "2027-03-21",
+    "name": {
+     "en": "Semester break",
+     "ms": "Cuti semester",
+     "zh": "学期假期",
+     "id": "Libur semester"
+    }
+   },
+   {
+    "kind": "lectures",
+    "start": "2027-03-22",
+    "end": "2027-05-16",
+    "name": {
+     "en": "Lectures, Semester 2",
+     "ms": "Kuliah, Semester 2",
+     "zh": "第二学期上课",
+     "id": "Kuliah, Semester 2"
+    }
+   },
+   {
+    "kind": "break",
+    "start": "2027-05-17",
+    "end": "2027-05-23",
+    "name": {
+     "en": "Mid-semester break",
+     "ms": "Cuti pertengahan semester",
+     "zh": "学期中假期",
+     "id": "Libur tengah semester"
+    }
+   },
+   {
+    "kind": "lectures",
+    "start": "2027-05-24",
+    "end": "2027-07-04",
+    "name": {
+     "en": "Lectures, Semester 2",
+     "ms": "Kuliah, Semester 2",
+     "zh": "第二学期上课",
+     "id": "Kuliah, Semester 2"
+    }
+   },
+   {
+    "kind": "revision",
+    "start": "2027-07-05",
+    "end": "2027-07-11",
+    "name": {
+     "en": "Revision week",
+     "ms": "Minggu ulang kaji",
+     "zh": "复习周",
+     "id": "Minggu tenang"
+    }
+   },
+   {
+    "kind": "exams",
+    "start": "2027-07-12",
+    "end": "2027-07-25",
+    "name": {
+     "en": "Final exams",
+     "ms": "Peperiksaan akhir",
+     "zh": "期末考试",
+     "id": "Ujian akhir"
+    }
+   },
+   {
+    "kind": "break",
+    "start": "2027-07-26",
+    "end": "2027-10-03",
+    "name": {
+     "en": "Semester break",
+     "ms": "Cuti semester",
+     "zh": "学期假期",
+     "id": "Libur semester"
+    }
+   }
+  ],
+  "holidays": [
+   {
+    "start": "2026-11-08",
+    "end": "2026-11-09",
+    "name": "Deepavali"
+   },
+   {
+    "start": "2026-12-25",
+    "end": "2026-12-25",
+    "name": "Christmas"
+   },
+   {
+    "start": "2027-01-22",
+    "end": "2027-01-22",
+    "name": "Thaipusam"
+   },
+   {
+    "start": "2027-02-06",
+    "end": "2027-02-08",
+    "name": "Chinese New Year / Awal Ramadhan"
+   },
+   {
+    "start": "2027-03-10",
+    "end": "2027-03-11",
+    "name": "Eidul Fitri"
+   },
+   {
+    "start": "2027-03-23",
+    "end": "2027-03-23",
+    "name": "Sultan of Johor's birthday"
+   },
+   {
+    "start": "2027-05-01",
+    "end": "2027-05-01",
+    "name": "Labour Day"
+   },
+   {
+    "start": "2027-05-17",
+    "end": "2027-05-17",
+    "name": "Eidul Adha"
+   },
+   {
+    "start": "2027-05-20",
+    "end": "2027-05-20",
+    "name": "Wesak"
+   },
+   {
+    "start": "2027-06-06",
+    "end": "2027-06-07",
+    "name": "Awal Muharram / Agong's birthday"
+   },
+   {
+    "start": "2027-07-10",
+    "end": "2027-07-10",
+    "name": "Hol Sultan Iskandar"
+   },
+   {
+    "start": "2027-08-15",
+    "end": "2027-08-16",
+    "name": "Maulidur Rasul"
+   },
+   {
+    "start": "2027-08-31",
+    "end": "2027-08-31",
+    "name": "National Day"
+   },
+   {
+    "start": "2027-09-16",
+    "end": "2027-09-16",
+    "name": "Malaysia Day"
+   }
+  ]
+ },
+ "offices": {
+  "FC": {
+   "name": "Faculty of Computing office",
+   "where": "Block N28A",
+   "contact": "07-5537893, computing@utm.my",
+   "place": "PLACE_FC",
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "times": [
+      [
+       "08:00",
+       "17:00"
+      ]
+     ]
+    }
+   ],
+   "match": "(?:faculty|fakulti) of computing|fakulti (?:komputeran|pengkomputeran)|(?:fc|n28a)(?![a-z0-9])|place_(?:fc|n28a)|faculty office|pejabat fakulti|计算机学院",
+   "url": "https://comp.utm.my/contact-us/",
+   "title": "Faculty of Computing contacts",
+   "checked_at": "2026-12-28"
+  },
+  "FCUG": {
+   "name": "Faculty of Computing academic office",
+   "where": "",
+   "contact": "07-5538827, ug-fc@utm.my",
+   "place": null,
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "times": [
+      [
+       "08:00",
+       "17:00"
+      ]
+     ]
+    }
+   ],
+   "match": "(?:undergraduate|ug|degree) (?:academic )?office",
+   "url": "https://comp.utm.my/contact-us/",
+   "title": "Faculty of Computing contacts",
+   "checked_at": "2026-12-28"
+  },
+  "FCPG": {
+   "name": "Faculty of Computing postgraduate office",
+   "where": "Faculty of Computing",
+   "contact": "07-5538828, pg-fc@utm.my",
+   "place": null,
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "times": [
+      [
+       "08:00",
+       "17:00"
+      ]
+     ]
+    }
+   ],
+   "match": "(?:postgraduate|pg|postgrad|master'?s|phd) (?:academic )?office",
+   "url": "https://comp.utm.my/contact-us/",
+   "title": "Faculty of Computing contacts",
+   "checked_at": "2026-12-28"
+  },
+  "UTMI": {
+   "name": "UTM International (UTMi)",
+   "where": "Block S19",
+   "contact": "international@utm.my",
+   "place": "PLACE_UTMI",
+   "hours": null,
+   "match": "utm-? ?i(?![a-z])|utm international|international (?:student )?office|place_utmi|pejabat antarabangsa|kantor internasional|国际(?:学生)?(?:办公室|处)",
+   "url": "https://international.utm.my/contact-us/",
+   "title": "UTM International contacts",
+   "checked_at": "2026-12-28"
+  },
+  "VISA": {
+   "name": "UTM International visa team",
+   "where": "Block S19",
+   "contact": "WhatsApp 012-215 0054, visa@utm.my",
+   "place": null,
+   "hours": null,
+   "match": "visa (?:office|unit|counter|team)",
+   "url": "https://international.utm.my/contact-us/",
+   "title": "UTM International contacts",
+   "checked_at": "2026-12-28"
+  },
+  "AMD": {
+   "name": "Academic Management Division",
+   "where": "Block F54",
+   "contact": "07-5333384, amdrecord@utm.my",
+   "place": null,
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "times": [
+      [
+       "08:30",
+       "12:30"
+      ],
+      [
+       "14:30",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "days": [
+      4
+     ],
+     "times": [
+      [
+       "08:30",
+       "12:00"
+      ],
+      [
+       "15:00",
+       "16:30"
+      ]
+     ]
+    }
+   ],
+   "match": "amd(?![a-z])|academic management|registrar'?s? office|f54|pengurusan akademik|教务",
+   "url": "https://amd.utm.my/contact-us/",
+   "title": "Academic Management Division contacts",
+   "checked_at": "2026-12-28"
+  },
+  "EXAM": {
+   "name": "Academic Management Division, exams",
+   "where": "Block F54",
+   "contact": "07-5333390, amdexam@utm.my",
+   "place": null,
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "times": [
+      [
+       "08:30",
+       "12:30"
+      ],
+      [
+       "14:30",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "days": [
+      4
+     ],
+     "times": [
+      [
+       "08:30",
+       "12:00"
+      ],
+      [
+       "15:00",
+       "16:30"
+      ]
+     ]
+    }
+   ],
+   "match": "exam(?:ination)?s? (?:unit|office)|unit peperiksaan|考试处",
+   "url": "https://amd.utm.my/contact-us/",
+   "title": "Academic Management Division contacts",
+   "checked_at": "2026-12-28"
+  },
+  "CONVO": {
+   "name": "Academic Management Division, convocation",
+   "where": "Block F54",
+   "contact": "07-5333392, konvo@utm.my",
+   "place": null,
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "times": [
+      [
+       "08:30",
+       "12:30"
+      ],
+      [
+       "14:30",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "days": [
+      4
+     ],
+     "times": [
+      [
+       "08:30",
+       "12:00"
+      ],
+      [
+       "15:00",
+       "16:30"
+      ]
+     ]
+    }
+   ],
+   "match": "convocation (?:unit|office)",
+   "url": "https://amd.utm.my/contact-us/",
+   "title": "Academic Management Division contacts",
+   "checked_at": "2026-12-28"
+  },
+  "DIGITAL": {
+   "name": "UTM Digital Care",
+   "where": "Block D07",
+   "contact": "digitalcare@utm.my, 07-5532136",
+   "place": "PLACE_D07",
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "times": [
+      [
+       "08:30",
+       "13:00"
+      ],
+      [
+       "14:00",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "days": [
+      4
+     ],
+     "times": [
+      [
+       "08:30",
+       "12:15"
+      ],
+      [
+       "14:45",
+       "16:30"
+      ]
+     ]
+    }
+   ],
+   "match": "utm ?digital|utmdx|digital care|it (?:helpdesk|help desk|office|support)|cict|meja bantuan it|IT服务",
+   "url": "https://digital.utm.my/support/",
+   "title": "UTM Digital support",
+   "checked_at": "2026-12-28"
+  },
+  "WIFI": {
+   "name": "UTM Wi-Fi helpdesk",
+   "where": "Block D07",
+   "contact": "012-302 7900, utmwifi@utm.my",
+   "place": null,
+   "hours": null,
+   "match": "wi-?fi (?:helpdesk|office|team)",
+   "url": "https://digital.utm.my/support/",
+   "title": "UTM Digital support",
+   "checked_at": "2026-12-28"
+  },
+  "SECURITY": {
+   "name": "UTM Security",
+   "where": null,
+   "contact": "07-533 3013, securityutm@utm.my",
+   "place": null,
+   "hours": null,
+   "match": "(?:utm |campus )?security (?:office|division|post|counter)|balai keselamatan|pejabat keselamatan|kantor keamanan|保安(?:处|办公室)",
+   "url": "https://registrar.utm.my/security/hubungi-kami/",
+   "title": "UTM Security contacts",
+   "checked_at": "2026-12-28"
+  },
+  "TRAFFIC": {
+   "name": "UTM Security traffic counter",
+   "where": null,
+   "contact": "07-533 0532, trafik-utmjb@utm.my",
+   "place": null,
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6
+     ],
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "days": [
+      4
+     ],
+     "times": [
+      [
+       "08:30",
+       "12:30"
+      ],
+      [
+       "14:30",
+       "16:30"
+      ]
+     ]
+    }
+   ],
+   "match": "traffic (?:counter|office|unit)|kaunter (?:trafik|lalulintas|lalu lintas)|交通(?:柜台|处)",
+   "url": "https://registrar.utm.my/security/hubungi-kami/",
+   "title": "UTM Security contacts",
+   "checked_at": "2026-12-28"
+  },
+  "PKU": {
+   "name": "Health Centre (PKU)",
+   "where": null,
+   "contact": "07-533 3398, emergency 07-533 3399",
+   "place": "PLACE_PKU",
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "times": [
+      [
+       "08:00",
+       "13:00"
+      ],
+      [
+       "14:00",
+       "22:00"
+      ]
+     ]
+    },
+    {
+     "days": [
+      4
+     ],
+     "times": [
+      [
+       "08:00",
+       "12:15"
+      ],
+      [
+       "14:45",
+       "22:00"
+      ]
+     ]
+    },
+    {
+     "days": [
+      5,
+      6
+     ],
+     "times": [
+      [
+       "08:30",
+       "12:30"
+      ]
+     ]
+    }
+   ],
+   "break_hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "times": [
+      [
+       "08:00",
+       "13:00"
+      ],
+      [
+       "14:00",
+       "17:00"
+      ]
+     ]
+    },
+    {
+     "days": [
+      4
+     ],
+     "times": [
+      [
+       "08:00",
+       "12:15"
+      ],
+      [
+       "14:45",
+       "17:00"
+      ]
+     ]
+    },
+    {
+     "days": [
+      5,
+      6
+     ],
+     "times": [
+      [
+       "08:30",
+       "12:30"
+      ]
+     ]
+    }
+   ],
+   "match": "pku(?![a-z])|place_pku|health cent(?:re|er)|clinic|klinik|诊所|保健中心|医务室",
+   "url": "https://studentaffairs.utm.my/healthcentre/",
+   "title": "UTM Health Centre",
+   "checked_at": "2026-12-28"
+  },
+  "PSZ": {
+   "name": "PSZ library",
+   "where": null,
+   "contact": "07-5333129",
+   "place": "PLACE_PSZ",
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "times": [
+      [
+       "08:00",
+       "22:00"
+      ]
+     ]
+    },
+    {
+     "days": [
+      5,
+      6
+     ],
+     "times": [
+      [
+       "08:00",
+       "17:00"
+      ]
+     ]
+    }
+   ],
+   "match": "psz|place_psz|librar|perpustakaan|图书馆",
+   "url": "https://library.utm.my/",
+   "title": "UTM Library",
+   "checked_at": "2026-12-28"
+  },
+  "COUNSEL": {
+   "name": "UTM Counselling Centre",
+   "where": null,
+   "contact": "pkk@utm.my, 011-2084 6219",
+   "place": null,
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "times": [
+      [
+       "08:30",
+       "16:00"
+      ]
+     ]
+    }
+   ],
+   "match": "counsel(?:l?ing|l?or)|kaunsel|konsel|辅导",
+   "url": "https://studentaffairs.utm.my/counsellingcentre/",
+   "title": "UTM Counselling Centre",
+   "checked_at": "2026-12-28"
+  },
+  "SPORTS": {
+   "name": "Sports facilities",
+   "where": null,
+   "contact": "07-553 6879",
+   "place": "PLACE_SPORTS",
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "times": [
+      [
+       "08:30",
+       "19:00"
+      ],
+      [
+       "20:00",
+       "22:00"
+      ]
+     ]
+    },
+    {
+     "days": [
+      5,
+      6
+     ],
+     "times": [
+      [
+       "08:30",
+       "19:00"
+      ]
+     ]
+    }
+   ],
+   "match": "place_sports",
+   "url": "https://studentaffairs.utm.my/sports/facilities/",
+   "title": "Sports facilities",
+   "checked_at": "2026-12-28"
+  },
+  "XCITE": {
+   "name": "UTMXCITE",
+   "where": "Level 1, Student Affairs office, Student Union Building (SUB)",
+   "contact": "018-967 0791",
+   "place": null,
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "times": [
+      [
+       "08:00",
+       "13:00"
+      ],
+      [
+       "14:00",
+       "17:00"
+      ]
+     ]
+    },
+    {
+     "days": [
+      4
+     ],
+     "times": [
+      [
+       "08:00",
+       "12:15"
+      ],
+      [
+       "14:45",
+       "17:00"
+      ]
+     ]
+    }
+   ],
+   "match": "(?:utm ?)?x ?cite|entrepreneur(?:ship)? (?:cent(?:re|er)|office)|pusat keusahawanan|创业中心",
+   "url": "https://xcite.utm.my/",
+   "title": "UTMXCITE",
+   "checked_at": "2026-12-28"
+  },
+  "MAKER": {
+   "name": "UTM Makerspace",
+   "where": "Block S01, Kolej Tuanku Canselor",
+   "contact": "013-763 0079, 07-533 3515",
+   "place": null,
+   "hours": null,
+   "match": "maker ?space|创客空间",
+   "url": "https://xcite.utm.my/index.php/technology/",
+   "title": "UTM Makerspace",
+   "checked_at": "2026-12-28"
+  },
+  "CAREER": {
+   "name": "UTM Career Centre",
+   "where": "Block L51",
+   "contact": "07-5538833, ecareer@utm.my",
+   "place": null,
+   "hours": null,
+   "match": "career (?:cent(?:re|er)|office)|pusat kerjaya|pusat karier|就业中心",
+   "url": "https://careercentre.utm.my/contact-us/",
+   "title": "UTM Career Centre",
+   "checked_at": "2026-12-28"
+  },
+  "HEP": {
+   "name": "Student Affairs (HEP)",
+   "where": "Levels 2 and 3, Student Union Building (SUB)",
+   "contact": "07-553 0492, helpdesk.hep@utm.my",
+   "place": null,
+   "hours": null,
+   "match": "student affairs|hepa?(?![a-z])|hal ehwal pelajar|学生事务",
+   "url": "https://studentaffairs.utm.my/",
+   "title": "UTM Student Affairs",
+   "checked_at": "2026-12-28"
+  },
+  "FEES": {
+   "name": "Bursary, student fees",
+   "where": null,
+   "contact": "helpdeskbill@utm.my, bendahari-ukp@utm.my",
+   "place": null,
+   "hours": null,
+   "match": "bursary|bendahari|财务处",
+   "url": "https://bursary.utm.my/",
+   "title": "UTM Bursary",
+   "checked_at": "2026-12-28"
+  },
+  "HOSTEL": {
+   "name": "UTM hostel office",
+   "where": null,
+   "contact": "asrama@utm.my",
+   "place": null,
+   "hours": null,
+   "match": "hostel office|college office|pejabat (?:kolej|asrama)|宿舍(?:办公室|处)",
+   "url": "https://studentaffairs.utm.my/mpp/office-contact/",
+   "title": "College office contacts",
+   "checked_at": "2026-12-28"
+  },
+  "MOBILITY": {
+   "name": "UTM Global Education (exchange)",
+   "where": "Block S19",
+   "contact": "07-5536844, globaleducation@utm.my",
+   "place": null,
+   "hours": null,
+   "match": "(?:global education|mobility) (?:office|unit)",
+   "url": "https://international.utm.my/contact-us/",
+   "title": "UTM International contacts",
+   "checked_at": "2026-12-28"
+  },
+  "MATRIC": {
+   "name": "UTM Campus Connect Hub (matric cards)",
+   "where": "Block F54",
+   "contact": "07-5333419, identitycard@utm.my",
+   "place": null,
+   "hours": null,
+   "match": "campus connect|utmcch|matric card (?:office|counter)",
+   "url": "https://registrar.utm.my/security/kad-matrik/",
+   "title": "UTM matric card",
+   "checked_at": "2026-12-28"
+  },
+  "INTEGRITY": {
+   "name": "UTM Integrity Unit",
+   "where": "Level 3, Block B, Building V01",
+   "contact": "integriti@utm.my",
+   "place": null,
+   "hours": null,
+   "match": "integrity unit|unit integriti",
+   "url": "https://icare.utm.my/",
+   "title": "UTM iCare",
+   "checked_at": "2026-12-28"
+  },
+  "ICARE": {
+   "name": "UTM iCare",
+   "where": null,
+   "contact": "icare.utm.my",
+   "place": null,
+   "hours": null,
+   "match": "icare|i-care",
+   "url": "https://icare.utm.my/",
+   "title": "UTM iCare",
+   "checked_at": "2026-12-28"
+  }
+ },
+ "record_offices": {
+  "LIB-HOURS": "PSZ",
+  "PKU-HOURS": "PKU",
+  "PKU-VISIT": "PKU",
+  "PKU-CONTACT": "PKU",
+  "PKU-PLACE": "PKU",
+  "COUNSEL": "COUNSEL",
+  "FC-PLACE": "FC",
+  "INTL-PLACE": "UTMI",
+  "SPORT-HOURS": "SPORTS"
+ },
+ "stand_ins": {
+  "faculty office|pejabat fakulti|kantor fakultas": "faculty of computing",
+  "(?:utm ?)?x ?cite|student affairs(?: office)?|hepa?(?![a-z])": "student union building",
+  "career cent(?:re|er)": "L51",
+  "utm ?digital|utmdx|it helpdesk": "D07",
+  "integrity unit": "V01"
+ },
+ "help": [
+  {
+   "id": "EMERGENCY",
+   "urgent": true,
+   "quiet": true,
+   "match": [
+    "fire(?= (?:at|in|near|on)(?![a-z])| ?!|$)|(?:there(?:'s| is) (?:a )?|on )fire(?! ?(?:drill|wall|station|works?))|building is burning|terbakar|kebakaran|着火|火灾|(?:is |was |being |got |am )(?:following|followed|attack|assault|stalk|chas)\\w*(?: me)?|(?:unconscious|fainted|collapsed|not breathing|bleeding badly|heart attack|seizure)|pengsan|pingsan|晕倒|昏迷|serious accident|car accident|kemalangan|kecelakaan|车祸|emergency(?! (?:number|contact|line|phone|exit))|kecemasan|(?:keadaan )?darurat|紧急情况"
+   ],
+   "exclude": "nombor|nomor|number",
+   "offices": [
+    "SECURITY",
+    "PKU"
+   ],
+   "text": {
+    "en": "Call 999 now if anyone is in danger. Then call UTM Security. For someone hurt or ill, the PKU emergency line is 07-533 3399.",
+    "ms": "Hubungi 999 sekarang jika ada yang dalam bahaya. Kemudian hubungi Keselamatan UTM. Jika ada yang cedera atau sakit, talian kecemasan PKU ialah 07-533 3399.",
+    "zh": "如果有人有危险，请立即拨打 999。然后联系 UTM 保安。如有人受伤或生病，PKU 急救电话是 07-533 3399。",
+    "id": "Telepon 999 sekarang jika ada yang dalam bahaya. Lalu hubungi Keamanan UTM. Jika ada yang terluka atau sakit, nomor darurat PKU adalah 07-533 3399."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "SELFHARM",
+   "urgent": true,
+   "quiet": true,
+   "match": [
+    "suicid|kill(?:ing)? myself|end my life|self.?harm|hurt(?:ing)? myself|want to die|bunuh diri|(?:nak|mahu|ingin|mau) mati|自杀|自残|不想活|想死|(?<!\\d )(?<!\\d)(?<!many )k[my]s(?![a-z])|unalive|(?:don'?t|do not|no longer|dont) (?:want to|wanna) (?:live|be alive|exist|be here anymore)|no (?:reason|point) (?:to|in) (?:live|living)|better off dead|tired of (?:living|life)|wish i (?:was|were) dead|wanna die|tak (?:nak|mahu|ingin|sanggup) hidup|(?:tidak|nggak) (?:mau|ingin) hidup|(?:penat|letih|capek|bosan) (?:sangat |banget )?(?:dengan )?hidup|活着(?:没|好累|很累|有什么意思)|活不下去|活腻|轻生|跳楼|不想(?:存在|醒来)|(?:tiada|tak ada|tidak ada|nggak ada) (?:sebab|guna|makna|alasan) (?:lagi )?(?:nak |untuk )?hidup|hidup (?:ini )?(?:sudah )?(?:tak|tiada|tidak|nggak) (?:ada )?(?:guna|makna|bermakna)"
+   ],
+   "exclude": "",
+   "offices": [
+    "COUNSEL",
+    "SECURITY"
+   ],
+   "text": {
+    "en": "I'm sorry you're going through this. You don't have to face it alone. If you are in danger now, call 999. Please also talk to someone near you, and contact the UTM Counselling Centre. Befrienders KL listens free, 24 hours: 03-7627 2929.",
+    "ms": "Saya minta maaf anda melalui keadaan ini. Anda tidak perlu menghadapinya seorang diri. Jika anda dalam bahaya sekarang, hubungi 999. Bercakaplah dengan orang berdekatan dan hubungi Pusat Kaunseling UTM. Befrienders KL sedia mendengar secara percuma, 24 jam: 03-7627 2929.",
+    "zh": "很遗憾你正经历这些。你不必独自面对。如果你现在有危险，请拨打 999。也请告诉身边的人，并联系 UTM 辅导中心。Befrienders KL 24 小时免费倾听：03-7627 2929。",
+    "id": "Saya ikut prihatin. Kamu tidak harus menghadapinya sendirian. Jika kamu dalam bahaya sekarang, telepon 999. Bicaralah juga dengan orang di dekatmu dan hubungi Pusat Konseling UTM. Befrienders KL siap mendengarkan gratis, 24 jam: 03-7627 2929."
+   },
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "EMERGENCYNUM",
+   "first": true,
+   "quiet": true,
+   "match": [
+    "emergency (?:number|contact|line|phone|call)|(?:nombor|talian) kecemasan|nomor darurat|(?:紧急|急救).{0,2}(?:电话|号码)"
+   ],
+   "exclude": "clinic|pku|health|klinik|诊所|医务",
+   "offices": [
+    "SECURITY",
+    "PKU"
+   ],
+   "text": {
+    "en": "In danger or a life-threatening emergency, call 999. On campus, UTM Security and the Health Centre can help too.",
+    "ms": "Jika dalam bahaya atau kecemasan yang mengancam nyawa, hubungi 999. Di kampus, Keselamatan UTM dan Pusat Kesihatan juga boleh membantu.",
+    "zh": "有危险或生命紧急情况，请打 999。在校园里，UTM 保安和医务中心也可以帮忙。",
+    "id": "Jika dalam bahaya atau keadaan darurat yang mengancam jiwa, telepon 999. Di kampus, Keamanan UTM dan Pusat Kesehatan juga bisa membantu."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "HARASS",
+   "quiet": true,
+   "match": [
+    "harass|bull(?:y|ied)|threat|blackmail|abus(?:e|ed|ive)|molest|ganggu(?:an)? seksual|buli|dibuli|ugut|diancam|pelecehan|dirundung|perundungan|骚扰|霸凌|欺负|威胁"
+   ],
+   "exclude": "",
+   "offices": [
+    "SECURITY",
+    "COUNSEL"
+   ],
+   "text": {
+    "en": "If you feel unsafe now, call 999 or UTM Security. The Counselling Centre can support you in private. If it is about staff, you can also write to the Integrity Unit at integriti@utm.my.",
+    "ms": "Jika anda rasa tidak selamat sekarang, hubungi 999 atau Keselamatan UTM. Pusat Kaunseling boleh membantu secara sulit. Jika melibatkan staf, tulis juga kepada Unit Integriti di integriti@utm.my.",
+    "zh": "如果你现在觉得不安全，请拨打 999 或联系 UTM 保安。辅导中心可以私下帮助你。如果涉及教职员，也可以写信给诚信单位 integriti@utm.my。",
+    "id": "Jika kamu merasa tidak aman sekarang, telepon 999 atau Keamanan UTM. Pusat Konseling bisa membantu secara pribadi. Jika menyangkut staf, tulis juga ke Unit Integritas di integriti@utm.my."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "THEFT",
+   "first": true,
+   "match": [
+    "stole|theft|robbed|robbery|thief|break-?in|broke into|broken into|burgl|suspicious|vandal|intruder|trespass|snatch|dicuri|kecurian|curi(?![a-z])|pencuri|dirompak|dirampok|pecah masuk|mencurigakan|被偷|偷了|小偷|被抢|可疑|盗"
+   ],
+   "exclude": "",
+   "offices": [
+    "SECURITY"
+   ],
+   "text": {
+    "en": "Report this to UTM Security. Tell them where, when and what happened. For theft, make a police report too.",
+    "ms": "Laporkan kepada Keselamatan UTM. Beritahu di mana, bila dan apa yang berlaku. Untuk kecurian, buat laporan polis juga.",
+    "zh": "请向 UTM 保安报告，说明地点、时间和经过。如果是失窃，也要报警。",
+    "id": "Laporkan ke Keamanan UTM. Jelaskan di mana, kapan, dan apa yang terjadi. Untuk pencurian, buat juga laporan polisi."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "SCAM",
+   "match": [
+    "scam|phishing|fraud|penipuan|ditipu|kena tipu|penipu|诈骗|骗"
+   ],
+   "exclude": "research|lecturer|prof",
+   "offices": [
+    "SECURITY"
+   ],
+   "text": {
+    "en": "Don't send money or share your password. If you lost money, call your bank and the police quickly. Tell UTM Security too.",
+    "ms": "Jangan hantar wang atau kongsi kata laluan. Jika wang sudah hilang, segera hubungi bank dan polis. Maklumkan juga Keselamatan UTM.",
+    "zh": "不要转账，也不要透露密码。如果已经损失钱，请尽快联系银行和警方，并告诉 UTM 保安。",
+    "id": "Jangan kirim uang atau bagikan kata sandi. Jika uang sudah hilang, segera hubungi bank dan polisi. Beri tahu juga Keamanan UTM."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ACCOUNT",
+   "first": true,
+   "match": [
+    "password|utm ?id(?![a-z])|kata ?laluan|kata sandi|(?:log ?-?in|sign ?in|log masuk|login|masuk) |(?:my|student|utm|akaun|akun) (?:email|e-mail|account|portal|utm)|(?:utm ?smart|e-?learning|student portal|authenticator)|account|akaun|akun|密码|账号|账户|登录",
+    "problem|issue|trouble|can'?t|cannot|can not|unable|won'?t|not work|doesn'?t work|isn'?t work|error|fail|invalid|forg[oe]t|reset|lost|lock|expir|help|stuck|change|recover|hack|masalah|tak (?:boleh|dapat)|tidak (?:boleh|bisa|dapat)|gagal|lupa|rosak|rusak|tolong|bantu|问题|无法|不能|忘记|忘了|登不|重置|打不开|锁|hacked|tukar|ganti"
+   ],
+   "exclude": "bank|fee|yuran|wi-?fi|librar|vicub|payment|bayar|wallet|card|kad",
+   "offices": [
+    "DIGITAL"
+   ],
+   "text": {
+    "en": "I can't open your account, but you can fix a UTMID password yourself at https://utmidreset.utm.my. If that fails, or it is another account problem, contact UTM Digital Care. Never share your password.",
+    "ms": "Saya tidak boleh membuka akaun anda, tetapi anda boleh menetapkan semula kata laluan UTMID di https://utmidreset.utm.my. Jika gagal, atau ada masalah akaun lain, hubungi UTM Digital Care. Jangan kongsi kata laluan.",
+    "zh": "我不能进入你的账户，但你可以在 https://utmidreset.utm.my 自己重置 UTMID 密码。如果不行，或是其他账户问题，请联系 UTM Digital Care。不要把密码告诉别人。",
+    "id": "Saya tidak bisa membuka akunmu, tetapi kamu bisa mengatur ulang kata sandi UTMID di https://utmidreset.utm.my. Jika gagal, atau ada masalah akun lain, hubungi UTM Digital Care. Jangan bagikan kata sandi."
+   },
+   "source": {
+    "title": "UTM Digital Care FAQ",
+    "url": "https://digital.utm.my/support/",
+    "checked_at": "2026-12-28"
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "WIFI",
+   "first": true,
+   "match": [
+    "wi-?fi|internet|eduroam|hotspot|网络|无线网",
+    "problem|issue|trouble|can'?t|cannot|can not|unable|won'?t|not work|doesn'?t work|isn'?t work|error|fail|invalid|forg[oe]t|reset|lost|lock|expir|help|stuck|change|recover|hack|masalah|tak (?:boleh|dapat)|tidak (?:boleh|bisa|dapat)|gagal|lupa|rosak|rusak|tolong|bantu|问题|无法|不能|忘记|忘了|登不|重置|打不开|锁|slow|down|weak|no (?:wifi|internet|signal)|perlahan|lambat|lemah|慢|断|tak jalan"
+   ],
+   "exclude": "",
+   "offices": [
+    "WIFI"
+   ],
+   "text": {
+    "en": "Check that you sign in with your UTMID. If it still fails, tell the Wi-Fi helpdesk your block, room and what you see on screen.",
+    "ms": "Pastikan anda log masuk dengan UTMID. Jika masih gagal, beritahu meja bantuan Wi-Fi blok, bilik dan mesej yang keluar.",
+    "zh": "请确认你用 UTMID 登录。如果还是不行，请把楼栋、房间和屏幕上的提示告诉 Wi-Fi 服务台。",
+    "id": "Pastikan kamu masuk dengan UTMID. Jika masih gagal, beri tahu helpdesk Wi-Fi blok, kamar, dan pesan yang muncul."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "MONEY",
+   "match": [
+    "(?:no|not enough|run out of|short of|need) money|financial (?:aid|help|assistance|problem)|can'?t afford|zakat|scholarship|bantuan kewangan|masalah kewangan|biasiswa|beasiswa|bantuan keuangan|tiada duit|没钱|经济困难|助学|奖学金"
+   ],
+   "exclude": "staff",
+   "offices": [
+    "HEP"
+   ],
+   "text": {
+    "en": "Student Affairs handles student money help, such as zakat, food vouchers and the UTM Care profile. Its page shows who can apply.",
+    "ms": "Hal Ehwal Pelajar mengurus bantuan kewangan seperti zakat, baucar makanan dan profil UTM Care. Halamannya menunjukkan siapa layak.",
+    "zh": "学生事务处负责学生经济援助，例如 zakat、餐券和 UTM Care 登记。网页说明了申请条件。",
+    "id": "Kemahasiswaan mengurus bantuan keuangan seperti zakat, kupon makan, dan profil UTM Care. Halamannya menjelaskan siapa yang bisa mendaftar."
+   },
+   "source": {
+    "title": "UTM financial aid",
+    "url": "https://studentaffairs.utm.my/financial-aid-web/",
+    "checked_at": "2026-12-28"
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "FEES",
+   "first": true,
+   "match": [
+    "fees?(?![a-z])|yuran|tuition|invoice|refund|uang kuliah|学费|缴费|退款",
+    "problem|issue|trouble|can'?t|cannot|can not|unable|won'?t|not work|doesn'?t work|isn'?t work|error|fail|invalid|forg[oe]t|reset|lost|lock|expir|help|stuck|change|recover|hack|masalah|tak (?:boleh|dapat)|tidak (?:boleh|bisa|dapat)|gagal|lupa|rosak|rusak|tolong|bantu|问题|无法|不能|忘记|忘了|登不|重置|打不开|锁|pay|wrong|late|who|contact|office|where|question|siapa|bayar|refund|dues|缴|付|找谁"
+   ],
+   "exclude": "hostel|college|asrama|kolej|宿舍|parking|parkir|zakat|sports?|visitor|librar|pku|sticker|for me",
+   "offices": [
+    "FEES"
+   ],
+   "text": {
+    "en": "Email the Bursary about fees, refunds or a wrong bill. Its Johor Bahru payment counter has closed for good, so don't go there to pay.",
+    "ms": "E-mel Bendahari tentang yuran, bayaran balik atau bil yang salah. Kaunter bayaran Johor Bahru telah ditutup selamanya, jadi jangan pergi ke sana untuk membayar.",
+    "zh": "学费、退款或账单错误，请发邮件给财务处。新山校区的缴费柜台已永久关闭，不要去那里付款。",
+    "id": "Kirim email ke Bendahari tentang biaya kuliah, pengembalian uang, atau tagihan yang salah. Loket pembayaran Johor Bahru sudah ditutup permanen, jadi jangan ke sana untuk membayar."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "VISA",
+   "first": true,
+   "match": [
+    "visa(?![a-z])|student pass|pas pelajar|passport|pasport|paspor|i-?kad|immigration|imigresen|imigrasi|签证|护照|学生准证"
+   ],
+   "exclude": "credit|debit|visa card",
+   "offices": [
+    "VISA"
+   ],
+   "text": {
+    "en": "Contact UTM International's visa team early. Have your passport and matric number ready.",
+    "ms": "Hubungi pasukan visa UTM International lebih awal. Sediakan pasport dan nombor matrik anda.",
+    "zh": "请尽早联系 UTM International 的签证团队，并准备好护照和学号。",
+    "id": "Hubungi tim visa UTM International lebih awal. Siapkan paspor dan nomor matrikmu."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "CONVO",
+   "match": [
+    "convocation|konvokesyen|graduation (?:ceremony|day|gown)|wisuda|毕业典礼"
+   ],
+   "exclude": "",
+   "offices": [
+    "CONVO"
+   ],
+   "text": {
+    "en": "The convocation team at Academic Management can help with this.",
+    "ms": "Pasukan konvokesyen di Bahagian Pengurusan Akademik boleh membantu.",
+    "zh": "教务管理处的毕业典礼团队可以帮你。",
+    "id": "Tim wisuda di Bagian Pengurusan Akademik bisa membantu."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "EXAM",
+   "match": [
+    "exam|peperiksaan|ujian akhir|考试",
+    "miss|clash|overlap|appeal|recheck|sick|slip|result|venue|problem|terlepas|bertembung|rayuan|keputusan|masalah|bentrok|错过|冲突|成绩|复查|问题"
+   ],
+   "exclude": "when|start|bila|kapan|什么时候",
+   "offices": [
+    "EXAM",
+    "FCUG"
+   ],
+   "text": {
+    "en": "Tell the exam team and your faculty's academic office as soon as you can. If you are ill, get a medical letter from PKU first.",
+    "ms": "Maklumkan pasukan peperiksaan dan pejabat akademik fakulti secepat mungkin. Jika sakit, dapatkan surat perubatan daripada PKU dahulu.",
+    "zh": "请尽快告诉考试团队和学院教务办公室。如果生病，先到 PKU 开医生证明。",
+    "id": "Beri tahu tim ujian dan kantor akademik fakultas secepatnya. Jika sakit, minta surat dokter dari PKU dulu."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "COURSE",
+   "match": [
+    "(?:course|subject|class|credit) (?:regist|add|drop|transfer|clash)|(?:register|add|drop|withdraw|enrol)\\w* (?:for |from )?(?:a |my |the )?(?:course|subject|class)|transcript|defer|daftar (?:kursus|subjek|mata kuliah)|gugur (?:kursus|subjek)|transkrip|tangguh|选课|退课|成绩单|休学"
+   ],
+   "exclude": "deferr?ed exam",
+   "offices": [
+    "FCUG",
+    "AMD"
+   ],
+   "text": {
+    "en": "Computing students can start with the faculty's academic office. For records and transcripts, go to Academic Management.",
+    "ms": "Pelajar Komputeran boleh bermula dengan pejabat akademik fakulti. Untuk rekod dan transkrip, pergi ke Pengurusan Akademik.",
+    "zh": "计算机学院的学生可以先找学院教务办公室。学籍和成绩单请找教务管理处。",
+    "id": "Mahasiswa Komputasi bisa mulai dari kantor akademik fakultas. Untuk catatan dan transkrip, hubungi Pengurusan Akademik."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "MATRIC",
+   "first": true,
+   "match": [
+    "matric card|student (?:id )?card|kad matrik|kartu mahasiswa|学生证"
+   ],
+   "exclude": "librar|perpustakaan|borrow|图书馆",
+   "offices": [
+    "MATRIC"
+   ],
+   "text": {
+    "en": "Matric cards are handled at the UTM Campus Connect Hub in Block F54. If your card is lost, tell Security too.",
+    "ms": "Kad matrik diurus di UTM Campus Connect Hub, Blok F54. Jika kad hilang, maklumkan Keselamatan juga.",
+    "zh": "学生证在 F54 楼的 UTM Campus Connect Hub 办理。如果遗失，也要告诉保安。",
+    "id": "Kartu matrik diurus di UTM Campus Connect Hub, Blok F54. Jika hilang, beri tahu Keamanan juga."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "TRAFFIC",
+   "match": [
+    "(?:car|vehicle|bike|motorbike|parking|traffic|speeding).*(?:clamp|summons?|ticket|fined?(?![a-z]))|clamped|saman|tilang|锁车|罚单"
+   ],
+   "exclude": "librar",
+   "offices": [
+    "TRAFFIC"
+   ],
+   "text": {
+    "en": "The traffic counter at UTM Security handles summonses, clamps and stickers.",
+    "ms": "Kaunter lalu lintas Keselamatan UTM mengurus saman, kunci tayar dan pelekat.",
+    "zh": "UTM 保安的交通柜台处理罚单、锁车和车辆贴纸。",
+    "id": "Loket lalu lintas Keamanan UTM mengurus tilang, kunci ban, dan stiker."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ROOM",
+   "match": [
+    "(?:change|swap|switch|tukar|pindah|ganti|换)\\w*.{0,12}(?:room|hostel|college|bilik|asrama|kolej|kamar|宿舍|房间)|(?:my |the )?(?:room ?mate|housemate)|(?:hostel|college|room|asrama|kolej|bilik|kamar|宿舍|房间).*(?:problem|issue|noisy|noise|dirty|change|swap|move out|key|masalah|bising|tukar|kotor|berisik|pindah|kunci|吵|换|脏|问题)|rakan sebilik|teman sekamar|室友"
+   ],
+   "exclude": "wi-?fi|librar|study|discussion|perpustakaan|broken|rosak|class ?room",
+   "offices": [
+    "HOSTEL"
+   ],
+   "text": {
+    "en": "Your own college office handles rooms, keys and roommates. The page below lists every college's phone number.",
+    "ms": "Pejabat kolej anda mengurus bilik, kunci dan rakan sebilik. Halaman di bawah menyenaraikan nombor telefon setiap kolej.",
+    "zh": "房间、钥匙和室友问题由你所在的学院宿舍办公室处理。下面的网页列有各宿舍的电话。",
+    "id": "Kantor kolejmu mengurus kamar, kunci, dan teman sekamar. Halaman di bawah memuat nomor telepon setiap kolej."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "ILL",
+   "match": [
+    "(?:i(?:'m| am| feel| have| got)?|my) .*(?:sick|unwell|fever|ill(?![a-z])|vomit|dizzy|injur|flu(?![a-z])|toothache|headache|cough|sprain)|demam|sakit (?:kepala|perut|gigi)|saya sakit|muntah|发烧|生病|不舒服|头痛|肚子痛|受伤"
+   ],
+   "exclude": "exam",
+   "offices": [
+    "PKU"
+   ],
+   "text": {
+    "en": "Go to the Health Centre (PKU) and bring your matric card. If it feels serious, call the emergency line.",
+    "ms": "Pergi ke Pusat Kesihatan (PKU) dan bawa kad matrik. Jika serius, hubungi talian kecemasan.",
+    "zh": "请带学生证去保健中心（PKU）。如果情况严重，请拨打急救电话。",
+    "id": "Pergi ke Pusat Kesehatan (PKU) dan bawa kartu matrik. Jika serius, hubungi nomor darurat."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "FEELINGS",
+   "quiet": true,
+   "match": [
+    "stress|depress|anxi|panic|lonely|homesick|overwhelm|burn(?:t|ed)? ?out|hopeless|mental health|tertekan|tekanan|murung|cemas|kesepian|rindu rumah|压力|焦虑|抑郁|孤独|想家"
+   ],
+   "exclude": "research|lecturer",
+   "offices": [
+    "COUNSEL"
+   ],
+   "text": {
+    "en": "That sounds hard, and it's okay to ask for help. UTM's counsellors are there for students. You can book online or email them. If you are in danger now, call 999.",
+    "ms": "Itu memang berat, dan tidak mengapa meminta bantuan. Kaunselor UTM sedia membantu pelajar. Tempah dalam talian atau e-mel mereka. Jika anda dalam bahaya sekarang, hubungi 999.",
+    "zh": "这确实不容易，寻求帮助是可以的。UTM 的辅导员会帮助学生，你可以网上预约或发邮件。如果现在有危险，请拨打 999。",
+    "id": "Itu memang berat, dan tidak apa-apa meminta bantuan. Konselor UTM siap membantu mahasiswa. Kamu bisa memesan daring atau mengirim email. Jika kamu dalam bahaya sekarang, telepon 999."
+   },
+   "source": {
+    "title": "UTM Counselling online system",
+    "url": "https://studentaffairs.utm.my/counsellingcentre/online-systems/",
+    "checked_at": "2026-12-28"
+   },
+   "checked_at": "2026-12-28",
+   "first": true
+  },
+  {
+   "id": "CAREER",
+   "match": [
+    "internship|industrial training|latihan industri|magang|career|resume|cv (?:check|help|review)|job (?:fair|hunt|search|offer)|part.?time (?:job|work)|kerjaya|kerja sambilan|karier|实习|就业|找工作"
+   ],
+   "exclude": "",
+   "offices": [
+    "CAREER"
+   ],
+   "text": {
+    "en": "The Career Centre helps with jobs, CVs and career questions. For your internship rules, ask your faculty's academic office.",
+    "ms": "Pusat Kerjaya membantu tentang kerja, resume dan kerjaya. Untuk peraturan latihan industri, tanya pejabat akademik fakulti.",
+    "zh": "就业中心可以帮助求职、简历和职业问题。实习规定请问学院教务办公室。",
+    "id": "Pusat Karier membantu soal kerja, CV, dan karier. Untuk aturan magang, tanyakan ke kantor akademik fakultas."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "EXCHANGE",
+   "match": [
+    "exchange(?! rate)|exchange (?:program|student|semester)|student exchange|study abroad|mobility program|pertukaran pelajar|program mobiliti|交换生|交换项目|出国"
+   ],
+   "exclude": "",
+   "offices": [
+    "MOBILITY"
+   ],
+   "text": {
+    "en": "UTM Global Education handles exchange and mobility programmes.",
+    "ms": "UTM Global Education mengurus program pertukaran dan mobiliti.",
+    "zh": "UTM Global Education 负责交换和流动项目。",
+    "id": "UTM Global Education mengurus program pertukaran dan mobilitas."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "COMPLAIN",
+   "match": [
+    "complain|complaint|give feedback|aduan|mengadu|keluhan|komplain|投诉"
+   ],
+   "exclude": "",
+   "offices": [
+    "ICARE"
+   ],
+   "text": {
+    "en": "Use UTM iCare for complaints and feedback about UTM. For staff misconduct, write to integriti@utm.my.",
+    "ms": "Guna UTM iCare untuk aduan dan maklum balas tentang UTM. Untuk salah laku staf, tulis kepada integriti@utm.my.",
+    "zh": "对 UTM 的投诉和意见请用 UTM iCare。教职员行为不当请写信到 integriti@utm.my。",
+    "id": "Gunakan UTM iCare untuk keluhan dan masukan tentang UTM. Untuk pelanggaran staf, tulis ke integriti@utm.my."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "HATCHQUEST",
+   "info": true,
+   "first": true,
+   "match": [
+    "hatch ?quest"
+   ],
+   "exclude": "",
+   "offices": [
+    "XCITE"
+   ],
+   "until": "2027-03-25",
+   "text": {
+    "en": "HatchQuest 2.0 is a national student startup programme run by the Ministry of Higher Education with UTM. Teams have 2 or 3 students. It runs until 25 March 2027, and the bootcamp stage ends on 20 February 2027. International students can join, but a local student must register the company.",
+    "ms": "HatchQuest 2.0 ialah program syarikat pemula pelajar peringkat kebangsaan oleh Kementerian Pendidikan Tinggi bersama UTM. Satu kumpulan ada 2 atau 3 pelajar. Ia berjalan hingga 25 Mac 2027, dan peringkat bootcamp tamat pada 20 Februari 2027. Pelajar antarabangsa boleh sertai, tetapi pelajar tempatan perlu mendaftarkan syarikat.",
+    "zh": "HatchQuest 2.0 是高等教育部与 UTM 合办的全国学生创业计划。每队 2 至 3 名学生。活动到 2027 年 3 月 25 日，训练营阶段到 2027 年 2 月 20 日。国际学生可以参加，但公司须由本地学生注册。",
+    "id": "HatchQuest 2.0 adalah program startup mahasiswa tingkat nasional oleh Kementerian Pendidikan Tinggi bersama UTM. Satu tim terdiri dari 2 atau 3 mahasiswa. Program berjalan sampai 25 Maret 2027, dan tahap bootcamp berakhir 20 Februari 2027. Mahasiswa internasional boleh ikut, tetapi mahasiswa lokal harus mendaftarkan perusahaan."
+   },
+   "source": {
+    "title": "HatchQuest 2.0",
+    "url": "https://xcite.utm.my/index.php/hatchquest2/",
+    "checked_at": "2026-12-28"
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "MAKERSPACE",
+   "info": true,
+   "first": true,
+   "match": [
+    "maker ?space|3d ?print|laser ?cut|cetak 3d|3d ?打印|激光切割|创客"
+   ],
+   "exclude": "",
+   "offices": [
+    "MAKER"
+   ],
+   "text": {
+    "en": "The UTM Makerspace has 3D printers, a laser cutter and tools. Call before you go to check when you can use them.",
+    "ms": "UTM Makerspace ada pencetak 3D, pemotong laser dan peralatan. Telefon dahulu untuk tahu bila boleh digunakan.",
+    "zh": "UTM 创客空间有 3D 打印机、激光切割机和工具。去之前请先打电话确认使用时间。",
+    "id": "UTM Makerspace punya printer 3D, pemotong laser, dan peralatan. Telepon dulu untuk memastikan kapan bisa dipakai."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "STUDENTMALL",
+   "info": true,
+   "first": true,
+   "match": [
+    "student mall|(?:sell|selling|open|run|start|rent).*(?:stall|kiosk|shop|booth|business)|berniaga|buka (?:gerai|kedai|usaha)|mula(?:kan)? perniagaan|jualan|摆摊|开店|做生意"
+   ],
+   "exclude": "where can i buy|@food",
+   "offices": [
+    "XCITE"
+   ],
+   "text": {
+    "en": "Students can run a real business at the Student Mall. You need to be an active student with a CGPA above 3.0, register with UTMXCITE or SSM, and apply at least 3 months before. There is an interview.",
+    "ms": "Pelajar boleh menjalankan perniagaan sebenar di Student Mall. Anda perlu pelajar aktif dengan PNGK melebihi 3.0, berdaftar dengan UTMXCITE atau SSM, dan memohon sekurang-kurangnya 3 bulan awal. Ada temu duga.",
+    "zh": "学生可以在 Student Mall 经营真正的生意。你须为在读学生、CGPA 高于 3.0、在 UTMXCITE 或 SSM 注册，并至少提前 3 个月申请。需要面试。",
+    "id": "Mahasiswa bisa menjalankan usaha sungguhan di Student Mall. Kamu harus mahasiswa aktif dengan IPK di atas 3.0, terdaftar di UTMXCITE atau SSM, dan mendaftar minimal 3 bulan sebelumnya. Ada wawancara."
+   },
+   "source": {
+    "title": "UTMXCITE entrepreneurship",
+    "url": "https://xcite.utm.my/index.php/entrepreneurship/",
+    "checked_at": "2026-12-28"
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "XCITE",
+   "info": true,
+   "events": "startup",
+   "match": [
+    "(?:utm ?)?x ?cite|start-?ups?(?![a-z])|entrepreneur|usahawan|business idea|wirausaha|创业"
+   ],
+   "exclude": "who|lecturer|prof|pensyarah|dosen",
+   "offices": [
+    "XCITE"
+   ],
+   "text": {
+    "en": "UTMXCITE is UTM's centre for student innovation and startups. It has event space, a Makerspace, and business lots at the Student Mall.",
+    "ms": "UTMXCITE ialah pusat inovasi dan syarikat pemula pelajar UTM. Ia ada ruang acara, Makerspace dan lot niaga di Student Mall.",
+    "zh": "UTMXCITE 是 UTM 的学生创新与创业中心，有活动空间、创客空间和 Student Mall 的商铺。",
+    "id": "UTMXCITE adalah pusat inovasi dan startup mahasiswa UTM. Ada ruang acara, Makerspace, dan tempat usaha di Student Mall."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "DOCTOR",
+   "match": [
+    "doctors?(?![a-z])|dentists?|dental|doktor|dokter|gigi|医生|牙医|看病"
+   ],
+   "exclude": "lecturer|research|supervis|exam",
+   "offices": [
+    "PKU"
+   ],
+   "text": {
+    "en": "The University Health Centre (PKU) has doctors and dentists for UTM students and staff.",
+    "ms": "Pusat Kesihatan Universiti (PKU) ada doktor dan doktor gigi untuk pelajar dan staf UTM.",
+    "zh": "大学医务中心（PKU）有医生和牙医，为 UTM 学生和职员服务。",
+    "id": "Pusat Kesehatan Universitas (PKU) punya dokter dan dokter gigi untuk mahasiswa dan staf UTM."
+   },
+   "checked_at": "2026-12-28"
+  },
+  {
+   "id": "LIBACCOUNT",
+   "first": true,
+   "match": [
+    "librar|perpustakaan|图书馆|catalogue",
+    "password|log ?-?in|account|pin(?![a-z])|kata ?laluan|kata sandi|akaun|akun|密码|登录|账号"
+   ],
+   "exclude": "",
+   "offices": [
+    "PSZ"
+   ],
+   "text": {
+    "en": "For library account or catalogue login problems, ask the library's Circulation Counter.",
+    "ms": "Untuk masalah akaun atau log masuk katalog perpustakaan, tanya Kaunter Sirkulasi perpustakaan.",
+    "zh": "图书馆账号或目录登录问题，请问图书馆流通柜台。",
+    "id": "Untuk masalah akun atau login katalog perpustakaan, tanya Konter Sirkulasi perpustakaan."
+   },
+   "checked_at": "2026-12-28"
+  }
+ ],
+ "events": [
+  {
+   "title": "Business Innovation Challenge 5.0 (last day to apply)",
+   "start": "2026-12-28",
+   "end": "2026-12-28",
+   "time": null,
+   "where": "UTMXCITE",
+   "tags": [
+    "startup"
+   ],
+   "url": "https://xcite.utm.my/"
+  },
+  {
+   "title": "UTM Agentic AI Awareness Day",
+   "start": "2026-12-30",
+   "end": "2026-12-30",
+   "time": "14:30-16:30",
+   "where": null,
+   "tags": [],
+   "url": "https://events.utm.my/event/utm-agentic-ai-awareness-day/"
+  },
+  {
+   "title": "HatchQuest 2.0 student startup bootcamp",
+   "start": "2026-12-20",
+   "end": "2027-02-20",
+   "time": null,
+   "where": "UTMXCITE",
+   "tags": [
+    "startup"
+   ],
+   "url": "https://xcite.utm.my/index.php/hatchquest2/"
+  },
+  {
+   "title": "Professional Certificate Halal Executive",
+   "start": "2027-01-25",
+   "end": "2027-02-03",
+   "time": "08:00-17:00",
+   "where": "Lecture Hall, Block N31, Ibnu Sina Institute",
+   "tags": [],
+   "url": "https://events.utm.my/event/professional-certificate-halal-executive-pche-2027/"
+  },
+  {
+   "title": "APAIE 2027",
+   "start": "2027-03-21",
+   "end": "2027-03-25",
+   "time": "08:00-17:00",
+   "where": null,
+   "tags": [],
+   "url": "https://events.utm.my/event/apaie-2027/"
+  },
+  {
+   "title": "HatchQuest 2.0 grand finale",
+   "start": "2027-03-25",
+   "end": "2027-03-25",
+   "time": null,
+   "where": null,
+   "tags": [
+    "startup"
+   ],
+   "url": "https://xcite.utm.my/index.php/hatchquest2/"
+  },
+  {
+   "title": "iHumEnTech 2027 conference",
+   "start": "2027-07-21",
+   "end": "2027-07-22",
+   "time": null,
+   "where": "Lotus Desaru Beach Resort",
+   "tags": [],
+   "url": "https://events.utm.my/event/2nd-international-human-centered-technology-conference-2027-ihumentech-2027/"
+  }
+ ],
+ "events_source": {
+  "title": "UTM events calendar",
+  "url": "https://events.utm.my/",
+  "checked_at": "2026-12-28"
+ }
+}

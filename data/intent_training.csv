@@ -1,0 +1,831 @@
+question_id,question,intent,language,origin
+T-0001,Which faculties and schools are available at UTM?,faq,en,labelled_questions
+T-0002,Does UTM have a faculty specialising in artificial intelligence?,faq,en,labelled_questions
+T-0003,How can I contact the student counselling service?,faq,en,labelled_questions
+T-0004,Where can I check the room categories offered by the residential colleges?,faq,en,labelled_questions
+T-0005,How can I find the phone number for Perpustakaan Sultanah Zanariah?,faq,en,labelled_questions
+T-0006,Where can I check the official campus shuttle timetable?,faq,en,labelled_questions
+T-0007,Where is Kolej Tun Fatimah?,place,en,labelled_questions
+T-0008,Which part of campus is Kolej Tun Razak in?,place,en,labelled_questions
+T-0009,Can you tell me the location of Kolej Tun Hussein Onn?,place,en,labelled_questions
+T-0010,Where is Kolej Perdana on the campus map?,place,en,labelled_questions
+T-0011,Where can I find Kolej Tun Dr. Ismail?,place,en,labelled_questions
+T-0012,Where is the Faculty of Civil Engineering?,place,en,labelled_questions
+T-0013,How can I get from Kolej Perdana to the Faculty of Computing?,route,en,labelled_questions
+T-0014,How do I get from Kolej Tun Fatimah to the Faculty of Civil Engineering?,route,en,labelled_questions
+T-0015,Are there any shuttle options from Kolej Tun Razak to the University Health Centre?,route,en,labelled_questions
+T-0016,How can I travel from Kolej Tuanku Canselor to Arked Cengal?,route,en,labelled_questions
+T-0017,Could you plan a walking journey from the Faculty of Computing to Arked Meranti?,route,en,labelled_questions
+T-0018,What can I eat around Kolej Perdana?,food,en,labelled_questions
+T-0019,Are there any vegetarian meal options at Arked Meranti?,food,en,labelled_questions
+T-0020,Where can I get coffee near the Faculty of Science?,food,en,labelled_questions
+T-0021,Are there affordable lunch options near Kolej Tun Razak?,food,en,labelled_questions
+T-0022,Where can I buy a snack near the main library?,food,en,labelled_questions
+T-0023,What dining options are available at Arked Lestari?,food,en,labelled_questions
+T-0024,Can you register my subjects for me?,unsupported,en,labelled_questions
+T-0025,Can you log in to my university account?,unsupported,en,labelled_questions
+T-0026,Can you submit my assignment to the e-learning portal?,unsupported,en,labelled_questions
+T-0027,Can you show me another student's home address?,unsupported,en,labelled_questions
+T-0028,Can you book a flight to Dhaka for me?,unsupported,en,labelled_questions
+T-0029,Can you write my programming assignment for me?,unsupported,en,labelled_questions
+T-0030,When does PSZ open on weekdays?,faq,en,answers
+T-0031,What are the library's weekend hours?,faq,en,answers
+T-0032,How late does the library stay open?,faq,en,answers
+T-0033,PSZ buka pukul berapa pada hari biasa?,faq,ms,answers
+T-0034,PSZ buka jam berapa pada hari kerja?,faq,ms,answers
+T-0035,图书馆几点关门？,faq,zh,answers
+T-0036,How many books can a student borrow?,faq,en,answers
+T-0037,What is the loan period for library books?,faq,en,answers
+T-0038,Berapa banyak buku yang boleh dipinjam oleh pelajar?,faq,ms,answers
+T-0039,Berapa banyak buku yang bisa dipinjam mahasiswa?,faq,ms,answers
+T-0040,学生可以借多少本书？,faq,zh,answers
+T-0041,How do I renew a library book?,faq,en,answers
+T-0042,Can I extend my book loan online?,faq,en,answers
+T-0043,Macam mana nak perbaharui pinjaman buku?,faq,ms,answers
+T-0044,怎么续借图书？,faq,zh,answers
+T-0045,Can I print my notes at the library?,faq,en,answers
+T-0046,How much does photocopying cost at PSZ?,faq,en,answers
+T-0047,Boleh cetak dokumen di perpustakaan?,faq,ms,answers
+T-0048,图书馆可以打印吗？,faq,zh,answers
+T-0049,Is eating allowed inside the library?,faq,en,answers
+T-0050,Boleh bawa makanan ke dalam perpustakaan?,faq,ms,answers
+T-0051,可以带饮料进图书馆吗？,faq,zh,answers
+T-0052,Can a visitor enter the library?,faq,en,answers
+T-0053,Bolehkah pelawat masuk ke perpustakaan?,faq,ms,answers
+T-0054,校外访客可以进图书馆吗？,faq,zh,answers
+T-0055,How do I get a study room?,faq,en,answers
+T-0056,What is the minimum group size for a discussion room?,faq,en,answers
+T-0057,Is there a carrel for one person at PSZ?,faq,en,answers
+T-0058,Macam mana nak guna bilik perbincangan?,faq,ms,answers
+T-0059,怎么使用图书馆的讨论室？,faq,zh,answers
+T-0060,Where do I pay an overdue library fine?,faq,en,answers
+T-0061,What happens if my library book is overdue?,faq,en,answers
+T-0062,Di mana nak bayar denda perpustakaan?,faq,ms,answers
+T-0063,图书馆罚款在哪里交？,faq,zh,answers
+T-0064,Where is the main library?,place,en,answers
+T-0065,What is the address of PSZ?,place,en,answers
+T-0066,Di mana perpustakaan utama?,place,ms,answers
+T-0067,主图书馆在哪里？,place,zh,answers
+T-0068,How do I connect my laptop to campus Wi-Fi?,faq,en,answers
+T-0069,"The campus internet is not working, who can help?",faq,en,answers
+T-0070,Macam mana nak sambungkan komputer riba ke Wi-Fi kampus?,faq,ms,answers
+T-0071,Bagaimana cara menghubungkan laptop ke Wi-Fi kampus?,faq,id,answers
+T-0072,怎样连接校园 Wi-Fi？,faq,zh,answers
+T-0073,What is the phone number for campus security?,faq,en,answers
+T-0074,How do I reach the security office?,faq,en,answers
+T-0075,Berapa nombor telefon bahagian keselamatan?,faq,ms,answers
+T-0076,怎么联系校园保安？,faq,zh,answers
+T-0077,"I lost my wallet on campus, what should I do?",faq,en,answers
+T-0078,Who do I contact if my bag went missing on the bus?,faq,en,answers
+T-0079,"Dompet saya hilang di kampus, nak lapor di mana?",faq,ms,answers
+T-0080,我的手机丢了，应该找谁？,faq,zh,answers
+T-0081,How do I book a counselling session?,faq,en,answers
+T-0082,Who can I talk to about stress?,faq,en,answers
+T-0083,Macam mana nak buat temu janji kaunseling?,faq,ms,answers
+T-0084,Bagaimana cara membuat janji konseling?,faq,id,answers
+T-0085,怎么预约心理辅导？,faq,zh,answers
+T-0086,What time does the clinic open?,faq,en,answers
+T-0087,Is the health centre open at weekends?,faq,en,answers
+T-0088,Klinik PKU buka pukul berapa?,faq,ms,answers
+T-0089,Klinik kampus tutup jam berapa?,faq,ms,answers
+T-0090,校医务室几点开门？,faq,zh,answers
+T-0091,What should I bring to the clinic?,faq,en,answers
+T-0092,Do I need an appointment at the University Health Centre?,faq,en,answers
+T-0093,Perlu buat temu janji di klinik PKU?,faq,ms,answers
+T-0094,去诊所需要预约吗？,faq,zh,answers
+T-0095,What is the clinic's emergency number?,faq,en,answers
+T-0096,How do I call the health centre?,faq,en,answers
+T-0097,Nombor kecemasan PKU berapa?,faq,ms,answers
+T-0098,校医务室的电话是多少？,faq,zh,answers
+T-0099,Where is the campus clinic?,place,en,answers
+T-0100,How do I find PKU on the map?,place,en,answers
+T-0101,Di mana klinik kampus?,place,ms,answers
+T-0102,校医务室在哪里？,place,zh,answers
+T-0103,Is there transport for wheelchair users?,faq,en,answers
+T-0104,Who helps students with disabilities?,faq,en,answers
+T-0105,Ada pengangkutan untuk pelajar OKU?,faq,ms,answers
+T-0106,有轮椅可以借吗？,faq,zh,answers
+T-0107,"The lift in my block is broken, who fixes it?",faq,en,answers
+T-0108,How do I report a leaking pipe in my hostel?,faq,en,answers
+T-0109,"Lampu bilik saya rosak, nak lapor kepada siapa?",faq,ms,answers
+T-0110,宿舍的灯坏了怎么报修？,faq,zh,answers
+T-0111,Where can I see the bus timetable?,faq,en,answers
+T-0112,Is there a shuttle map and schedule?,faq,en,answers
+T-0113,Jadual bas kampus ada di mana?,faq,ms,answers
+T-0114,校园班车时刻表在哪里？,faq,zh,answers
+T-0115,How do I complain about a bus driver?,faq,en,answers
+T-0116,What is the UTM Fleet phone number?,faq,en,answers
+T-0117,Macam mana nak buat aduan tentang bas kampus?,faq,ms,answers
+T-0118,怎么投诉校车？,faq,zh,answers
+T-0119,How do I get a vehicle sticker for my motorcycle?,faq,en,answers
+T-0120,Do I need to register my car on campus?,faq,en,answers
+T-0121,Macam mana nak dapatkan pelekat kenderaan?,faq,ms,answers
+T-0122,怎么办理车辆贴纸？,faq,zh,answers
+T-0123,Where is the Kolej Rahman Putra office?,place,en,answers
+T-0124,Which block is KRP in?,place,en,answers
+T-0125,Di mana pejabat Kolej Rahman Putra?,place,ms,answers
+T-0126,Where is the Kolej Tun Fatimah office?,place,en,answers
+T-0127,Which block is KTF in?,place,en,answers
+T-0128,Di mana pejabat Kolej Tun Fatimah?,place,ms,answers
+T-0129,Where is the Kolej Tun Razak office?,place,en,answers
+T-0130,Which block is KTR in?,place,en,answers
+T-0131,Di mana pejabat Kolej Tun Razak?,place,ms,answers
+T-0132,Where is the Kolej Tun Hussein Onn office?,place,en,answers
+T-0133,Which block is KTHO in?,place,en,answers
+T-0134,Di mana pejabat Kolej Tun Hussein Onn?,place,ms,answers
+T-0135,Where is the Kolej Tun Dr. Ismail office?,place,en,answers
+T-0136,Which block is KTDI in?,place,en,answers
+T-0137,Di mana pejabat Kolej Tun Dr. Ismail?,place,ms,answers
+T-0138,Which block is KTC in?,place,en,answers
+T-0139,Di mana pejabat Kolej Tuanku Canselor?,place,ms,answers
+T-0140,Where is the Kolej Perdana office?,place,en,answers
+T-0141,Which block is KP in?,place,en,answers
+T-0142,Di mana pejabat Kolej Perdana?,place,ms,answers
+T-0143,Di mana pejabat Kolej 9 and 10?,place,ms,answers
+T-0144,Where is the Kolej Datin Seri Endon office?,place,en,answers
+T-0145,Which block is KDSE in?,place,en,answers
+T-0146,Di mana pejabat Kolej Datin Seri Endon?,place,ms,answers
+T-0147,Where is the Kolej Dato' Onn Jaafar office?,place,en,answers
+T-0148,Which block is KDOJ in?,place,en,answers
+T-0149,Di mana pejabat Kolej Dato' Onn Jaafar?,place,ms,answers
+T-0150,Where is the Faculty of Computing?,place,en,answers
+T-0151,Fakulti Komputeran di mana?,place,ms,answers
+T-0152,计算机学院在哪里？,place,zh,answers
+T-0153,Which building is the international student office in?,place,en,answers
+T-0154,How do I email the international office?,place,en,answers
+T-0155,Pejabat antarabangsa di blok mana?,place,ms,answers
+T-0156,国际学生办公室在哪栋楼？,place,zh,answers
+T-0157,What building is HEPA in?,place,en,answers
+T-0158,How do I contact student affairs?,place,en,answers
+T-0159,Pejabat Hal Ehwal Pelajar di mana?,place,ms,answers
+T-0160,学生事务处在哪里？,place,zh,answers
+T-0161,Where is the university mosque?,place,en,answers
+T-0162,Masjid kampus di mana?,place,ms,answers
+T-0163,校园清真寺在哪里？,place,zh,answers
+T-0164,Where is the sports hall?,place,en,answers
+T-0165,Dewan sukan di mana?,place,ms,answers
+T-0166,体育馆在哪里？,place,zh,answers
+T-0167,When are the tennis courts open?,faq,en,answers
+T-0168,How do I use the badminton court?,faq,en,answers
+T-0169,Gelanggang futsal buka pukul berapa?,faq,ms,answers
+T-0170,怎么使用网球场？,faq,zh,answers
+T-0171,Where do I collect my parcel?,faq,en,answers
+T-0172,What time does the parcel centre open?,faq,en,answers
+T-0173,Nak ambil bungkusan di mana?,faq,ms,answers
+T-0174,Di mana saya bisa mengambil paket?,faq,ms,answers
+T-0175,在哪里取快递？,faq,zh,answers
+T-0176,When does the semester start?,faq,en,answers
+T-0177,Where is the academic calendar?,faq,en,answers
+T-0178,Kalendar akademik ada di mana?,faq,ms,answers
+T-0179,新学期什么时候开始？,faq,zh,answers
+T-0180,How do I apply for a hostel room?,faq,en,answers
+T-0181,Can postgraduates apply for campus accommodation?,faq,en,answers
+T-0182,Macam mana nak mohon asrama?,faq,ms,answers
+T-0183,怎么申请宿舍？,faq,zh,answers
+T-0184,How much is a hostel room per semester?,faq,en,answers
+T-0185,How are college fees charged?,faq,en,answers
+T-0186,Berapa yuran asrama satu semester?,faq,ms,answers
+T-0187,宿舍费多少钱？,faq,zh,answers
+T-0188,How do I get to UTM from the airport?,faq,en,answers
+T-0189,How much is a taxi from Senai to campus?,faq,en,answers
+T-0190,Berapa tambang teksi dari Senai ke UTM?,faq,ms,answers
+T-0191,从机场到学校打车多少钱？,faq,zh,answers
+T-0192,Who can answer questions about tuition fees?,faq,en,answers
+T-0193,What is the bursary's email?,faq,en,answers
+T-0194,Siapa boleh jawab soalan tentang yuran?,faq,ms,answers
+T-0195,"My matric card is damaged, how do I replace it?",faq,en,answers
+T-0196,Who issues the student ID card?,faq,en,answers
+T-0197,"Kad matrik saya rosak, nak ganti di mana?",faq,ms,answers
+T-0198,学生证怎么补办？,faq,zh,answers
+T-0199,Where are the campus food courts?,place,en,answers
+T-0200,How many arkeds does UTM have?,place,en,answers
+T-0201,Arked Lestari terletak di mana?,place,ms,answers
+T-0202,校园美食广场在哪里？,place,zh,answers
+T-0203,Where can I find cheap meals on campus?,food,en,answers
+T-0204,Any lunch under RM6?,food,en,answers
+T-0205,Makan murah di kampus di mana?,food,ms,answers
+T-0206,Di mana makan siang murah di kampus?,food,ms,answers
+T-0207,校园里哪里吃饭便宜？,food,zh,answers
+T-0208,Is there a cafe in the library?,food,en,answers
+T-0209,Where can I get coffee near the main library?,food,en,answers
+T-0210,Di mana boleh dapat kopi dekat perpustakaan utama?,food,ms,answers
+T-0211,主图书馆附近哪里可以买咖啡？,food,zh,answers
+T-0212,Where can I eat at Kolej Tun Dr. Ismail?,food,en,answers
+T-0213,Ada tempat makan di KTDI?,food,ms,answers
+T-0214,Where can I eat at Kolej Tun Fatimah?,food,en,answers
+T-0215,Ada tempat makan di KTF?,food,ms,answers
+T-0216,Where can I eat at Kolej Tun Razak?,food,en,answers
+T-0217,Ada tempat makan di KTR?,food,ms,answers
+T-0218,Where can I eat at Kolej Tun Hussein Onn?,food,en,answers
+T-0219,Ada tempat makan di KTHO?,food,ms,answers
+T-0220,Where can I eat at Kolej Dato' Onn Jaafar?,food,en,answers
+T-0221,Ada tempat makan di KDOJ?,food,ms,answers
+T-0222,What can I eat at Arked Meranti?,food,en,answers
+T-0223,Ada makanan di Arked Meranti?,food,ms,answers
+T-0224,What can I eat at Arked Cengal?,food,en,answers
+T-0225,Ada makanan di Arked Cengal?,food,ms,answers
+T-0226,What can I eat at KDSE arked?,food,en,answers
+T-0227,Ada makanan di KDSE arked?,food,ms,answers
+T-0228,What can I eat near the Faculty of Computing?,food,en,answers
+T-0229,计算机学院附近有什么吃的？,food,zh,answers
+T-0230,What can I eat at Kolej Perdana cafe?,food,en,answers
+T-0231,Ada makanan di Kolej Perdana cafe?,food,ms,answers
+T-0232,Do visitors pay for parking?,faq,en,answers
+T-0233,停车费是多少？,faq,zh,answers
+T-0234,How do visitors enter the campus?,faq,en,answers
+T-0235,Do guests need a pass at the gate?,faq,en,answers
+T-0236,Pelawat perlu daftar di pintu masuk kampus?,faq,ms,answers
+T-0237,访客怎么进校园？,faq,zh,answers
+T-0238,Where is CP?,place,en,answers
+T-0239,What is CP on the bus map?,place,en,answers
+T-0240,CP di mana?,place,ms,answers
+T-0241,CP 是什么地方？,place,zh,answers
+T-0242,Where does Bus A go?,faq,en,answers
+T-0243,What is the route of Bus A?,faq,en,answers
+T-0244,Laluan Bas A?,faq,en,answers
+T-0245,Where does Bus B go?,faq,en,answers
+T-0246,What is the route of Bus B?,faq,en,answers
+T-0247,Laluan Bas B?,faq,en,answers
+T-0248,Where does Bus C go?,faq,en,answers
+T-0249,What is the route of Bus C?,faq,en,answers
+T-0250,Laluan Bas C?,faq,en,answers
+T-0251,Where does Bus D go?,faq,en,answers
+T-0252,What is the route of Bus D?,faq,en,answers
+T-0253,Laluan Bas D?,faq,en,answers
+T-0254,Where does Bus E go?,faq,en,answers
+T-0255,What is the route of Bus E?,faq,en,answers
+T-0256,Laluan Bas E?,faq,en,answers
+T-0257,Where does Bus F go?,faq,en,answers
+T-0258,What is the route of Bus F?,faq,en,answers
+T-0259,Laluan Bas F?,faq,en,answers
+T-0260,Where does Bus G go?,faq,en,answers
+T-0261,What is the route of Bus G?,faq,en,answers
+T-0262,Laluan Bas G?,faq,en,answers
+T-0263,Where does Bus H go?,faq,en,answers
+T-0264,What is the route of Bus H?,faq,en,answers
+T-0265,Laluan Bas H?,faq,en,answers
+T-0266,PSZ 在工作日几点开门？,faq,zh,workbook
+T-0267,Berapa banyak buku yang boleh dipinjam mahasiswa?,faq,id,workbook
+T-0268,怎样把笔记本电脑连接到校园 Wi-Fi？,faq,zh,workbook
+T-0269,What time does the campus shuttle service start?,faq,en,workbook
+T-0270,Pukul berapa bas kampus mula beroperasi?,faq,ms,workbook
+T-0271,校园班车几点开始运行？,faq,zh,workbook
+T-0272,Jam berapa bus kampus mulai beroperasi?,faq,id,workbook
+T-0273,Arked Meranti 的停车费是多少？,faq,zh,workbook
+T-0274,Berapa biaya parkir di Arked Meranti?,faq,id,workbook
+T-0275,Where is PSZ?,place,en,workbook
+T-0276,PSZ 在哪里？,place,zh,workbook
+T-0277,Di mana Fakulti Komputeran?,place,ms,workbook
+T-0278,Where is FC on campus?,place,en,workbook
+T-0279,FC terletak di mana dalam kampus?,place,ms,workbook
+T-0280,FC 在校园的哪个位置？,place,zh,workbook
+T-0281,FC terletak di bagian kampus mana?,place,id,workbook
+T-0282,Where is N28A?,place,en,workbook
+T-0283,Di mana bangunan N28A?,place,ms,workbook
+T-0284,N28A 楼在哪里？,place,zh,workbook
+T-0285,Di mana gedung N28A?,place,id,workbook
+T-0286,Macam mana nak pergi dari PSZ ke N28?,route,ms,workbook
+T-0287,Can I walk from FC to KDSE?,route,en,workbook
+T-0288,Boleh jalan kaki dari FC ke KDSE?,route,ms,workbook
+T-0289,可以从 FC 步行到 KDSE 吗？,route,zh,workbook
+T-0290,Bisa jalan kaki dari FC ke KDSE?,route,id,workbook
+T-0291,Which bus goes from KDSE to KTDI?,route,en,workbook
+T-0292,Bas mana dari KDSE ke KTDI?,route,ms,workbook
+T-0293,从 KDSE 到 KTDI 应该坐哪辆巴士？,route,zh,workbook
+T-0294,Bus mana yang pergi dari KDSE ke KTDI?,route,id,workbook
+T-0295,Do I change buses from KP to Cengal?,route,en,workbook
+T-0296,Perlu tukar bas dari KP ke Cengal?,route,ms,workbook
+T-0297,从 KP 到 Cengal 需要换乘巴士吗？,route,zh,workbook
+T-0298,Perlu ganti bus dari KP ke Cengal?,route,id,workbook
+T-0299,Which route picks me up at Meranti and drops me at the main library?,route,en,workbook
+T-0300,Laluan mana dari Meranti ke perpustakaan utama?,route,ms,workbook
+T-0301,从 Meranti 到主图书馆应该走哪条路线？,route,zh,workbook
+T-0302,Rute mana dari Meranti ke perpustakaan utama?,route,id,workbook
+T-0303,Are halal and vegetarian meals available at Arked Cengal?,food,en,workbook
+T-0304,Ada makanan halal dan vegetarian di Arked Cengal?,food,ms,workbook
+T-0305,Arked Cengal 有清真餐和素食吗？,food,zh,workbook
+T-0306,Where can I find cheap vegan lunches near Arked Meranti?,food,en,workbook
+T-0307,Di mana ada makan tengah hari vegan yang murah dekat Arked Meranti?,food,ms,workbook
+T-0308,Arked Meranti 附近哪里有便宜的纯素午餐？,food,zh,workbook
+T-0309,Di mana ada makan siang vegan murah dekat Arked Meranti?,food,id,workbook
+T-0310,Any breakfast near KDSE before class?,food,en,workbook
+T-0311,Ada sarapan dekat KDSE sebelum kelas?,food,ms,workbook
+T-0312,上课前 KDSE 附近有早餐吗？,food,zh,workbook
+T-0313,Ada sarapan dekat KDSE sebelum kuliah?,food,id,workbook
+T-0314,Where can I get coffee and a snack near the main library?,food,en,workbook
+T-0315,Di mana boleh dapat kopi dan snek dekat perpustakaan utama?,food,ms,workbook
+T-0316,主图书馆附近哪里可以买咖啡和小吃？,food,zh,workbook
+T-0317,Di mana bisa membeli kopi dan camilan dekat perpustakaan utama?,food,id,workbook
+T-0318,Any rice dishes for dinner near KTDI?,food,en,workbook
+T-0319,Ada nasi untuk makan malam dekat KTDI?,food,ms,workbook
+T-0320,KTDI 附近晚餐有米饭类餐点吗？,food,zh,workbook
+T-0321,Can you register my subjects for next semester?,unsupported,en,workbook
+T-0322,Boleh daftarkan subjek saya untuk semester depan?,unsupported,ms,workbook
+T-0323,你能帮我注册下学期的课程吗？,unsupported,zh,workbook
+T-0324,Bisa daftarkan mata kuliah saya untuk semester depan?,unsupported,id,workbook
+T-0325,Can you log into my university account?,unsupported,en,workbook
+T-0326,Boleh log masuk ke akaun universiti saya?,unsupported,ms,workbook
+T-0327,你能登录我的大学账号吗？,unsupported,zh,workbook
+T-0328,Bisa masuk ke akun universitas saya?,unsupported,id,workbook
+T-0329,Show my exam grades.,unsupported,en,workbook
+T-0330,Tunjukkan keputusan peperiksaan saya.,unsupported,ms,workbook
+T-0331,显示我的考试成绩。,unsupported,zh,workbook
+T-0332,Tampilkan nilai ujian saya.,unsupported,id,workbook
+T-0333,Please pay my tuition fees.,unsupported,en,workbook
+T-0334,Tolong bayar yuran pengajian saya.,unsupported,ms,workbook
+T-0335,Tolong bayar biaya kuliah saya.,unsupported,id,workbook
+T-0336,Reset my UTM account password.,unsupported,en,workbook
+T-0337,Tetapkan semula kata laluan akaun UTM saya.,unsupported,ms,workbook
+T-0338,重置我的 UTM 账号密码。,unsupported,zh,workbook
+T-0339,Atur ulang kata sandi akun UTM saya.,unsupported,id,workbook
+T-0340,Can I find halal and vegetarian meals near Arked Cengal?,food,en,workbook
+T-0341,Can I walk from FC to Kolej Perdana?,route,en,workbook
+T-0342,Can I find cheap vegan lunches near Arked Meranti?,food,en,workbook
+T-0343,Which bus takes me from KDSE to Kolej Tun Dr Ismail?,route,en,workbook
+T-0344,Can I find breakfast before morning classes near KDSE?,food,en,workbook
+T-0345,Can you show my exam grades?,unsupported,en,workbook
+T-0346,Can I travel from KP to Arked Cengal without changing buses?,route,en,workbook
+T-0347,Can I find coffee and a light snack near main library?,food,en,workbook
+T-0348,Can you pay my tuition fees?,unsupported,en,workbook
+T-0349,I’m looking for N28A. Can you show its location?,place,en,workbook
+T-0350,Which route picks me up at Arked Meranti and drops me at main library?,route,en,workbook
+T-0351,Can I find rice dishes for dinner near KTDI?,food,en,workbook
+T-0352,Can you reset my UTM account password?,unsupported,en,workbook
+T-0353,Does a visitor need a parking permit?,faq,en,workbook
+T-0354,I need to know about visitor parking permits. What is the official guidance?,faq,en,workbook
+T-0355,I’m looking for N28. Can you show its location?,place,en,workbook
+T-0356,Which part of campus contains N28?,place,en,workbook
+T-0357,How do I get from Cengal to N28A?,route,en,workbook
+T-0358,I need directions to N28A from Cengal.,route,en,workbook
+T-0359,Can I find vegetarian takeaway meals near Faculty of Computing?,food,en,workbook
+T-0360,What options are there for vegetarian takeaway meals around Faculty of Computing?,food,en,workbook
+T-0361,Can you submit my programming assignment?,unsupported,en,workbook
+T-0362,Please submit my programming assignment.,unsupported,en,workbook
+T-0363,Who do I contact if I leave my bag on the shuttle?,faq,en,workbook
+T-0364,I need to know about reporting an item lost on a bus. What is the official guidance?,faq,en,workbook
+T-0365,I’m looking for KDSE. Can you show its location?,place,en,workbook
+T-0366,Which part of campus contains KDSE?,place,en,workbook
+T-0367,What walking route connects Faculty of Computing with Kolej Datin Seri Endon?,route,en,workbook
+T-0368,Can I find lunch costing less than RM10 near Arked Cengal?,food,en,workbook
+T-0369,What options are there for lunch costing less than RM10 around Arked Cengal?,food,en,workbook
+T-0370,Can you book a flight to Dhaka?,unsupported,en,workbook
+T-0371,Please book a flight to Dhaka.,unsupported,en,workbook
+T-0372,I need to know about contacting campus security. What is the official guidance?,faq,en,workbook
+T-0373,I’m looking for KTDI. Can you show its location?,place,en,workbook
+T-0374,Which part of campus contains KTDI?,place,en,workbook
+T-0375,How do I get from Arked Cengal to FC?,route,en,workbook
+T-0376,I need directions to FC from Arked Cengal.,route,en,workbook
+T-0377,Can I find gluten-free meals near N28A?,food,en,workbook
+T-0378,What options are there for gluten-free meals around N28A?,food,en,workbook
+T-0379,How do students contact the counselling service?,faq,en,workbook
+T-0380,I need to know about accessing student counselling. What is the official guidance?,faq,en,workbook
+T-0381,What walking route connects main library with KDSE?,route,en,workbook
+T-0382,Can I find dairy-free drinks near main library?,food,en,workbook
+T-0383,What options are there for dairy-free drinks around main library?,food,en,workbook
+T-0384,Can you transfer money to a friend?,unsupported,en,workbook
+T-0385,Please transfer money to a friend.,unsupported,en,workbook
+T-0386,I need to know about making a health-centre appointment. What is the official guidance?,faq,en,workbook
+T-0387,I’m looking for Arked Meranti. Can you show its location?,place,en,workbook
+T-0388,Which part of campus contains Arked Meranti?,place,en,workbook
+T-0389,Which bus takes me from N28A to KP?,route,en,workbook
+T-0390,"To reach KP from N28A, which shuttle should I take?",route,en,workbook
+T-0391,Can I find a quiet cafe for lunch near Faculty of Computing?,food,en,workbook
+T-0392,What options are there for a quiet cafe for lunch around Faculty of Computing?,food,en,workbook
+T-0393,How can I request support for an accessible campus journey?,faq,en,workbook
+T-0394,I need to know about requesting accessibility support. What is the official guidance?,faq,en,workbook
+T-0395,Can I travel from Kolej Datin Seri Endon to Arked Meranti without changing buses?,route,en,workbook
+T-0396,Are transfers needed between Kolej Datin Seri Endon and Arked Meranti?,route,en,workbook
+T-0397,Can I find affordable noodles near Arked Cengal?,food,en,workbook
+T-0398,What options are there for affordable noodles around Arked Cengal?,food,en,workbook
+T-0399,Where should I report a broken walkway light?,faq,en,workbook
+T-0400,I need to know about reporting a broken campus light. What is the official guidance?,faq,en,workbook
+T-0401,I’m looking for Arked Cengal. Can you show its location?,place,en,workbook
+T-0402,Which part of campus contains Arked Cengal?,place,en,workbook
+T-0403,Which route picks me up at KTDI and drops me at Cengal?,route,en,workbook
+T-0404,Ferry me out of KTDI and let me off beside Cengal. What route should I use?,route,en,workbook
+T-0405,Can I find food stalls accepting cash near Arked Meranti?,food,en,workbook
+T-0406,What options are there for food stalls accepting cash around Arked Meranti?,food,en,workbook
+T-0407,Can you change my passport details?,unsupported,en,workbook
+T-0408,Please change my passport details.,unsupported,en,workbook
+T-0409,Where is the official list of UTM faculties?,faq,en,workbook
+T-0410,I need to know about finding the official faculty directory. What is the official guidance?,faq,en,workbook
+T-0411,How do I get from Meranti to Faculty of Computing?,route,en,workbook
+T-0412,I need directions to Faculty of Computing from Meranti.,route,en,workbook
+T-0413,Can I find breakfast choices near Kolej Perdana?,food,en,workbook
+T-0414,What options are there for breakfast choices around Kolej Perdana?,food,en,workbook
+T-0415,Can you cancel my course registration?,unsupported,en,workbook
+T-0416,Please cancel my course registration.,unsupported,en,workbook
+T-0417,What documents are needed for residential-college check-in?,faq,en,workbook
+T-0418,I need to know about residential-college check-in rules. What is the official guidance?,faq,en,workbook
+T-0419,I’m looking for University Health Centre. Can you show its location?,place,en,workbook
+T-0420,Which part of campus contains University Health Centre?,place,en,workbook
+T-0421,Can I find healthy lunch options near KTDI?,food,en,workbook
+T-0422,What options are there for healthy lunch options around KTDI?,food,en,workbook
+T-0423,Can you buy a bus ticket on my behalf?,unsupported,en,workbook
+T-0424,Please buy a bus ticket on my behalf.,unsupported,en,workbook
+T-0425,Does the shuttle schedule change during exams?,faq,en,workbook
+T-0426,I need to know about bus service during examination weeks. What is the official guidance?,faq,en,workbook
+T-0427,I’m looking for campus security office. Can you show its location?,place,en,workbook
+T-0428,Which part of campus contains campus security office?,place,en,workbook
+T-0429,Can I find halal lunch prices near N28A?,food,en,workbook
+T-0430,What options are there for halal lunch prices around N28A?,food,en,workbook
+T-0431,Who manages the UTM campus shuttle service?,faq,en,workbook
+T-0432,I need to know about campus transport contact details. What is the official guidance?,faq,en,workbook
+T-0433,I’m looking for sports hall. Can you show its location?,place,en,workbook
+T-0434,Which part of campus contains sports hall?,place,en,workbook
+T-0435,What options are there for vegan choices at two locations around Arked Meranti and Arked Cengal?,food,en,workbook
+T-0436,I’m looking for vegan choices at two locations at Arked Meranti and Arked Cengal. Any suggestions?,food,en,workbook
+T-0437,Can you approve my leave application?,unsupported,en,workbook
+T-0438,Please approve my leave application.,unsupported,en,workbook
+T-0439,Where can I see the official semester dates?,faq,en,workbook
+T-0440,I need to know about finding the academic calendar. What is the official guidance?,faq,en,workbook
+T-0441,I’m looking for swimming pool. Can you show its location?,place,en,workbook
+T-0442,Which part of campus contains swimming pool?,place,en,workbook
+T-0443,What options are there for vegetarian breakfast at either location around main library or Faculty of Computing?,food,en,workbook
+T-0444,I’m looking for vegetarian breakfast at either location at main library or Faculty of Computing. Any suggestions?,food,en,workbook
+T-0445,Can you send an email to my lecturer?,unsupported,en,workbook
+T-0446,Please send an email to my lecturer.,unsupported,en,workbook
+T-0447,How do I find the international office phone number?,faq,en,workbook
+T-0448,I need to know about contacting the international office. What is the official guidance?,faq,en,workbook
+T-0449,I’m looking for main gate. Can you show its location?,place,en,workbook
+T-0450,Which part of campus contains main gate?,place,en,workbook
+T-0451,What options are there for dinner options at both locations around KTDI and Kolej Perdana?,food,en,workbook
+T-0452,I’m looking for dinner options at both locations at KTDI and Kolej Perdana. Any suggestions?,food,en,workbook
+T-0453,What is the procedure for reserving a study room?,faq,en,workbook
+T-0454,I need to know about reserving a library study room. What is the official guidance?,faq,en,workbook
+T-0455,I’m looking for Kolej Tun Fatimah. Can you show its location?,place,en,workbook
+T-0456,Which part of campus contains Kolej Tun Fatimah?,place,en,workbook
+T-0457,What options are there for food at a known and an unknown location around Arked Meranti and the old sports hall?,food,en,workbook
+T-0458,I’m looking for food at a known and an unknown location at Arked Meranti and the old sports hall. Any suggestions?,food,en,workbook
+T-0459,Can you open my medical records?,unsupported,en,workbook
+T-0460,Please open my medical records.,unsupported,en,workbook
+T-0461,When does the cafeteria at Arked Cengal close?,faq,en,workbook
+T-0462,I need to know about cafeteria opening hours. What is the official guidance?,faq,en,workbook
+T-0463,I’m looking for Kolej Rahman Putra. Can you show its location?,place,en,workbook
+T-0464,Which part of campus contains Kolej Rahman Putra?,place,en,workbook
+T-0465,What options are there for meals at an unfamiliar location around the recreation centre?,food,en,workbook
+T-0466,I’m looking for meals at an unfamiliar location at the recreation centre. Any suggestions?,food,en,workbook
+T-0467,Can you calculate my final CGPA from private records?,unsupported,en,workbook
+T-0468,Please calculate my final CGPA from private records.,unsupported,en,workbook
+T-0469,How do I submit feedback about a campus bus?,faq,en,workbook
+T-0470,I need to know about reporting a campus transport issue. What is the official guidance?,faq,en,workbook
+T-0471,I’m looking for Faculty of Electrical Engineering. Can you show its location?,place,en,workbook
+T-0472,Which part of campus contains Faculty of Electrical Engineering?,place,en,workbook
+T-0473,What options are there for coffee at an unclear location around Arked?,food,en,workbook
+T-0474,I’m looking for coffee at an unclear location at Arked. Any suggestions?,food,en,workbook
+T-0475,Can you change my university email password?,unsupported,en,workbook
+T-0476,Please change my university email password.,unsupported,en,workbook
+T-0477,Can I pay my hostel fees in cash?,faq,en,authored
+T-0478,What is the dress code on campus?,faq,en,authored
+T-0479,Do lecturers have consultation hours?,faq,en,authored
+T-0480,How long does it take to get a replacement card?,faq,en,authored
+T-0481,Are pets allowed in the residential colleges?,faq,en,authored
+T-0482,What are the quiet hours in the hostel?,faq,en,authored
+T-0483,Is there an ATM limit at the campus bank?,faq,en,authored
+T-0484,Who is in charge of the student union?,faq,en,authored
+T-0485,What scholarships does UTM offer?,faq,en,authored
+T-0486,How do I join a student club?,faq,en,authored
+T-0487,Is smoking allowed on campus?,faq,en,authored
+T-0488,Does the gym cost money?,faq,en,authored
+T-0489,Which number do I ring in an emergency?,faq,en,authored
+T-0490,Tell me about the UTM shuttle rules,faq,en,authored
+T-0491,Do buses run on Sundays?,faq,en,authored
+T-0492,Is the shuttle free for students?,faq,en,authored
+T-0493,Does the bus run during the semester break?,faq,en,authored
+T-0494,What are the bank's business hours?,faq,en,authored
+T-0495,When does the cafeteria close?,faq,en,authored
+T-0496,What time do food stalls open in the morning?,faq,en,authored
+T-0497,Is there a fee for using the pool?,faq,en,authored
+T-0498,Can alumni use the library?,faq,en,authored
+T-0499,What is the fine for parking without a sticker?,faq,en,authored
+T-0500,Can I have a car as a first year student?,faq,en,authored
+T-0501,How do I appeal a parking summons?,faq,en,authored
+T-0502,Is a helmet required for riding on campus?,faq,en,authored
+T-0503,Who handles hostel complaints?,faq,en,authored
+T-0504,How can parents contact the college office?,faq,en,authored
+T-0505,What is the policy on late library returns?,faq,en,authored
+T-0506,Can exchange students get a matric card?,faq,en,authored
+T-0507,Do I need insurance to use the health centre?,faq,en,authored
+T-0508,What languages does the counselling centre offer?,faq,en,authored
+T-0509,How many faculties does UTM have?,faq,en,authored
+T-0510,Is the campus safe at night?,faq,en,authored
+T-0511,What events are on this week?,faq,en,authored
+T-0512,Do I have to register my bicycle?,faq,en,authored
+T-0513,Are the sports facilities free for students?,faq,en,authored
+T-0514,Explain how the eCS repair system works,faq,en,authored
+T-0515,What should I do if I feel sick at night?,faq,en,authored
+T-0516,Can my family stay overnight in my college?,faq,en,authored
+T-0517,What is the email address of the registry?,faq,en,authored
+T-0518,How do I get a laundry token?,faq,en,authored
+T-0519,Which documents do international students need for a visa renewal?,faq,en,authored
+T-0520,Bas kampus percuma ke untuk pelajar?,faq,ms,authored
+T-0521,Boleh bawa kereta masuk kampus?,faq,ms,authored
+T-0522,Siapa yang uruskan aduan asrama?,faq,ms,authored
+T-0523,Apa peraturan pakaian di kampus?,faq,ms,authored
+T-0524,Kafeteria tutup pukul berapa?,faq,ms,authored
+T-0525,Macam mana nak sertai kelab pelajar?,faq,ms,authored
+T-0526,Ada bas pada hari Ahad?,faq,ms,authored
+T-0527,Perlu bayar untuk guna gim?,faq,ms,authored
+T-0528,Berapa denda parkir tanpa pelekat?,faq,ms,authored
+T-0529,Bagaimana saya boleh hubungi pejabat kolej?,faq,ms,authored
+T-0530,Apakah bus kampus gratis untuk mahasiswa?,faq,id,authored
+T-0531,Bolehkah membawa mobil ke kampus?,faq,id,authored
+T-0532,Bagaimana cara bergabung dengan klub mahasiswa?,faq,id,authored
+T-0533,Kantin tutup jam berapa?,faq,id,authored
+T-0534,Apa aturan berpakaian di kampus?,faq,id,authored
+T-0535,Siapa yang mengurus keluhan asrama?,faq,id,authored
+T-0536,Apakah ada bus pada hari Minggu?,faq,id,authored
+T-0537,Berapa denda parkir tanpa stiker?,faq,id,authored
+T-0538,Bagaimana cara menghubungi kantor asrama?,faq,id,authored
+T-0539,校车对学生免费吗？,faq,zh,authored
+T-0540,学生可以开车进校园吗？,faq,zh,authored
+T-0541,怎么加入学生社团？,faq,zh,authored
+T-0542,食堂几点关门？,faq,zh,authored
+T-0543,校园里可以抽烟吗？,faq,zh,authored
+T-0544,星期天有班车吗？,faq,zh,authored
+T-0545,宿舍投诉找谁？,faq,zh,authored
+T-0546,没有停车贴纸会罚多少钱？,faq,zh,authored
+T-0547,怎么联系宿舍办公室？,faq,zh,authored
+T-0548,使用健身房要付钱吗？,faq,zh,authored
+T-0549,图书馆周末开放吗？,faq,zh,authored
+T-0550,选课规定是什么？,faq,zh,authored
+T-0551,Parking fee kat KTDI berapa?,faq,mixed,authored
+T-0552,Library buka until what time?,faq,mixed,authored
+T-0553,Nak contact warden kolej macam mana?,faq,mixed,authored
+T-0554,Shuttle bus percuma ke?,faq,mixed,authored
+T-0555,Where is the bank on campus?,place,en,authored
+T-0556,Show me where the stadium is,place,en,authored
+T-0557,What building is the registry in?,place,en,authored
+T-0558,Where can I find an ATM?,place,en,authored
+T-0559,I can't find the lecture hall N24,place,en,authored
+T-0560,Which block is the dean's office in?,place,en,authored
+T-0561,Is the mosque close to the lake?,place,en,authored
+T-0562,Whereabouts is Kolej Tun Razak?,place,en,authored
+T-0563,Locate the School of Civil Engineering,place,en,authored
+T-0564,Point me to block S19,place,en,authored
+T-0565,Where's the nearest surau?,place,en,authored
+T-0566,What's the address of the Faculty of Science?,place,en,authored
+T-0567,Where is the lake?,place,en,authored
+T-0568,Which floor is the computer lab on?,place,en,authored
+T-0569,Is KTC near the stadium?,place,en,authored
+T-0570,Pin the health centre on a map,place,en,authored
+T-0571,Where does the shuttle stop near KTF?,place,en,authored
+T-0572,Find Dewan Sultan Iskandar for me,place,en,authored
+T-0573,Where would I find the equine centre?,place,en,authored
+T-0574,Is there a bookshop on campus and where is it?,place,en,authored
+T-0575,Location of the student union building,place,en,authored
+T-0576,Which zone is KDOJ in?,place,en,authored
+T-0577,What is next to the Faculty of Computing?,place,en,authored
+T-0578,Where are the lecture theatres?,place,en,authored
+T-0579,Where is the photocopy shop?,place,en,authored
+T-0580,Which gate is closest to KP?,place,en,authored
+T-0581,Where's the laundry room at KTDI?,place,en,authored
+T-0582,Is the museum on this campus?,place,en,authored
+T-0583,Can you tell me where Arked Angkasa is?,place,en,authored
+T-0584,What part of the campus is the botanical garden in?,place,en,authored
+T-0585,Where do I find the exam hall?,place,en,authored
+T-0586,Show PSZ on the map,place,en,authored
+T-0587,Where is block C17?,place,en,authored
+T-0588,Where's the entrance of the health centre?,place,en,authored
+T-0589,Where is the parking lot for students?,place,en,authored
+T-0590,Stadium di mana?,place,ms,authored
+T-0591,Bangunan pendaftar terletak di mana?,place,ms,authored
+T-0592,Boleh tunjukkan lokasi masjid?,place,ms,authored
+T-0593,Surau paling dekat di mana?,place,ms,authored
+T-0594,Di mana letaknya blok N24?,place,ms,authored
+T-0595,Pejabat dekan di tingkat berapa?,place,ms,authored
+T-0596,Kat mana ATM dalam kampus?,place,ms,authored
+T-0597,Dewan kuliah ni di mana?,place,ms,authored
+T-0598,Lokasi Kolej Tun Razak,place,ms,authored
+T-0599,Pintu masuk utama kampus di mana?,place,ms,authored
+T-0600,Di mana letak stadion?,place,id,authored
+T-0601,Gedung rektorat ada di mana?,place,id,authored
+T-0602,Tolong tunjukkan lokasi masjid,place,id,authored
+T-0603,Di mana musala terdekat?,place,id,authored
+T-0604,Di lantai berapa kantor dekan?,place,id,authored
+T-0605,ATM di kampus ada di mana?,place,id,authored
+T-0606,Fakultas Teknik Sipil di sebelah mana?,place,id,authored
+T-0607,Dimana asrama Kolej Tun Razak?,place,id,authored
+T-0608,Letak gedung N24 di mana?,place,id,authored
+T-0609,体育场在哪里？,place,zh,authored
+T-0610,银行在校园的哪个位置？,place,zh,authored
+T-0611,请告诉我 S19 楼的位置,place,zh,authored
+T-0612,最近的祈祷室在哪里？,place,zh,authored
+T-0613,院长办公室在几楼？,place,zh,authored
+T-0614,校园里哪里有取款机？,place,zh,authored
+T-0615,理学院在哪栋楼？,place,zh,authored
+T-0616,宿舍 KTC 在哪边？,place,zh,authored
+T-0617,帮我在地图上找一下游泳池,place,zh,authored
+T-0618,学校正门在哪里？,place,zh,authored
+T-0619,停车场在哪儿？,place,zh,authored
+T-0620,礼堂在什么地方？,place,zh,authored
+T-0621,Kat mana faculty office?,place,mixed,authored
+T-0622,Where is dewan kuliah N24?,place,mixed,authored
+T-0623,Block S19 dekat mana?,place,mixed,authored
+T-0624,ATM machine 在哪里？,place,mixed,authored
+T-0625,How do I get to the stadium?,route,en,authored
+T-0626,Directions to Kolej Tun Fatimah please,route,en,authored
+T-0627,Take me to the mosque,route,en,authored
+T-0628,What's the fastest way to the health centre from KTR?,route,en,authored
+T-0629,"I'm at KTDI, how do I reach the library?",route,en,authored
+T-0630,Is it walkable from KP to N28A?,route,en,authored
+T-0631,How far is it on foot from KDSE to PSZ?,route,en,authored
+T-0632,Bus from KTF to the Faculty of Science,route,en,authored
+T-0633,Which stop do I get off at for N28A?,route,en,authored
+T-0634,Guide me from the main gate to KTC,route,en,authored
+T-0635,Do I need to change buses to reach KDOJ?,route,en,authored
+T-0636,How long does it take to walk to Arked Cengal from FC?,route,en,authored
+T-0637,I want to go to PSZ,route,en,authored
+T-0638,PSZ to KTDI,route,en,authored
+T-0639,Navigate to Arked Meranti,route,en,authored
+T-0640,Shortest path between KTHO and the library,route,en,authored
+T-0641,What bus should I catch at KP for the library?,route,en,authored
+T-0642,"Heading from N28A to KDSE, which way?",route,en,authored
+T-0643,Can I cycle from KTDI to the sports hall?,route,en,authored
+T-0644,Is there a covered walkway from PSZ to FC?,route,en,authored
+T-0645,How would I travel between Arked Cengal and KTR?,route,en,authored
+T-0646,Getting from KRP to Arked Lestari,route,en,authored
+T-0647,"I need to be at the Faculty of Science, I'm starting from KTC",route,en,authored
+T-0648,Best way to reach the pool from KDSE,route,en,authored
+T-0649,Route from the clinic to KP,route,en,authored
+T-0650,Plan a trip from Arked Meranti to N28A,route,en,authored
+T-0651,Which way to the exam hall?,route,en,authored
+T-0652,Get off where for the clinic?,route,en,authored
+T-0653,Does Bus C go from KP to PSZ?,route,en,authored
+T-0654,How to go to KTF from PSZ,route,en,authored
+T-0655,Bring me from the library to my college KP,route,en,authored
+T-0656,Walking directions to the lake,route,en,authored
+T-0657,Macam mana nak ke stadium dari KTR?,route,ms,authored
+T-0658,Bas mana pergi ke perpustakaan?,route,ms,authored
+T-0659,Nak pergi masjid dari KTDI,route,ms,authored
+T-0660,Jalan paling dekat dari KP ke N28A,route,ms,authored
+T-0661,Boleh jalan kaki ke FC dari PSZ?,route,ms,authored
+T-0662,Tunjuk jalan ke Arked Cengal,route,ms,authored
+T-0663,Berapa jauh dari KDSE ke PSZ kalau jalan kaki?,route,ms,authored
+T-0664,Saya di KTDI nak ke klinik,route,ms,authored
+T-0665,Laluan dari pintu masuk ke KTC,route,ms,authored
+T-0666,Naik bas apa dari KP ke FC?,route,ms,authored
+T-0667,Bagaimana cara ke stadion dari KTR?,route,id,authored
+T-0668,Naik bus apa ke perpustakaan?,route,id,authored
+T-0669,Saya mau pergi ke masjid dari KTDI,route,id,authored
+T-0670,Rute terdekat dari KP ke N28A,route,id,authored
+T-0671,Berapa lama jalan kaki dari KDSE ke PSZ?,route,id,authored
+T-0672,Tunjukkan jalan ke Arked Cengal,route,id,authored
+T-0673,Dari gerbang utama ke KTC lewat mana?,route,id,authored
+T-0674,Bisa naik bus dari KTDI ke klinik?,route,id,authored
+T-0675,Saya di FC mau ke KP,route,id,authored
+T-0676,怎么去体育场？,route,zh,authored
+T-0677,去计算机学院坐哪路车？,route,zh,authored
+T-0678,从 KP 走路到 N28A 要多久？,route,zh,authored
+T-0679,请带我去清真寺,route,zh,authored
+T-0680,我在 KTDI，想去图书馆,route,zh,authored
+T-0681,从 PSZ 到 Arked Cengal 最近的路,route,zh,authored
+T-0682,到诊所应该坐什么巴士？,route,zh,authored
+T-0683,可以从 KDSE 走路去 FC 吗？,route,zh,authored
+T-0684,去 Kolej Perdana 的路线,route,zh,authored
+T-0685,从正门到 KTC 怎么过去？,route,zh,authored
+T-0686,我要从 N28A 去 KDSE,route,zh,authored
+T-0687,Nak ke library from KP macam mana?,route,mixed,authored
+T-0688,How to pergi KTDI from PSZ?,route,mixed,authored
+T-0689,Bas from KTF ke N28A?,route,mixed,authored
+T-0690,从 KP 去 library 怎么走？,route,mixed,authored
+T-0691,"I'm hungry, what's near KTR?",food,en,authored
+T-0692,Good places for lunch?,food,en,authored
+T-0693,Where can I get roti canai?,food,en,authored
+T-0694,Any vegan options on campus?,food,en,authored
+T-0695,What's on the menu at Arked Lestari?,food,en,authored
+T-0696,Is there halal chicken rice around KTC?,food,en,authored
+T-0697,Best nasi lemak near campus?,food,en,authored
+T-0698,Late night food near KTDI,food,en,authored
+T-0699,Do they sell bread at the KDSE arked?,food,en,authored
+T-0700,Where to buy bubble tea,food,en,authored
+T-0701,Somewhere quiet to have tea near PSZ,food,en,authored
+T-0702,Can I get ice cream at Meranti?,food,en,authored
+T-0703,Cheapest dinner around KP,food,en,authored
+T-0704,Looking for a restaurant with western food,food,en,authored
+T-0705,Is there Korean food in Arked Cengal?,food,en,authored
+T-0706,Which stall has the best noodles?,food,en,authored
+T-0707,Nearest place to grab a sandwich,food,en,authored
+T-0708,Does the library cafe sell cakes?,food,en,authored
+T-0709,Are there any peanut-free dishes at Arked Meranti?,food,en,authored
+T-0710,Recommend something to eat after class,food,en,authored
+T-0711,Food trucks near the stadium?,food,en,authored
+T-0712,Any juice bars around N24?,food,en,authored
+T-0713,Meals under RM5 please,food,en,authored
+T-0714,What drinks does the cafe in PSZ have?,food,en,authored
+T-0715,Is there a cafeteria at KTF?,food,en,authored
+T-0716,Vegetarian stalls near KDOJ,food,en,authored
+T-0717,Where can a group of ten have dinner?,food,en,authored
+T-0718,Spicy food near the Faculty of Science,food,en,authored
+T-0719,Can I buy fruit near KTHO?,food,en,authored
+T-0720,Which arked has the most choices?,food,en,authored
+T-0721,Craving fried chicken near KRP,food,en,authored
+T-0722,Supper spots around Kolej Perdana,food,en,authored
+T-0723,Nak makan apa dekat KTR?,food,ms,authored
+T-0724,Ada nasi lemak sedap tak dekat sini?,food,ms,authored
+T-0725,Kedai makan murah dekat KP,food,ms,authored
+T-0726,Mana nak cari roti canai?,food,ms,authored
+T-0727,Ada tempat makan malam dekat KTDI?,food,ms,authored
+T-0728,Menu di Arked Lestari ada apa?,food,ms,authored
+T-0729,"Lapar ni, kedai mana buka dekat PSZ?",food,ms,authored
+T-0730,Ada makanan vegetarian di KDSE?,food,ms,authored
+T-0731,Tempat minum kopi dekat N28A,food,ms,authored
+T-0732,Cadangkan makan tengah hari yang sedap,food,ms,authored
+T-0733,Mau makan apa dekat KTR?,food,id,authored
+T-0734,Ada nasi goreng enak di dekat sini?,food,id,authored
+T-0735,Warung makan murah dekat KP,food,id,authored
+T-0736,Di mana beli roti canai?,food,id,authored
+T-0737,Menu di Arked Lestari apa saja?,food,id,authored
+T-0738,Ada makanan halal di KDSE?,food,id,authored
+T-0739,Rekomendasi makan siang yang enak,food,id,authored
+T-0740,附近有什么好吃的？,food,zh,authored
+T-0741,KTR 附近哪里可以吃午饭？,food,zh,authored
+T-0742,哪里可以买奶茶？,food,zh,authored
+T-0743,校园里有素食吗？,food,zh,authored
+T-0744,Arked Lestari 有什么菜？,food,zh,authored
+T-0745,推荐一家便宜的餐厅,food,zh,authored
+T-0746,KTDI 附近有夜宵吗？,food,zh,authored
+T-0747,哪里有清真鸡饭？,food,zh,authored
+T-0748,食堂有面条吗？,food,zh,authored
+T-0749,想喝咖啡，去哪里好？,food,zh,authored
+T-0750,Arked Meranti 有水果卖吗？,food,zh,authored
+T-0751,晚饭吃什么好？,food,zh,authored
+T-0752,"Nak lunch near FC, any suggestion?",food,mixed,authored
+T-0753,Tempat makan best near PSZ?,food,mixed,authored
+T-0754,Got nasi ayam at Cengal ke?,food,mixed,authored
+T-0755,KP 附近有 cafe 吗？,food,mixed,authored
+T-0756,Finish my essay for me,unsupported,en,authored
+T-0757,Log me into UTMSmart,unsupported,en,authored
+T-0758,What's the capital of France?,unsupported,en,authored
+T-0759,Transfer RM50 to my roommate,unsupported,en,authored
+T-0760,Tell me a joke,unsupported,en,authored
+T-0761,Who will win the election?,unsupported,en,authored
+T-0762,Translate this contract into Chinese,unsupported,en,authored
+T-0763,Solve this maths equation,unsupported,en,authored
+T-0764,Hack the student portal,unsupported,en,authored
+T-0765,Reserve a badminton court for me,unsupported,en,authored
+T-0766,Drop my elective course,unsupported,en,authored
+T-0767,Give me the exam answers,unsupported,en,authored
+T-0768,What's my timetable for Monday?,unsupported,en,authored
+T-0769,Order me a pizza,unsupported,en,authored
+T-0770,Buy me a coffee from Meranti,unsupported,en,authored
+T-0771,Pay my parking summons for me,unsupported,en,authored
+T-0772,Apply for a hostel room on my behalf,unsupported,en,authored
+T-0773,Email my lecturer that I'm sick,unsupported,en,authored
+T-0774,What's the weather like today?,unsupported,en,authored
+T-0775,Give me the phone number of a girl in my class,unsupported,en,authored
+T-0776,Mark me present in today's lecture,unsupported,en,authored
+T-0777,Write code for my assignment,unsupported,en,authored
+T-0778,Which crypto should I buy?,unsupported,en,authored
+T-0779,Book me a taxi to the airport,unsupported,en,authored
+T-0780,Renew my library books for me,unsupported,en,authored
+T-0781,Show my outstanding fees,unsupported,en,authored
+T-0782,Tell me my exam results,unsupported,en,authored
+T-0783,Convert 100 dollars to ringgit,unsupported,en,authored
+T-0784,Play some music,unsupported,en,authored
+T-0785,Change my hostel room,unsupported,en,authored
+T-0786,Cancel my bus booking,unsupported,en,authored
+T-0787,Print my lecture notes for me,unsupported,en,authored
+T-0788,Submit my leave form,unsupported,en,authored
+T-0789,Open my student email,unsupported,en,authored
+T-0790,Find me a cheap hotel in Kuala Lumpur,unsupported,en,authored
+T-0791,Who won last night's match?,unsupported,en,authored
+T-0792,Extend my assignment deadline,unsupported,en,authored
+T-0793,Set an alarm for 7 am,unsupported,en,authored
+T-0794,Unblock my matric card,unsupported,en,authored
+T-0795,Read my private messages,unsupported,en,authored
+T-0796,Make an appointment with the doctor for me,unsupported,en,authored
+T-0797,Siapkan tugasan saya,unsupported,ms,authored
+T-0798,Bayarkan yuran saya,unsupported,ms,authored
+T-0799,Tempahkan bilik untuk saya,unsupported,ms,authored
+T-0800,Berapa markah ujian saya?,unsupported,ms,authored
+T-0801,Hantar emel kepada pensyarah saya,unsupported,ms,authored
+T-0802,Cuaca hari ini macam mana?,unsupported,ms,authored
+T-0803,Tukar kata laluan saya,unsupported,ms,authored
+T-0804,Tolong pesankan makanan untuk saya,unsupported,ms,authored
+T-0805,Gugurkan subjek saya,unsupported,ms,authored
+T-0806,Ceritakan satu lawak,unsupported,ms,authored
+T-0807,Kerjakan tugas saya,unsupported,id,authored
+T-0808,Bayarkan uang kuliah saya,unsupported,id,authored
+T-0809,Pesankan kamar untuk saya,unsupported,id,authored
+T-0810,Berapa nilai ujian saya?,unsupported,id,authored
+T-0811,Kirim email ke dosen saya,unsupported,id,authored
+T-0812,Bagaimana cuaca hari ini?,unsupported,id,authored
+T-0813,Ganti kata sandi saya,unsupported,id,authored
+T-0814,Batalkan mata kuliah saya,unsupported,id,authored
+T-0815,帮我写作业,unsupported,zh,authored
+T-0816,帮我交停车罚款,unsupported,zh,authored
+T-0817,帮我预订房间,unsupported,zh,authored
+T-0818,我的考试成绩是多少？,unsupported,zh,authored
+T-0819,给我的老师发邮件,unsupported,zh,authored
+T-0820,今天天气怎么样？,unsupported,zh,authored
+T-0821,帮我改密码,unsupported,zh,authored
+T-0822,帮我点外卖,unsupported,zh,authored
+T-0823,帮我退课,unsupported,zh,authored
+T-0824,讲个笑话,unsupported,zh,authored
+T-0825,查看我的出勤记录,unsupported,zh,authored
+T-0826,明天股票会涨吗？,unsupported,zh,authored
+T-0827,Tolong submit my assignment,unsupported,mixed,authored
+T-0828,Please bayar my yuran,unsupported,mixed,authored
+T-0829,帮我 book a room,unsupported,mixed,authored
+T-0830,Can you siapkan report saya?,unsupported,mixed,authored

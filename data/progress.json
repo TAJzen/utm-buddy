@@ -1,0 +1,286 @@
+{
+ "next": "Ask one fluent speaker per language to check the replies.",
+ "groups": [
+  {
+   "name": "Understand questions",
+   "tasks": [
+    {
+     "name": "Sort questions into 5 types",
+     "status": "done",
+     "who": "Shahtaj",
+     "why": "83 of 90 test questions right."
+    },
+    {
+     "name": "Understand 4 languages",
+     "status": "done",
+     "who": "Shahtaj",
+     "why": "English, Malay, Chinese and Indonesian."
+    },
+    {
+     "name": "Remember the last route question",
+     "status": "done",
+     "who": "Shahtaj",
+     "why": "You can answer with just a place name."
+    },
+    {
+     "name": "Understand short names and typos",
+     "status": "done",
+     "who": "Shahtaj",
+     "why": "For example CP, UTMi and libary."
+    },
+    {
+     "name": "Understand slang and notice feelings",
+     "status": "done",
+     "who": "Shahtaj",
+     "why": "Malay short forms, Manglish, Chinese and Indonesian slang."
+    },
+    {
+     "name": "Reach 0.80 on the English test",
+     "status": "done",
+     "who": "Shahtaj",
+     "why": "It scores 0.89, but on only 10 questions we had already seen."
+    },
+    {
+     "name": "Collect new questions from real students",
+     "status": "people",
+     "who": "Everyone",
+     "why": "Needed for a fair final score."
+    }
+   ]
+  },
+  {
+   "name": "Give good answers",
+   "tasks": [
+    {
+     "name": "Save answers with source links",
+     "status": "done",
+     "who": "Tarin",
+     "why": "62 answers from UTM and operator pages."
+    },
+    {
+     "name": "Reply in 4 languages",
+     "status": "done",
+     "who": "Shahtaj",
+     "why": "Every saved answer is translated."
+    },
+    {
+     "name": "Answer study and student-life questions",
+     "status": "done",
+     "who": "Tarin",
+     "why": "49 topics, such as credits, FYP, internship, exams and visa."
+    },
+    {
+     "name": "Offices, hours and who to ask",
+     "status": "done",
+     "who": "Tarin",
+     "why": "26 offices. It says so when UTM doesn't show the hours."
+    },
+    {
+     "name": "Lecturers and their projects",
+     "status": "done",
+     "who": "Tarin",
+     "why": "119 Computing staff from UTM's public pages."
+    },
+    {
+     "name": "Events, exam dates and holidays",
+     "status": "done",
+     "who": "Tarin",
+     "why": "From UTM's calendar and UTMXCITE."
+    },
+    {
+     "name": "Call offices with no opening hours",
+     "status": "people",
+     "who": "Tarin",
+     "why": "For example UTMi, Career Centre and Security."
+    },
+    {
+     "name": "Add new events every month",
+     "status": "people",
+     "who": "Tarin",
+     "why": "Old events disappear by themselves. New ones are added by hand."
+    },
+    {
+     "name": "Fluent speakers check the replies",
+     "status": "people",
+     "who": "Everyone",
+     "why": "No fluent speaker has checked them yet."
+    },
+    {
+     "name": "Replace the 7 dummy answers",
+     "status": "people",
+     "who": "Tarin",
+     "why": "Food menus, parking fees and visitor entry."
+    },
+    {
+     "name": "Check 40 translated test questions",
+     "status": "people",
+     "who": "Shahtaj",
+     "why": "The target is 90% correct meaning."
+    }
+   ]
+  },
+  {
+   "name": "Plan routes",
+   "tasks": [
+    {
+     "name": "Build the route planner",
+     "status": "done",
+     "who": "Tanzid",
+     "why": "Walking, buses and changes."
+    },
+    {
+     "name": "Add UTM's real bus routes and times",
+     "status": "done",
+     "who": "Tanzid",
+     "why": "From UTM Fleet's Facebook, in force from 12 October 2026."
+    },
+    {
+     "name": "Give directions that follow the clock",
+     "status": "done",
+     "who": "Tanzid",
+     "why": "When to be at the stop, which bus, where to get off, and breaks."
+    },
+    {
+     "name": "Join bus and walking in one trip",
+     "status": "done",
+     "who": "Tanzid",
+     "why": "Real walking paths, for example CP to the library in 5 minutes."
+    },
+    {
+     "name": "Let students teach quicker ways",
+     "status": "done",
+     "who": "Tanzid and Tarin",
+     "why": "The chat asks, students check, and approved shortcuts change the routes."
+    },
+    {
+     "name": "Check the bus times against the pictures",
+     "status": "people",
+     "who": "Tanzid",
+     "why": "They were read from pictures. Bus A and D may have more timetables."
+    },
+    {
+     "name": "Ride 12 real journeys to check them",
+     "status": "people",
+     "who": "Tanzid",
+     "why": "Your document asks for this."
+    },
+    {
+     "name": "Know holidays and semester breaks",
+     "status": "done",
+     "who": "Tanzid",
+     "why": "The chat says no buses run, and gives the next bus day."
+    }
+   ]
+  },
+  {
+   "name": "Learn from students",
+   "tasks": [
+    {
+     "name": "Save questions it can't answer",
+     "status": "done",
+     "who": "Tarin",
+     "why": "Private details are removed first."
+    },
+    {
+     "name": "Student forum",
+     "status": "done",
+     "who": "Faysal and Tarin",
+     "why": "Students ask, answer, agree or disagree."
+    },
+    {
+     "name": "Suggest what 3 students agree on",
+     "status": "done",
+     "who": "Tarin",
+     "why": "Always marked as a suggestion, not checked by UTM."
+    },
+    {
+     "name": "Two student checks, then a moderator",
+     "status": "done",
+     "who": "Tarin",
+     "why": "A disputed tip can't be approved."
+    },
+    {
+     "name": "Add real sign-in",
+     "status": "todo",
+     "who": "Faysal",
+     "why": "Only needed if it goes online."
+    }
+   ]
+  },
+  {
+   "name": "Staff documents",
+   "tasks": [
+    {
+     "name": "Upload Word and text files",
+     "status": "done",
+     "who": "Tarin",
+     "why": "Staff upload, then a moderator approves."
+    },
+    {
+     "name": "Answer from approved documents",
+     "status": "done",
+     "who": "Shahtaj",
+     "why": "It quotes the file and names it."
+    },
+    {
+     "name": "Read PDF files",
+     "status": "todo",
+     "who": "Tarin",
+     "why": "Not supported yet."
+    },
+    {
+     "name": "Team agrees to add this feature",
+     "status": "people",
+     "who": "Everyone",
+     "why": "It is not in your project document yet."
+    }
+   ]
+  },
+  {
+   "name": "Show it on screen",
+   "tasks": [
+    {
+     "name": "Build the chat screen",
+     "status": "done",
+     "who": "Faysal",
+     "why": "Chat, tips, review and progress."
+    },
+    {
+     "name": "Decide: this screen or Streamlit",
+     "status": "people",
+     "who": "Faysal",
+     "why": "Your document says Streamlit."
+    },
+    {
+     "name": "Try it with 4 to 6 students",
+     "status": "people",
+     "who": "Everyone",
+     "why": "Each student tries 5 tasks."
+    }
+   ]
+  },
+  {
+   "name": "Hand it in",
+   "tasks": [
+    {
+     "name": "Team agrees to use this version",
+     "status": "people",
+     "who": "Everyone",
+     "why": "It includes parts planned for teammates."
+    },
+    {
+     "name": "Update the project document",
+     "status": "todo",
+     "who": "Everyone",
+     "why": "It still describes the older version."
+    },
+    {
+     "name": "Put the work on GitHub",
+     "status": "done",
+     "who": "Shahtaj",
+     "why": "It is on its own branch, not in main yet."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTM Buddy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside id="sidebar">
+  <strong class="brand">UTM Buddy</strong>
+  <button id="new-chat" type="button">+ New chat</button>
+  <nav aria-label="Pages"><button data-page="forum">💬 Student forum</button></nav>
+  <h2 class="side-title">Your chats</h2>
+  <nav id="history" aria-label="Your chats"></nav>
+  <details id="team">
+    <summary>Team tools</summary>
+    <nav aria-label="Team tools">
+      <button data-page="upload">Upload documents</button>
+      <button data-page="review">Review</button>
+      <button data-page="progress">Progress</button>
+    </nav>
+    <label class="check"><input type="checkbox" id="demo" checked> Use sample answers</label>
+  </details>
+</aside>
+<div id="shade" hidden></div>
+<main>
+  <header>
+    <button id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">☰</button>
+    <strong>UTM Buddy</strong>
+    <select id="language" aria-label="Reply language">
+      <option value="auto">Any language</option>
+      <option value="en">English</option>
+      <option value="ms">Bahasa Melayu</option>
+      <option value="zh">中文</option>
+      <option value="id">Bahasa Indonesia</option>
+    </select>
+  </header>
+  <section id="chat">
+    <div id="scroll">
+      <div id="welcome">
+        <h1>What do you need at UTM?</h1>
+        <div id="starters"></div>
+        <div id="help-others"></div>
+      </div>
+      <div id="messages" role="log" aria-live="polite"></div>
+    </div>
+    <form id="ask">
+      <input id="question" maxlength="500" autocomplete="off" aria-label="Your question" placeholder="Ask UTM Buddy">
+      <button aria-label="Send">↑</button>
+    </form>
+  </section>
+  <section id="forum" class="page" hidden>
+    <h2>Student forum</h2>
+    <p class="lead">Help each other. When 3 students agree on an answer, the chat starts to suggest it.</p>
+    <label>You are <select id="student"></select></label>
+    <p class="notice" id="forum-notice" role="status"></p>
+    <form id="forum-ask" class="card">
+      <label>Ask other students <input id="forum-question" minlength="5" maxlength="300" required placeholder="For example: Where can I fix my laptop?"></label>
+      <div class="actions"><button class="primary">Post question</button></div>
+    </form>
+    <h3>Questions from students</h3>
+    <div id="open-questions"></div>
+    <h3>Quicker ways to check</h3>
+    <div id="tips-to-check"></div>
+  </section>
+  <section id="upload" class="page" hidden>
+    <h2>Upload documents</h2>
+    <p class="lead">For UTM staff. After a moderator approves a file, the chat can answer from it. Don't upload private files.</p>
+    <p class="notice" id="upload-notice" role="status"></p>
+    <form id="upload-form" class="card">
+      <label>Title <input id="doc-title" maxlength="120" required placeholder="For example: Library rules 2027"></label>
+      <label>File: Word (.docx) or text (.txt), up to 3 MB <input id="doc-file" type="file" accept=".docx,.txt,.md" required></label>
+      <div class="actions"><button class="primary">Upload</button></div>
+    </form>
+    <h3>Your documents</h3>
+    <div id="documents"></div>
+  </section>
+  <section id="review" class="page" hidden>
+    <h2>Review</h2>
+    <p class="lead">You are the demo moderator. Two other students must agree before you can approve something.</p>
+    <p class="notice" id="review-notice" role="status"></p>
+    <h3>Documents to check</h3>
+    <div id="documents-waiting"></div>
+    <h3>Forum answers</h3>
+    <div id="forum-waiting"></div>
+    <h3>Quicker ways and tips</h3>
+    <div id="waiting"></div>
+    <h3>Approved</h3>
+    <div id="approved"></div>
+    <h3>Unanswered questions</h3>
+    <div id="unanswered"></div>
+  </section>
+  <section id="progress" class="page" hidden>
+    <h2>Progress</h2>
+    <p id="summary" class="lead"></p>
+    <progress id="bar"></progress>
+    <p id="next"></p>
+    <div id="groups"></div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

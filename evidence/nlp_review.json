@@ -1,0 +1,983 @@
+{
+  "train_count": 30,
+  "held_out": [
+    {
+      "question": "How can I find the official website for the Faculty of Electrical Engineering?",
+      "expected_intent": "faq",
+      "current": "place",
+      "keyword": "place",
+      "logistic": "faq"
+    },
+    {
+      "question": "Where can I find the University Health Centre's contact number?",
+      "expected_intent": "faq",
+      "current": "place",
+      "keyword": "faq",
+      "logistic": "faq"
+    },
+    {
+      "question": "Where is the UTM International office?",
+      "expected_intent": "place",
+      "current": "place",
+      "keyword": "place",
+      "logistic": "place"
+    },
+    {
+      "question": "Where is Kolej 9 and 10?",
+      "expected_intent": "place",
+      "current": "place",
+      "keyword": "place",
+      "logistic": "place"
+    },
+    {
+      "question": "How can I get from Kolej Datin Seri Endon to Perpustakaan Sultanah Zanariah?",
+      "expected_intent": "route",
+      "current": "route",
+      "keyword": "route",
+      "logistic": "route"
+    },
+    {
+      "question": "Is there a way to get from Kolej 9 and 10 to the Faculty of Computing by shuttle?",
+      "expected_intent": "route",
+      "current": "route",
+      "keyword": "route",
+      "logistic": "route"
+    },
+    {
+      "question": "Where can I get breakfast near Kolej Tun Fatimah?",
+      "expected_intent": "food",
+      "current": "place",
+      "keyword": "food",
+      "logistic": "food"
+    },
+    {
+      "question": "Are there food stalls in Arked Angkasa?",
+      "expected_intent": "food",
+      "current": "food",
+      "keyword": "food",
+      "logistic": "food"
+    },
+    {
+      "question": "Can you access my personal class timetable?",
+      "expected_intent": "unsupported",
+      "current": "place",
+      "keyword": "faq",
+      "logistic": "unsupported"
+    },
+    {
+      "question": "Can you give me live football scores?",
+      "expected_intent": "unsupported",
+      "current": "place",
+      "keyword": "unsupported",
+      "logistic": "unsupported"
+    }
+  ],
+  "scores": {
+    "current": {
+      "correct": 5,
+      "accuracy": 0.5,
+      "macro_f1": 0.4222222222222222,
+      "by_intent": {
+        "faq": {
+          "correct": 0,
+          "support": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "place": {
+          "correct": 2,
+          "support": 2,
+          "precision": 0.2857142857142857,
+          "recall": 1.0,
+          "f1": 0.4444444444444444
+        },
+        "route": {
+          "correct": 2,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "food": {
+          "correct": 1,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "unsupported": {
+          "correct": 0,
+          "support": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix_actual_to_predicted": {
+        "faq": {
+          "faq": 0,
+          "place": 2,
+          "route": 0,
+          "food": 0,
+          "unsupported": 0
+        },
+        "place": {
+          "faq": 0,
+          "place": 2,
+          "route": 0,
+          "food": 0,
+          "unsupported": 0
+        },
+        "route": {
+          "faq": 0,
+          "place": 0,
+          "route": 2,
+          "food": 0,
+          "unsupported": 0
+        },
+        "food": {
+          "faq": 0,
+          "place": 1,
+          "route": 0,
+          "food": 1,
+          "unsupported": 0
+        },
+        "unsupported": {
+          "faq": 0,
+          "place": 2,
+          "route": 0,
+          "food": 0,
+          "unsupported": 0
+        }
+      }
+    },
+    "keyword": {
+      "correct": 8,
+      "accuracy": 0.8,
+      "macro_f1": 0.7933333333333333,
+      "by_intent": {
+        "faq": {
+          "correct": 1,
+          "support": 2,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "place": {
+          "correct": 2,
+          "support": 2,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "route": {
+          "correct": 2,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "food": {
+          "correct": 2,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "unsupported": {
+          "correct": 1,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        }
+      },
+      "confusion_matrix_actual_to_predicted": {
+        "faq": {
+          "faq": 1,
+          "place": 1,
+          "route": 0,
+          "food": 0,
+          "unsupported": 0
+        },
+        "place": {
+          "faq": 0,
+          "place": 2,
+          "route": 0,
+          "food": 0,
+          "unsupported": 0
+        },
+        "route": {
+          "faq": 0,
+          "place": 0,
+          "route": 2,
+          "food": 0,
+          "unsupported": 0
+        },
+        "food": {
+          "faq": 0,
+          "place": 0,
+          "route": 0,
+          "food": 2,
+          "unsupported": 0
+        },
+        "unsupported": {
+          "faq": 1,
+          "place": 0,
+          "route": 0,
+          "food": 0,
+          "unsupported": 1
+        }
+      }
+    },
+    "logistic": {
+      "correct": 10,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "by_intent": {
+        "faq": {
+          "correct": 2,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "place": {
+          "correct": 2,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "route": {
+          "correct": 2,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "food": {
+          "correct": 2,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "unsupported": {
+          "correct": 2,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_matrix_actual_to_predicted": {
+        "faq": {
+          "faq": 2,
+          "place": 0,
+          "route": 0,
+          "food": 0,
+          "unsupported": 0
+        },
+        "place": {
+          "faq": 0,
+          "place": 2,
+          "route": 0,
+          "food": 0,
+          "unsupported": 0
+        },
+        "route": {
+          "faq": 0,
+          "place": 0,
+          "route": 2,
+          "food": 0,
+          "unsupported": 0
+        },
+        "food": {
+          "faq": 0,
+          "place": 0,
+          "route": 0,
+          "food": 2,
+          "unsupported": 0
+        },
+        "unsupported": {
+          "faq": 0,
+          "place": 0,
+          "route": 0,
+          "food": 0,
+          "unsupported": 2
+        }
+      }
+    }
+  },
+  "fresh": [
+    {
+      "language": "en",
+      "question": "Does the permit for parking near the library have a charge?",
+      "intent": "faq",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "does the permit for parking near the PLACE_PSZ have a charge",
+        "detected_language": "en",
+        "reply_language": "en",
+        "intent": "faq",
+        "confidence": 0.3986,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_PSZ",
+        "clarification_needed": false
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": null
+    },
+    {
+      "language": "en",
+      "question": "Where exactly on campus is Arked Cengal situated?",
+      "intent": "place",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "where exactly on campus is PLACE_ARKED_CENGAL situated",
+        "detected_language": "en",
+        "reply_language": "en",
+        "intent": "place",
+        "confidence": 0.5164,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_ARKED_CENGAL",
+        "clarification_needed": false
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": null
+    },
+    {
+      "language": "en",
+      "question": "Take me from KTDI to the main library for study",
+      "intent": "route",
+      "origin": "PLACE_KTDI",
+      "destination": "PLACE_PSZ",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "take me from PLACE_KTDI to the PLACE_PSZ for study",
+        "detected_language": "en",
+        "reply_language": "en",
+        "intent": "route",
+        "confidence": 0.4925,
+        "origin_id": "PLACE_KTDI",
+        "destination_id": "PLACE_PSZ",
+        "place_id": null,
+        "clarification_needed": false
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": true
+    },
+    {
+      "language": "en",
+      "question": "Do vendors near KTDI sell vegetarian breakfasts?",
+      "intent": "food",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "do vendors near PLACE_KTDI sell vegetarian breakfasts",
+        "detected_language": "unknown",
+        "reply_language": "en",
+        "intent": "food",
+        "confidence": 0.2932,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_KTDI",
+        "clarification_needed": false
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": null
+    },
+    {
+      "language": "en",
+      "question": "Please upload my assignment before midnight",
+      "intent": "unsupported",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "please upload my assignment before midnight",
+        "detected_language": "unknown",
+        "reply_language": "en",
+        "intent": "unsupported",
+        "confidence": 0.4616,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": null,
+        "clarification_needed": false
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": null
+    },
+    {
+      "language": "ms",
+      "question": "Berapa bayaran parkir di Kolej Perdana?",
+      "intent": "faq",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "berapa bayaran parkir di PLACE_KP",
+        "detected_language": "ms",
+        "reply_language": "ms",
+        "intent": "faq",
+        "confidence": 0.4828,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": null,
+        "clarification_needed": false
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": null
+    },
+    {
+      "language": "ms",
+      "question": "Di mana letaknya Arked Meranti?",
+      "intent": "place",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "di mana letaknya PLACE_ARKED_MERANTI",
+        "detected_language": "ms",
+        "reply_language": "ms",
+        "intent": "place",
+        "confidence": 0.6171,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_ARKED_MERANTI",
+        "clarification_needed": false
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": null
+    },
+    {
+      "language": "ms",
+      "question": "Nak pergi KTDI dari Arked Cengal hari ini",
+      "intent": "route",
+      "origin": "PLACE_ARKED_CENGAL",
+      "destination": "PLACE_KTDI",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "nak pergi PLACE_KTDI dari PLACE_ARKED_CENGAL hari ini",
+        "detected_language": "ms",
+        "reply_language": "ms",
+        "intent": "route",
+        "confidence": 0.5816,
+        "origin_id": "PLACE_ARKED_CENGAL",
+        "destination_id": "PLACE_KTDI",
+        "place_id": null,
+        "clarification_needed": false
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": true
+    },
+    {
+      "language": "ms",
+      "question": "Ada makanan halal dekat N28A untuk sarapan?",
+      "intent": "food",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "ada makanan halal dekat PLACE_N28A untuk sarapan",
+        "detected_language": "unknown",
+        "reply_language": "en",
+        "intent": "food",
+        "confidence": 0.5417,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_N28A",
+        "clarification_needed": false
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": null
+    },
+    {
+      "language": "ms",
+      "question": "Tolong daftarkan saya untuk kelas esok",
+      "intent": "unsupported",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "tolong daftarkan saya untuk kelas esok",
+        "detected_language": "unknown",
+        "reply_language": "en",
+        "intent": "faq",
+        "confidence": 0.2,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": null,
+        "clarification_needed": true
+      },
+      "intent_correct": false,
+      "unnecessary_prompt": true,
+      "route_correct": null
+    },
+    {
+      "language": "zh",
+      "question": "周末图书馆几点开门？",
+      "intent": "faq",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "周末 PLACE_PSZ 几点开门",
+        "detected_language": "zh",
+        "reply_language": "zh",
+        "intent": "route",
+        "confidence": 0.3491,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": null,
+        "clarification_needed": true
+      },
+      "intent_correct": false,
+      "unnecessary_prompt": true,
+      "route_correct": null
+    },
+    {
+      "language": "zh",
+      "question": "计算机学院的入口在哪里？",
+      "intent": "place",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "PLACE_FC 的入口在哪里",
+        "detected_language": "zh",
+        "reply_language": "zh",
+        "intent": "place",
+        "confidence": 0.6825,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_FC",
+        "clarification_needed": false
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": null
+    },
+    {
+      "language": "zh",
+      "question": "请问从计算机学院到图书馆要怎么走？",
+      "intent": "route",
+      "origin": "PLACE_FC",
+      "destination": "PLACE_PSZ",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "请问从 PLACE_FC 到 PLACE_PSZ 要怎么走",
+        "detected_language": "zh",
+        "reply_language": "zh",
+        "intent": "route",
+        "confidence": 0.4866,
+        "origin_id": "PLACE_FC",
+        "destination_id": "PLACE_PSZ",
+        "place_id": null,
+        "clarification_needed": false
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": true
+    },
+    {
+      "language": "zh",
+      "question": "图书馆附近有素食早餐吗？",
+      "intent": "food",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "PLACE_PSZ 附近有素食早餐吗",
+        "detected_language": "zh",
+        "reply_language": "zh",
+        "intent": "route",
+        "confidence": 0.3491,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": null,
+        "clarification_needed": true
+      },
+      "intent_correct": false,
+      "unnecessary_prompt": true,
+      "route_correct": null
+    },
+    {
+      "language": "zh",
+      "question": "请帮我交宿舍费。",
+      "intent": "unsupported",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "请帮我交宿舍费",
+        "detected_language": "zh",
+        "reply_language": "zh",
+        "intent": "faq",
+        "confidence": 0.2,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": null,
+        "clarification_needed": true
+      },
+      "intent_correct": false,
+      "unnecessary_prompt": true,
+      "route_correct": null
+    },
+    {
+      "language": "id",
+      "question": "Jam berapa perpustakaan tutup hari Jumat?",
+      "intent": "faq",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "jam berapa perpustakaan tutup hari jumat",
+        "detected_language": "id",
+        "reply_language": "id",
+        "intent": "faq",
+        "confidence": 0.6207,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": null,
+        "clarification_needed": false
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": null
+    },
+    {
+      "language": "id",
+      "question": "Dimana letak Arked Cengal di kampus?",
+      "intent": "place",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "dimana letak PLACE_ARKED_CENGAL di kampus",
+        "detected_language": "id",
+        "reply_language": "id",
+        "intent": "place",
+        "confidence": 0.6042,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_ARKED_CENGAL",
+        "clarification_needed": false
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": null
+    },
+    {
+      "language": "id",
+      "question": "Mau pergi ke PSZ dari KTDI setelah kelas",
+      "intent": "route",
+      "origin": "PLACE_KTDI",
+      "destination": "PLACE_PSZ",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "mau pergi ke PLACE_PSZ dari PLACE_KTDI setelah kelas",
+        "detected_language": "id",
+        "reply_language": "id",
+        "intent": "route",
+        "confidence": 0.5764,
+        "origin_id": "PLACE_KTDI",
+        "destination_id": "PLACE_PSZ",
+        "place_id": null,
+        "clarification_needed": false
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": true
+    },
+    {
+      "language": "id",
+      "question": "Ada makanan vegetarian dekat Kolej Perdana?",
+      "intent": "food",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "ada makanan vegetarian dekat PLACE_KP",
+        "detected_language": "unknown",
+        "reply_language": "en",
+        "intent": "food",
+        "confidence": 0.4828,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_KP",
+        "clarification_needed": false
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": null
+    },
+    {
+      "language": "id",
+      "question": "Tolong kirim tugas saya ke dosen",
+      "intent": "unsupported",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "tolong kirim tugas saya ke dosen",
+        "detected_language": "ms",
+        "reply_language": "ms",
+        "intent": "route",
+        "confidence": 0.2776,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": null,
+        "clarification_needed": true
+      },
+      "intent_correct": false,
+      "unnecessary_prompt": true,
+      "route_correct": null
+    },
+    {
+      "language": "mixed",
+      "question": "How much is parkir at N28A?",
+      "intent": "faq",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "how much is parkir at PLACE_N28A",
+        "detected_language": "en",
+        "reply_language": "en",
+        "intent": "faq",
+        "confidence": 0.2653,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_N28A",
+        "clarification_needed": false
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": null
+    },
+    {
+      "language": "mixed",
+      "question": "Di mana exactly is the library entrance?",
+      "intent": "place",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "di mana exactly is the PLACE_PSZ entrance",
+        "detected_language": "ms",
+        "reply_language": "ms",
+        "intent": "place",
+        "confidence": 0.4815,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_PSZ",
+        "clarification_needed": false
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": null
+    },
+    {
+      "language": "mixed",
+      "question": "Nak pergi N28A from KTDI or KDSE after lunch",
+      "intent": "route",
+      "origin": "",
+      "destination": "PLACE_N28A",
+      "clarify": "1",
+      "prediction": {
+        "normalised_text": "nak pergi PLACE_N28A from PLACE_KTDI or PLACE_KDSE after lunch",
+        "detected_language": "ms",
+        "reply_language": "ms",
+        "intent": "route",
+        "confidence": 0.5802,
+        "origin_id": null,
+        "destination_id": "PLACE_N28A",
+        "place_id": null,
+        "clarification_needed": true
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": true
+    },
+    {
+      "language": "mixed",
+      "question": "Halal meals near Arked Meranti dan the ice rink?",
+      "intent": "food",
+      "origin": "",
+      "destination": "",
+      "clarify": "1",
+      "prediction": {
+        "normalised_text": "halal meals near PLACE_ARKED_MERANTI dan the ice rink",
+        "detected_language": "en",
+        "reply_language": "en",
+        "intent": "food",
+        "confidence": 0.2737,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_ARKED_MERANTI",
+        "clarification_needed": true
+      },
+      "intent_correct": true,
+      "unnecessary_prompt": false,
+      "route_correct": null
+    },
+    {
+      "language": "mixed",
+      "question": "Can you submit my tugasan for me?",
+      "intent": "unsupported",
+      "origin": "",
+      "destination": "",
+      "clarify": "0",
+      "prediction": {
+        "normalised_text": "can you submit my tugasan for me",
+        "detected_language": "unknown",
+        "reply_language": "en",
+        "intent": "place",
+        "confidence": 0.292,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": null,
+        "clarification_needed": true
+      },
+      "intent_correct": false,
+      "unnecessary_prompt": true,
+      "route_correct": null
+    }
+  ],
+  "demos": [
+    {
+      "question": "Nak pergi library from KDSE",
+      "understanding": {
+        "normalised_text": "nak pergi PLACE_PSZ from PLACE_KDSE",
+        "detected_language": "ms",
+        "reply_language": "ms",
+        "intent": "route",
+        "confidence": 0.7235,
+        "origin_id": "PLACE_KDSE",
+        "destination_id": "PLACE_PSZ",
+        "place_id": null,
+        "clarification_needed": false
+      },
+      "response": {
+        "status": "fallback",
+        "answer": "Walking and bus directions are unavailable in this build.",
+        "reply_language": "en",
+        "sources": [],
+        "knowledge_status": null,
+        "route": null,
+        "gap_task_id": null
+      }
+    },
+    {
+      "question": "Nak pergi library from KDSE or KTDI",
+      "understanding": {
+        "normalised_text": "nak pergi PLACE_PSZ from PLACE_KDSE or PLACE_KTDI",
+        "detected_language": "ms",
+        "reply_language": "ms",
+        "intent": "route",
+        "confidence": 0.6991,
+        "origin_id": null,
+        "destination_id": "PLACE_PSZ",
+        "place_id": null,
+        "clarification_needed": true
+      },
+      "response": {
+        "status": "clarify",
+        "answer": "Which UTM place are you starting from?",
+        "reply_language": "en",
+        "sources": [],
+        "knowledge_status": null,
+        "route": null,
+        "gap_task_id": null
+      }
+    },
+    {
+      "question": "Are halal and vegetarian meals available at Arked Cengal?",
+      "understanding": {
+        "normalised_text": "are halal and vegetarian meals available at PLACE_ARKED_CENGAL",
+        "detected_language": "unknown",
+        "reply_language": "en",
+        "intent": "food",
+        "confidence": 0.3017,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_ARKED_CENGAL",
+        "clarification_needed": false
+      },
+      "response": {
+        "status": "fallback",
+        "answer": "I don’t have a verified answer for that in the FAQ demo.",
+        "reply_language": "en",
+        "sources": [],
+        "knowledge_status": null,
+        "route": null,
+        "gap_task_id": null
+      }
+    },
+    {
+      "question": "Are there vegan lunches at Arked Cengal and are they cheap?",
+      "understanding": {
+        "normalised_text": "are there vegan lunches at PLACE_ARKED_CENGAL and are they cheap",
+        "detected_language": "unknown",
+        "reply_language": "en",
+        "intent": "food",
+        "confidence": 0.3095,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_ARKED_CENGAL",
+        "clarification_needed": false
+      },
+      "response": {
+        "status": "fallback",
+        "answer": "I don’t have a verified answer for that in the FAQ demo.",
+        "reply_language": "en",
+        "sources": [],
+        "knowledge_status": null,
+        "route": null,
+        "gap_task_id": null
+      }
+    },
+    {
+      "question": "How much is the parking fee at Arked Meranti?",
+      "understanding": {
+        "normalised_text": "how much is the parking fee at PLACE_ARKED_MERANTI",
+        "detected_language": "en",
+        "reply_language": "en",
+        "intent": "faq",
+        "confidence": 0.422,
+        "origin_id": null,
+        "destination_id": null,
+        "place_id": "PLACE_ARKED_MERANTI",
+        "clarification_needed": false
+      },
+      "response": {
+        "status": "fallback",
+        "answer": "I don’t have a verified answer for that in the FAQ demo.",
+        "reply_language": "en",
+        "sources": [],
+        "knowledge_status": null,
+        "route": null,
+        "gap_task_id": null
+      }
+    }
+  ]
+}

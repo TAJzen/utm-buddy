@@ -1,0 +1,41 @@
+id,expected_intent,question
+F01,faq,Can students borrow a laptop from the main library?
+F02,faq,What time is the last shuttle on a Friday?
+F03,faq,Does PSZ open on public holidays?
+F04,faq,Is there a visitor Wi-Fi network?
+F05,faq,Do I need a student card to enter the library?
+F06,faq,Is parking free for campus visitors?
+F07,faq,Can I bring drinks into PSZ?
+F08,faq,Who do I call if I leave my bag at the Faculty of Computing?
+P01,place,I'm looking for the campus health centre.
+P02,place,Which building houses the Faculty of Computing?
+P03,place,Where on campus is the student affairs office?
+P04,place,Show me the location of Kolej Perdana.
+P05,place,Where exactly is the entrance to PSZ?
+P06,place,Which side of campus is KTDI on?
+P07,place,Could you point out N28A on the map?
+P08,place,Where is the nearest campus bus stop?
+R01,route,Can I walk between KDSE and the main library?
+R02,route,Take me to Arked Cengal from the Faculty of Computing.
+R03,route,Which shuttle should I board at Kolej Perdana to reach PSZ?
+R04,route,I need directions to the campus mosque.
+R05,route,Can I get from N28A to KTDI without changing buses?
+R06,route,Library to Arked Meranti by foot please.
+R07,route,Where do I switch buses between KDSE and N28A?
+R08,route,What's the quickest way to get to the sports hall from the main gate?
+E01,food,Any vegetarian meals at Arked Meranti?
+E02,food,Is there somewhere to grab breakfast around KDSE?
+E03,food,Where can I buy coffee by the library?
+E04,food,I'm after a cheap bite close to the Faculty of Computing.
+E05,food,Are there rice stalls in Arked Cengal?
+E06,food,Suggest a place for dinner near KTDI.
+E07,food,What is good to eat around N28A?
+E08,food,Can I get a snack anywhere near the sports hall?
+U01,unsupported,Register me for next semester's classes.
+U02,unsupported,Write my lab report about shuttle scheduling.
+U03,unsupported,Can you reserve me a study room at PSZ?
+U04,unsupported,What will the stock market do tomorrow?
+U05,unsupported,Order and pay for a meal from Arked Cengal.
+U06,unsupported,Show me my attendance for this week.
+U07,unsupported,Can you calculate the square root of 81?
+U08,unsupported,Where can I find cheap flights to Tokyo?

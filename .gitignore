@@ -1,0 +1,4 @@
+__pycache__/
+.venv*/
+# Local database with student questions
+var/

@@ -1,0 +1,47 @@
+test_ambiguous_origin_retains_destination_and_blocks_handoff (test_demo.TestDemo.test_ambiguous_origin_retains_destination_and_blocks_handoff) ... ok
+test_complete_route_exposes_endpoints_without_claiming_a_planner_call (test_demo.TestDemo.test_complete_route_exposes_endpoints_without_claiming_a_planner_call) ... ok
+test_food_and_unsupported_use_real_fallbacks (test_demo.TestDemo.test_food_and_unsupported_use_real_fallbacks) ... ok
+test_invalid_input_and_language_limit (test_faq.TestFaq.test_invalid_input_and_language_limit) ... ok
+test_missing_live_information_and_unsupported_question_fall_back (test_faq.TestFaq.test_missing_live_information_and_unsupported_question_fall_back) ... ok
+test_official_faq_has_a_source (test_faq.TestFaq.test_official_faq_has_a_source) ... ok
+test_pending_and_disputed_records_are_excluded (test_faq.TestFaq.test_pending_and_disputed_records_are_excluded) ... ok
+test_checks_bus_code_and_time (test_reply_translation.TestReplyTranslation.test_checks_bus_code_and_time) ... ok
+test_english_bypasses_the_model (test_reply_translation.TestReplyTranslation.test_english_bypasses_the_model) ... ok
+test_model_failure_keeps_original_language_and_text (test_reply_translation.TestReplyTranslation.test_model_failure_keeps_original_language_and_text) ... ok
+test_preserves_requested_campus_name (test_reply_translation.TestReplyTranslation.test_preserves_requested_campus_name) ... ok
+test_service_keeps_sources_and_route_metadata (test_reply_translation.TestReplyTranslation.test_service_keeps_sources_and_route_metadata) ... ok
+test_translation_can_pass_surface_checks (test_reply_translation.TestReplyTranslation.test_translation_can_pass_surface_checks) ... ok
+test_food_comparison_asks_for_the_unknown_place (test_service.TestService.test_food_comparison_asks_for_the_unknown_place) ... ok
+test_mandarin_route_is_understood_and_reply_language_is_english (test_service.TestService.test_mandarin_route_is_understood_and_reply_language_is_english) ... ok
+test_route_with_alternative_origins_asks_only_for_the_start (test_service.TestService.test_route_with_alternative_origins_asks_only_for_the_start) ... ok
+test_route_with_two_places_reports_unavailable_directions (test_service.TestService.test_route_with_two_places_reports_unavailable_directions) ... ok
+test_route_with_unknown_destination_asks_for_clarification (test_service.TestService.test_route_with_unknown_destination_asks_for_clarification) ... ok
+test_source_backed_faq_uses_the_shared_response_contract (test_service.TestService.test_source_backed_faq_uses_the_shared_response_contract) ... ok
+test_unverified_food_comparison_returns_a_fallback (test_service.TestService.test_unverified_food_comparison_returns_a_fallback) ... ok
+test_unverified_meal_price_returns_a_fallback (test_service.TestService.test_unverified_meal_price_returns_a_fallback) ... ok
+test_bridge_keeps_latin_words_and_place_ids_intact (test_understanding.TestUnderstanding.test_bridge_keeps_latin_words_and_place_ids_intact) ... ok
+test_clear_routes_do_not_need_confirmation (test_understanding.TestUnderstanding.test_clear_routes_do_not_need_confirmation) ... ok
+test_destination_first_mixed_routes (test_understanding.TestUnderstanding.test_destination_first_mixed_routes) ... ok
+test_english_faq (test_understanding.TestUnderstanding.test_english_faq) ... ok
+test_ferry_and_let_off_assign_endpoints (test_understanding.TestUnderstanding.test_ferry_and_let_off_assign_endpoints) ... ok
+test_food_comparison_does_not_ask_the_student_to_choose_a_place (test_understanding.TestUnderstanding.test_food_comparison_does_not_ask_the_student_to_choose_a_place) ... ok
+test_food_comparison_with_unknown_place_keeps_known_place (test_understanding.TestUnderstanding.test_food_comparison_with_unknown_place_keeps_known_place) ... ok
+test_incomplete_or_ambiguous_route_does_not_guess (test_understanding.TestUnderstanding.test_incomplete_or_ambiguous_route_does_not_guess) ... ok
+test_indonesian_route (test_understanding.TestUnderstanding.test_indonesian_route) ... ok
+test_known_canonical_ids_survive_normalisation (test_understanding.TestUnderstanding.test_known_canonical_ids_survive_normalisation) ... ok
+test_malay_place (test_understanding.TestUnderstanding.test_malay_place) ... ok
+test_mandarin_route (test_understanding.TestUnderstanding.test_mandarin_route) ... ok
+test_manual_language_override_and_bus_preservation (test_understanding.TestUnderstanding.test_manual_language_override_and_bus_preservation) ... ok
+test_mixed_language_input (test_understanding.TestUnderstanding.test_mixed_language_input) ... ok
+test_parking_charges_are_general_faq (test_understanding.TestUnderstanding.test_parking_charges_are_general_faq) ... ok
+test_pickup_and_dropoff_phrasing (test_understanding.TestUnderstanding.test_pickup_and_dropoff_phrasing) ... ok
+test_reply_language_does_not_change_question_parsing (test_understanding.TestUnderstanding.test_reply_language_does_not_change_question_parsing) ... ok
+test_single_place_dietary_options_and_prices_are_food_questions (test_understanding.TestUnderstanding.test_single_place_dietary_options_and_prices_are_food_questions) ... ok
+test_unclear_and_ambiguous_input (test_understanding.TestUnderstanding.test_unclear_and_ambiguous_input) ... ok
+test_unknown_location (test_understanding.TestUnderstanding.test_unknown_location) ... ok
+test_unsupported_input (test_understanding.TestUnderstanding.test_unsupported_input) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.022s
+
+OK
