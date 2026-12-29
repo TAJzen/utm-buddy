@@ -9,7 +9,7 @@ import re
 import sqlite3
 
 from src import campus
-from src.spelling import correct
+from src.slang import tidy
 from src.store import CONFIRMATIONS_NEEDED, RuleError, _new_id, _now, _similar, redact
 from src.understanding import _EN_WORDS, _ID_WORDS, _MS_ID_WORDS, _MS_WORDS, understand
 
@@ -67,9 +67,11 @@ def ask_students(store, text):
     text = str(text).strip()
     if not 5 <= len(text) <= 300:
         raise RuleError("Write a question of 5 to 300 characters.")
+    # Other students see the question in full words, without swearing.
+    text = tidy(text) or text
     if campus.is_sensitive(text):
         raise RuleError("This needs trained staff, not other students. Ask it in the chat to see who can help.")
-    return store.save_gap(text, understand(correct(text)))
+    return store.save_gap(text, understand(text))
 
 
 def reply_to(store, gap_id, person, content, consent=False):

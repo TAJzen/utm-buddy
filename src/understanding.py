@@ -234,6 +234,7 @@ _MS_WORDS = set(
     "pelawat bangunan tingkat pelekat kemudahan ahad isnin jumaat lapar sedap tugasan rosak kerosakan "
     "bagaimanakah manakah manakan mendapatkan bayaran duit kesihatan ujian subjek laluan "
     "kursus bergraduat pengajian pensyarah penyelia dekan peperiksaan kehadiran acara "
+    "kena tiada gila sangat sahaja kau korang penat geram letih pinjam sial siot bodoh babi celaka "
     "tunjuk kaunseling aduan kecemasan bayarkan tempahkan hantar emel lawak".split()
 )
 _ID_WORDS = set(
@@ -243,6 +244,7 @@ _ID_WORDS = set(
     "tersedia sebelah bagian menghubungkan menghubungi kantin mulai stadion "
     "musala gerbang siang sandi nilai tampilkan aturan keluhan mengurus "
     "sks magang jurusan skripsi ipk pembimbing krs "
+    "banget capek anjir anjay bangsat goblok "
     "membawa saja beli camilan teman bandara".split()
 )
 _MS_ID_WORDS = set(
@@ -250,6 +252,7 @@ _MS_ID_WORDS = set(
     "di ke dari mana pergi saya ada dan atau yang untuk berapa makan makanan buka tutup siapa apa hilang "
     "perpustakaan dekat tolong bagaimana cara hari dengan pada lokasi waktu malam pagi buku parkir letak "
     "terletak letaknya masjid klinik sarapan murah perlu naik jam minggu anda ini itu tempat jalan kaki "
+    "sakit perut demam lapar tekanan rasa sedih lupa curi tidak sudah belum macam aku "
     "terdekat paling dompet daftar tugas kopi harga ganti kelas pintu masuk setelah sebelum".split()
 )
 _EN_WORDS = set(

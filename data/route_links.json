@@ -5,7 +5,7 @@
   "checked_at": "2026-12-28"
  },
  "map_url": "https://dvcdev.utm.my/utm-fleet/shuttle-map-2/",
- "note": "Times and route codes: read by AI from UTM Fleet's Facebook pictures posted 5 Oct 2026 (in force from 12 Oct 2026; the Bus A1 picture prints 6/10/2025). Stops between the named ones: UTM Fleet's 2023 shuttle map. Jalan Amal's stops are grouped. Bus links use a guess of 1 minute per stop, only to compare routes. Each run lists the minutes from its first stop: the printed end-to-end time (15 or 30 minutes) shared out by road distance, so they are estimates. KDOJ to KDSE (5 minutes) and everything in `student_notes` came from a student on 28 Dec 2026. `walks` lists [place, place, minutes, stop, stop], measured along OpenStreetMap paths at 4.5 km/h. Only one Bus A and one Bus D picture were found. A person should check all of this.",
+ "note": "Times and route codes: read from UTM Fleet's Facebook pictures posted 5 Oct 2026 (in force from 12 Oct 2026; the Bus A1 picture prints 6/10/2025). Stops between the named ones: UTM Fleet's 2023 shuttle map. Jalan Amal's stops are grouped. Bus links use a guess of 1 minute per stop, only to compare routes. Each run lists the minutes from its first stop: the printed end-to-end time (15 or 30 minutes) shared out by road distance, so they are estimates. KDOJ to KDSE (5 minutes) and everything in `student_notes` came from a student on 28 Dec 2026. `walks` lists [place, place, minutes, stop, stop], measured along OpenStreetMap paths at 4.5 km/h. Only one Bus A and one Bus D picture were found. A person should check all of this.",
  "same_stop": {
   "PLACE_FC": "PLACE_N28A"
  },

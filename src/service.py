@@ -14,13 +14,16 @@ from src.replies import say
 from src.routing import (
     MAP_SOURCE, WALK_SOURCE, bus_departures, bus_stop, malaysia_now, maps_link, place_link, place_name, plan_route,
 )
-from src.spelling import correct
+from src.slang import feeling, is_greeting, is_thanks, tidy
 from src.trips import NOTES, breaks, find_trip, same_ride, shortcut_walks, walk_minutes
 from src.understanding import SUPPORTED_LANGUAGES, understand
 
 
 GREETING = re.compile(r"(?:hi|hey|hello|hai|halo|salam|assalamualaikum|good (?:morning|afternoon|evening)|你好|您好)(?: buddy| utm buddy| there)?[!.\s！。]*")
 PLACE_ID = re.compile(r"\b(?:PLACE|DEMO)_[A-Z0-9_]+\b")
+# Signs that a message with strong feelings also asks something.
+ASKS = re.compile(r"[?？]|\b(?:where|how|when|which|who|what|mana|dimana|gimana|bagaimana|bila|kapan|berapa|siapa|boleh|bisa|can i|need)\b|怎么|哪|几|什么|吗|谁", re.IGNORECASE)
+LOCAL_HELLO = re.compile(r"kasih|macih|maacih|salam|askum|selamat|\bweh\b", re.IGNORECASE)
 FILLER = re.compile(r"\b(?:from|to|the|at|in|near|i|am|m|my|is|it|s|dari|ke|di|saya|please)\b|[从到去在我是’']")
 
 
@@ -86,6 +89,10 @@ def _answer_question(text, language, faq, shortcuts=()):
                 return _official(campus.where_is(office, now, reply_language), reply_language)
             return _without_evidence("clarify", "ask_destination", reply_language)
         if not origin and not destination:
+            # "I have a fever, where do I go?" sounds like a trip, but it needs the right office.
+            found = campus.problem_help(text, now, language)
+            if found:
+                return _official(found, language)
             return _without_evidence("clarify", "ask_both", reply_language)
         if understood["clarification_needed"]:
             return _without_evidence("clarify", "confirm_route", reply_language)
@@ -345,8 +352,33 @@ def _answer_one(text, language="auto", demo_answers=False, store=None):
     `demo_answers=True`, labelled sample answers fill gaps; their
     `knowledge_status` is "synthetic_demo". Leave it off for real students.
     """
-    if isinstance(text, str):
-        text = correct(text)
+    if not isinstance(text, str) or len(text) > 500:
+        return _answer_in_full_words(text, language, demo_answers, store)
+    said, text = text, tidy(text)
+    if is_thanks(said) or is_greeting(said) or is_greeting(text):
+        words = understand(text, language)["reply_language"]
+        if language == "auto" and LOCAL_HELLO.search(said):
+            words = "ms"
+        return _without_evidence("answered", "welcome" if is_thanks(said) else "hello", words)
+    mood = feeling(said)
+    if mood and not ASKS.search(text):
+        # Nothing to look up, only a feeling. Never send that to other students.
+        plain = _answer_question(text or said, language, FaqService(demo_answers=demo_answers))
+        if plain["status"] != "answered":
+            words = understand(f"{said} {text}", language)["reply_language"]
+            return _without_evidence("answered", "vent", words) if mood == "angry" else _official(
+                campus.feelings_help(malaysia_now(), words), words)
+    reply = _answer_in_full_words(text or said, language, demo_answers, store)
+    words = reply["reply_language"]
+    marked = reply["knowledge_status"] in ("synthetic_demo", "community_approved") or reply["answer"].startswith(
+        (say("suggestion_label", words), say("doc_label", words)))
+    if mood and not marked and not campus.is_sensitive(text):
+        ease = say("ease_angry" if mood == "angry" else "ease_sad", words)
+        reply = dict(reply, answer=ease + "\n" + reply["answer"])
+    return reply
+
+
+def _answer_in_full_words(text, language, demo_answers, store):
     reply = _answer_question(text, language, FaqService(demo_answers=demo_answers),
                              store.shortcuts() if store else ())
     if store is None or not isinstance(text, str):
@@ -425,7 +457,7 @@ def shortcut_question(text, reply, store):
     if route["legs"]:
         origin, destination = route["legs"][0]["from_id"], route["legs"][-1]["to_id"]
     else:
-        understood = understand(correct(text), language)
+        understood = understand(tidy(text), language)
         origin, destination = (bus_stop(understood[key]) for key in ("origin_id", "destination_id"))
         if not origin or not destination or origin == destination:
             return None
@@ -441,8 +473,8 @@ def shortcut_question(text, reply, store):
 
 def answer_follow_up(previous, text, language="auto", **options):
     """Use a bare place name to complete the route question asked just before it."""
-    before = understand(previous, language)
-    normalised = understand(text)["normalised_text"]
+    before = understand(tidy(previous), language)
+    normalised = understand(tidy(text))["normalised_text"]
     places = set(PLACE_ID.findall(normalised))
     only_place = not FILLER.sub(" ", PLACE_ID.sub(" ", normalised)).strip()
     missing_one = before["intent"] == "route" and bool(before["origin_id"]) != bool(before["destination_id"])

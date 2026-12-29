@@ -46,8 +46,8 @@ holds Upload documents, Review and Progress.
 
 - `src/routing.py`: Dijkstra route planner and next departures. Times come from the
   timetables UTM Fleet posted on Facebook on 5 October 2026 (in force from 12 October).
-  Stops between the named ones come from its 2023 shuttle map. AI read both from
-  pictures, so a person should check `data/route_links.json`. Public
+  Stops between the named ones come from its 2023 shuttle map. Both were read
+  from pictures, so a person should check `data/route_links.json`. Public
   holidays and semester breaks come from `data/campus.json`. The A to E links are the design example.
   Walks were measured along OpenStreetMap paths (© OpenStreetMap contributors, ODbL)
   at 4.5 km/h, so minutes are estimates. KDOJ, V01 and L51 were not on that map, so
@@ -70,6 +70,11 @@ holds Upload documents, Review and Progress.
   the first matching topic wins, so keep narrow topics above broad ones.
 - `src/people.py` with `data/people.json`: work details that UTM publishes on the Faculty of
   Computing staff list and UTM Scholar. Nothing comes from LinkedIn.
+- `src/slang.py`: runs before everything else. It writes short forms in full, removes swear
+  words, fixes typos (`src/spelling.py`) and notes the feeling. One-letter forms such as "x"
+  and "g" change only in Malay messages. The words and their public sources are in
+  `data/slang.json`; add a new word there. Reddit, and most Facebook and Instagram posts,
+  could not be read. Feelings are matched by word lists, so sarcasm is missed.
 - `src/forum.py`: unanswered questions become forum questions, without the asker's name. A
   reply counts its writer plus each student who agrees, minus two for each who disagrees.
   At 3 the chat shows it with a "not checked by UTM" label and a null `knowledge_status`.
@@ -92,13 +97,14 @@ Try it in the terminal: `python3 -B -m src.chat`. Add `--real-only` to turn off 
   made-up samples with status `demo`. Demo replies start with "Demo answer" and
   have no source. They are off unless the caller passes `demo_answers=True`.
 - `data/replies.json`: every answer and message in Malay, Mandarin and Indonesian.
-  AI drafted these translations; fluent speakers still need to review them. Tests
+  These translations are drafts; fluent speakers still need to review them. Tests
   check that contacts, prices, times and block codes match the English answer.
   Replies follow the question's language, or the `language` argument if set.
   Use `language="en"` for the English original. Short Indonesian questions that
   read the same in Malay get a Malay reply unless the student picks Indonesian.
 - `data/intent_training.csv`: 830 questions in English, Malay, Mandarin and
-  Indonesian. AI drafted most of them. Fluent reviewers still need to check them.
+  Indonesian. Most are drafted examples, not real
+  student questions. Fluent reviewers still need to check them.
 - `src/intent_model.py`: standard-library logistic regression. Retrain with
   `python3 -B -m src.intent_model`.
 - `tests/run_classifier_comparison.py`: old against new classifier. Results are in

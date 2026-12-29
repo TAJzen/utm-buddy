@@ -521,6 +521,30 @@
    "ms": "{count} pelajar bersetuju",
    "zh": "{count} 位同学同意",
    "id": "{count} mahasiswa setuju"
+  },
+  "welcome": {
+   "en": "You're welcome! Ask me anytime.",
+   "ms": "Sama-sama! Tanya saya bila-bila masa.",
+   "zh": "不客气！随时可以问我。",
+   "id": "Sama-sama! Tanya saya kapan saja."
+  },
+  "vent": {
+   "en": "Sorry, that sounds really frustrating. Tell me what went wrong, and I'll try to help.",
+   "ms": "Maaf, itu memang menyakitkan hati. Beritahu saya apa yang berlaku, dan saya cuba bantu.",
+   "zh": "抱歉，这确实让人很烦。告诉我出了什么问题，我会尽力帮你。",
+   "id": "Maaf, itu memang bikin kesal. Ceritakan apa yang terjadi, dan saya coba bantu."
+  },
+  "ease_angry": {
+   "en": "That sounds frustrating. Let me help.",
+   "ms": "Memang geram kalau begitu. Mari saya bantu.",
+   "zh": "确实很烦人，我来帮你。",
+   "id": "Memang bikin kesal. Mari saya bantu."
+  },
+  "ease_sad": {
+   "en": "That sounds tough. Let me help.",
+   "ms": "Memang berat rasanya. Mari saya bantu.",
+   "zh": "听起来不容易，我来帮你。",
+   "id": "Kedengarannya berat. Mari saya bantu."
   }
  },
  "answers": {

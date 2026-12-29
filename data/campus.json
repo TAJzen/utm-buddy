@@ -965,7 +965,7 @@
    "urgent": true,
    "quiet": true,
    "match": [
-    "suicid|kill(?:ing)? myself|end my life|self.?harm|hurt(?:ing)? myself|want to die|bunuh diri|(?:nak|mahu|ingin|mau) mati|自杀|自残|不想活|想死"
+    "suicid|kill(?:ing)? myself|end my life|self.?harm|hurt(?:ing)? myself|want to die|bunuh diri|(?:nak|mahu|ingin|mau) mati|自杀|自残|不想活|想死|(?<!\\d )(?<!\\d)(?<!many )k[my]s(?![a-z])|unalive|(?:don'?t|do not|no longer|dont) (?:want to|wanna) (?:live|be alive|exist|be here anymore)|no (?:reason|point) (?:to|in) (?:live|living)|better off dead|tired of (?:living|life)|wish i (?:was|were) dead|wanna die|tak (?:nak|mahu|ingin|sanggup) hidup|(?:tidak|nggak) (?:mau|ingin) hidup|(?:penat|letih|capek|bosan) (?:sangat |banget )?(?:dengan )?hidup|活着(?:没|好累|很累|有什么意思)|活不下去|活腻|轻生|跳楼|不想(?:存在|醒来)|(?:tiada|tak ada|tidak ada|nggak ada) (?:sebab|guna|makna|alasan) (?:lagi )?(?:nak |untuk )?hidup|hidup (?:ini )?(?:sudah )?(?:tak|tiada|tidak|nggak) (?:ada )?(?:guna|makna|bermakna)"
    ],
    "exclude": "",
    "offices": [
@@ -973,12 +973,12 @@
     "SECURITY"
    ],
    "text": {
-    "en": "I'm sorry you're going through this. You don't have to face it alone. If you are in danger now, call 999. Please also talk to someone near you, and contact the UTM Counselling Centre.",
-    "ms": "Saya minta maaf anda melalui keadaan ini. Anda tidak perlu menghadapinya seorang diri. Jika anda dalam bahaya sekarang, hubungi 999. Bercakaplah dengan orang berdekatan dan hubungi Pusat Kaunseling UTM.",
-    "zh": "很遗憾你正经历这些。你不必独自面对。如果你现在有危险，请拨打 999。也请告诉身边的人，并联系 UTM 辅导中心。",
-    "id": "Saya ikut prihatin. Kamu tidak harus menghadapinya sendirian. Jika kamu dalam bahaya sekarang, telepon 999. Bicaralah juga dengan orang di dekatmu dan hubungi Pusat Konseling UTM."
+    "en": "I'm sorry you're going through this. You don't have to face it alone. If you are in danger now, call 999. Please also talk to someone near you, and contact the UTM Counselling Centre. Befrienders KL listens free, 24 hours: 03-7627 2929.",
+    "ms": "Saya minta maaf anda melalui keadaan ini. Anda tidak perlu menghadapinya seorang diri. Jika anda dalam bahaya sekarang, hubungi 999. Bercakaplah dengan orang berdekatan dan hubungi Pusat Kaunseling UTM. Befrienders KL sedia mendengar secara percuma, 24 jam: 03-7627 2929.",
+    "zh": "很遗憾你正经历这些。你不必独自面对。如果你现在有危险，请拨打 999。也请告诉身边的人，并联系 UTM 辅导中心。Befrienders KL 24 小时免费倾听：03-7627 2929。",
+    "id": "Saya ikut prihatin. Kamu tidak harus menghadapinya sendirian. Jika kamu dalam bahaya sekarang, telepon 999. Bicaralah juga dengan orang di dekatmu dan hubungi Pusat Konseling UTM. Befrienders KL siap mendengarkan gratis, 24 jam: 03-7627 2929."
    },
-   "checked_at": "2026-12-28"
+   "checked_at": "2026-12-29"
   },
   {
    "id": "EMERGENCYNUM",
@@ -1059,7 +1059,7 @@
    "first": true,
    "match": [
     "password|utm ?id(?![a-z])|kata ?laluan|kata sandi|(?:log ?-?in|sign ?in|log masuk|login|masuk) |(?:my|student|utm|akaun|akun) (?:email|e-mail|account|portal|utm)|(?:utm ?smart|e-?learning|student portal|authenticator)|account|akaun|akun|密码|账号|账户|登录",
-    "problem|issue|trouble|can'?t|cannot|can not|unable|won'?t|not work|doesn'?t work|isn'?t work|error|fail|invalid|forg[oe]t|reset|lost|lock|expir|help|stuck|change|recover|hack|masalah|tak (?:boleh|dapat)|tidak (?:boleh|bisa|dapat)|gagal|lupa|rosak|rusak|tolong|bantu|问题|无法|不能|忘记|忘了|登不|重置|打不开|锁|hacked"
+    "problem|issue|trouble|can'?t|cannot|can not|unable|won'?t|not work|doesn'?t work|isn'?t work|error|fail|invalid|forg[oe]t|reset|lost|lock|expir|help|stuck|change|recover|hack|masalah|tak (?:boleh|dapat)|tidak (?:boleh|bisa|dapat)|gagal|lupa|rosak|rusak|tolong|bantu|问题|无法|不能|忘记|忘了|登不|重置|打不开|锁|hacked|tukar|ganti"
    ],
    "exclude": "bank|fee|yuran|wi-?fi|librar|vicub|payment|bayar|wallet|card|kad",
    "offices": [
@@ -1083,7 +1083,7 @@
    "first": true,
    "match": [
     "wi-?fi|internet|eduroam|hotspot|网络|无线网",
-    "problem|issue|trouble|can'?t|cannot|can not|unable|won'?t|not work|doesn'?t work|isn'?t work|error|fail|invalid|forg[oe]t|reset|lost|lock|expir|help|stuck|change|recover|hack|masalah|tak (?:boleh|dapat)|tidak (?:boleh|bisa|dapat)|gagal|lupa|rosak|rusak|tolong|bantu|问题|无法|不能|忘记|忘了|登不|重置|打不开|锁|slow|down|weak|no (?:wifi|internet|signal)|perlahan|lambat|lemah|慢|断"
+    "problem|issue|trouble|can'?t|cannot|can not|unable|won'?t|not work|doesn'?t work|isn'?t work|error|fail|invalid|forg[oe]t|reset|lost|lock|expir|help|stuck|change|recover|hack|masalah|tak (?:boleh|dapat)|tidak (?:boleh|bisa|dapat)|gagal|lupa|rosak|rusak|tolong|bantu|问题|无法|不能|忘记|忘了|登不|重置|打不开|锁|slow|down|weak|no (?:wifi|internet|signal)|perlahan|lambat|lemah|慢|断|tak jalan"
    ],
    "exclude": "",
    "offices": [

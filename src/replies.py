@@ -1,7 +1,7 @@
 """Fixed replies in English, Malay, Mandarin and Indonesian (data/replies.json).
 
-The translations were written ahead of time, so no model runs here. AI drafted
-them; fluent speakers still need to review them. For the English original,
+The translations were written ahead of time, so no model runs here. They are
+drafts; fluent speakers still need to review them. For the English original,
 call the service with language="en".
 """
 

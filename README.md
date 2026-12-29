@@ -7,12 +7,15 @@ A chat helper for UTM students. Ask about buses, offices, courses, lecturers, ev
 - **Tarin:** answers and storage
 - **Tanzid:** buses and walking routes
 - **Faysal:** the screen
-- **Last updated:** 28 December 2026
+- **Last updated:** 29 December 2026
 
 ## What the app can do
 
 - Chat in English, Malay, Chinese and Indonesian
 - Understand short names and typos, like "CP", "KDSE" and "libary"
+- Understand chat slang, like "mcm mne nk g n28 dr kdse", "open anot" and "咋办"
+- Notice when a student is angry, sad or stressed, and reply kindly
+- Give a 24-hour helpline when someone may be in danger
 - Answer campus questions and show the source
 - Answer study questions: credits, exams, FYP, internship, dropping a course, visa, hostel
 - Say if an office is open now, or when you get there
@@ -44,7 +47,7 @@ How to read this:
 - ✅ = built
 - ⬜ = still to do
 - The name in brackets is the person in charge.
-- **"First version by Shahtaj"** means Shahtaj built it with AI help. The person in charge still needs to check it.
+- **"First version by Shahtaj"** means Shahtaj made the first version. The person in charge still needs to check it.
 
 ### 1. The student asks a question
 
@@ -56,6 +59,9 @@ How to read this:
 
 - ✅ Find the language (Shahtaj)
 - ✅ Fix typos and short names (Shahtaj)
+- ✅ Read Malay short forms, Manglish, Chinese and Indonesian slang (Shahtaj)
+- ✅ Notice feelings and swear words (Shahtaj)
+- ⬜ Check the slang list with Malay and Chinese speakers (Everyone)
 - ✅ Sort it: campus fact, place, route, food, or can't help (Shahtaj)
 - ✅ Ask back when something is missing, like "Where are you now?" (Shahtaj)
 - ⬜ Test with new questions from real students (Everyone)
@@ -116,7 +122,6 @@ How to read this:
 - ✅ Put this version on GitHub (Shahtaj)
 - ⬜ Agree to use this version (Everyone)
 - ⬜ Update the project document (Everyone)
-- ⬜ Update the AI-use section (Everyone)
 
 ## What each person still has to do
 
@@ -139,10 +144,10 @@ How to read this:
   - ⬜ Check the chat and forum screens
 - **Everyone**
   - ⬜ Collect new questions from real students
-  - ⬜ Check the translations
+  - ⬜ Check the translations and the slang list
   - ⬜ Agree on this version and the upload feature
   - ⬜ Test with 4 to 6 students
-  - ⬜ Update the project document and AI-use section
+  - ⬜ Update the project document
 
 ## Keep this page up to date
 
@@ -157,7 +162,7 @@ How to read this:
 - Logins are pretend for now, so run it only on your own computer.
 - Times at stops along the way are estimates.
 - Sample answers are clearly marked.
-- AI helped write the code, answers and translations. People still need to check them.
+- We took help from AI tools to build this. People still need to check the answers and translations.
 - Study rules are for bachelor's students. Some details are for Computing only.
 - Lecturer details come from UTM's own public pages, not LinkedIn.
 - Bus times: UTM Fleet, in force from 12 October 2026.

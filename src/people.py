@@ -61,6 +61,11 @@ def _words(text):
 _NAMES = [(person, [w for w in _words(person["name"]) if w not in _SKIP]) for person in PEOPLE]
 
 
+def name_words():
+    """Every word in a staff name, so the typo fixer never changes a name."""
+    return {word for person in PEOPLE for word in _words(person["name"])} | _TITLES
+
+
 def _named(text):
     """People whose name is in the message, best match first."""
     words = _words(text)

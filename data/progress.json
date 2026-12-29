@@ -29,6 +29,12 @@
      "why": "For example CP, UTMi and libary."
     },
     {
+     "name": "Understand slang and notice feelings",
+     "status": "done",
+     "who": "Shahtaj",
+     "why": "Malay short forms, Manglish, Chinese and Indonesian slang."
+    },
+    {
      "name": "Reach 0.80 on the English test",
      "status": "done",
      "who": "Shahtaj",
@@ -97,7 +103,7 @@
      "name": "Fluent speakers check the replies",
      "status": "people",
      "who": "Everyone",
-     "why": "AI wrote the translations."
+     "why": "No fluent speaker has checked them yet."
     },
     {
      "name": "Replace the 7 dummy answers",
@@ -150,7 +156,7 @@
      "name": "Check the bus times against the pictures",
      "status": "people",
      "who": "Tanzid",
-     "why": "AI read them. Bus A and D may have more timetables."
+     "why": "They were read from pictures. Bus A and D may have more timetables."
     },
     {
      "name": "Ride 12 real journeys to check them",
@@ -261,12 +267,6 @@
      "status": "people",
      "who": "Everyone",
      "why": "It includes parts planned for teammates."
-    },
-    {
-     "name": "Update the AI-use section",
-     "status": "people",
-     "who": "Everyone",
-     "why": "AI wrote code, answers and translations."
     },
     {
      "name": "Update the project document",

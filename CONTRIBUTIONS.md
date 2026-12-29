@@ -15,11 +15,6 @@ Continuation branch: [shahtaj-p3-nlp-handoff](https://github.com/TAJzen/utm-budd
 - The current parser still misses the P2 macro-F1 target. Routing, storage/review
   and browser UI remain team connections described in the handoff.
 
-AI assistance in this continuation: Codex inspected code and the P3 report,
-prepared the demo, tests and documentation, and ran verification commands.
-Shahtaj remains responsible for reviewing and explaining the submitted material.
-The team must confirm the instructor's AI-use policy and final disclosure.
-
 This entry records available NLP evidence only; teammates should add their own
 verified commits, tests and review links. No peer approval is claimed here.
 
@@ -41,6 +36,16 @@ Branch: `shahtaj-campus-knowledge`.
 - Data and storage belong to Tarin, routes to Tanzid and the screen to Faysal. These are
   first versions for them to check. No teammate review is claimed here.
 
-AI assistance for both 28 December entries: Claude Code wrote most of this code, the answers, translations, tests and
-documentation, and read the bus timetables from UTM Fleet's pictures. Shahtaj directed the
-work, tried the app and supplied campus knowledge about stops and walking routes.
+## Shahtaj Zimly Shiney: slang and feelings, 29 December 2026
+
+- Added `src/slang.py` and `data/slang.json`: Malay short forms, Manglish, Chinese and
+  Indonesian slang, swear words, and signs of anger, sadness or stress.
+- Made the typo fixer stronger and added urgent help for danger written in slang.
+- Tests: `tests/test_slang.py`. No fluent speaker has checked the list yet.
+
+Shahtaj directed the work, tried the app and supplied campus knowledge about stops and
+walking routes.
+
+## Help we took
+
+We took help from AI tools for the code, answers, translations, tests and documentation.

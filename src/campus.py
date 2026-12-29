@@ -45,7 +45,7 @@ _STUDY_WORDS = _rule(r"course|subject|class|exam|lecturer|assignment|credit|seme
 _LOGIN = _rule(r"log ?-?in(?![a-z])|password|sign in|log masuk|kata ?laluan|kata sandi|登录|密码")
 _STAND_INS = [(_rule(pattern), place) for pattern, place in _DATA["stand_ins"].items()]
 _HOURS = _rule(r"open|clos|(?:office|opening|working|counter) hours?|hours?(?![a-z])|what time|buka|tutup|waktu (?:operasi|pejabat)|"
-               r"pukul berapa|jam (?:berapa|buka|operasi|kerja)|几点|开门|关门|开放|办公时间")
+               r"pukul berapa|jam (?:berapa|buka|operasi|kerja)|几点|开门|关门|开放|办公时间|有开|开(?:了|着)?吗|开不开|关了吗")
 _CONTACT = _rule(r"where|contact|phone|call(?![a-z])|number|email|reach|address|di ?mana|hubungi|telefon|nombor|nomor|alamat|"
                  r"在哪|哪里|电话|联系|邮箱|地址")
 _OFFICE_WORD = _rule(r"office|pejabat|kantor|counter|办公室")
@@ -53,14 +53,14 @@ _EVENTS = _rule(r"events?(?![a-z])|what'?s (?:on|happening)|happening (?:at|in|o
                 r"(?:upcoming|coming) (?:activit|program|talk|workshop|competition)|hackathons?|competitions?|"
                 r"acara|aktiviti (?:akan|kampus|minggu|bulan)|kegiatan (?:kampus|minggu|bulan)|活动|比赛")
 _STARTUP = _rule(r"start-?ups?|entrepreneur|business|xcite|usahawan|niaga|bisnis|wirausaha|创业|商业")
-_WHEN = _rule(r"when|what (?:date|day)|dates?(?![a-z])|start|begin|next|until|is (?:today|tomorrow|it|there)|how long|bila|tarikh|"
+_WHEN = _rule(r"(?:hari ini|esok|besok|lusa) (?:cuti|libur)|when|what (?:date|day)|dates?(?![a-z])|start|begin|next|until|is (?:today|tomorrow|it|there)|how long|bila|tarikh|"
               r"mula|kapan|tanggal|berikut|seterusnya|adakah|apakah|什么时候|几号|哪天|日期|开始|是不是|下一个|下个")
 _TODAY = _rule(r"today|hari ini|今天")
 _TOMORROW = _rule(r"tomorrow|esok|besok|明天")
 _PERIODS = (
     ("exams", _rule(r"(?:final )?exam|finals(?![a-z])|peperiksaan|ujian akhir|考试")),
     ("revision", _rule(r"revision|study week|ulang ?kaji|minggu tenang|复习")),
-    ("holiday", _rule(r"public holiday|holidays?(?![a-z])|cuti (?:umum|am)|hari libur|libur nasional|公共假期|假日")),
+    ("holiday", _rule(r"(?:hari ini|esok|besok|lusa) (?:cuti|libur)|public holiday|holidays?(?![a-z])|cuti (?:umum|am)|hari libur|libur nasional|公共假期|假日")),
     ("break", _rule(r"(?:semester|sem|mid-?(?:semester|sem|term)|term) break|break week|cuti (?:pertengahan |akhir )?sem|libur (?:tengah )?semester|放假|学期假|假期")),
     ("lectures", _rule(r"(?:semester|sem|class(?:es)?|lectures?|kuliah|学期|上课)")),
 )
@@ -245,6 +245,11 @@ def urgent_help(text, now, language):
     """Safety comes before anything else in the message."""
     topic = _topic(_query(text), lambda t: t.get("urgent"), now.date())
     return topic and _topic_answer(topic, now, language)
+
+
+def feelings_help(now, language):
+    """Kind words and the counselling contact, for a message that only shares a feeling."""
+    return _topic_answer(next(row for row, *_ in _HELP if row["id"] == "FEELINGS"), now, language)
 
 
 def problem_help(text, now, language, first=False):
