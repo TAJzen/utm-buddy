@@ -17,7 +17,7 @@
    "2day": "today",
    "2moro": "tomorrow",
    "2mrw": "tomorrow",
-   "2nite": "tomorrow",
+   "2nite": "tonight",
    "4got": "forgot",
    "abis": "habis",
    "abt": "about",
@@ -815,7 +815,72 @@
    "w": "with",
    "wan": "want",
    "wat": "what",
-   "y": "why"
+   "y": "why",
+   "goin": "going",
+   "doin": "doing",
+   "oso": "also",
+   "ard": "around",
+   "nt": "not",
+   "juz": "just",
+   "thk": "think",
+   "nite": "night",
+   "tt": "that",
+   "sch": "school",
+   "thanx": "thanks",
+   "muz": "must",
+   "nw": "now",
+   "wil": "will",
+   "knw": "know",
+   "dnt": "do not",
+   "haf": "have",
+   "lk": "like",
+   "tml": "tomorrow",
+   "tomw": "tomorrow",
+   "tomolo": "tomorrow",
+   "hse": "house",
+   "neva": "never",
+   "nvr": "never",
+   "nv": "never",
+   "stil": "still",
+   "urself": "yourself",
+   "duno": "do not know",
+   "slp": "sleep",
+   "giv": "give",
+   "frnds": "friends",
+   "frens": "friends",
+   "fren": "friend",
+   "rem": "remember",
+   "diff": "different",
+   "proj": "project",
+   "lt": "lecture hall",
+   "enuff": "enough",
+   "shd": "should",
+   "wld": "would",
+   "sry": "sorry",
+   "izzit": "is it",
+   "izit": "is it",
+   "chk": "check",
+   "rply": "reply",
+   "jst": "just",
+   "acct": "account",
+   "paiseh": "sorry",
+   "onli": "only",
+   "realy": "really",
+   "itz": "it is",
+   "wk": "week",
+   "appt": "appointment",
+   "mth": "month",
+   "wru": "where are you",
+   "omw": "on my way",
+   "alr": "already",
+   "abit": "a bit",
+   "busstop": "bus stop",
+   "mrng": "morning",
+   "bday": "birthday",
+   "bcz": "because",
+   "thgt": "thought",
+   "jio": "invite",
+   "chope": "reserve"
   }
  },
  "drop": [
@@ -908,7 +973,7 @@
    "cannot stand it"
   ],
   [
-   "\\bgot (?=any |bus|food|parking|wifi|class)",
+   "(?<!\\bi )(?<!\\byou )(?<!\\bhe )(?<!\\bshe )(?<!\\bwe )(?<!\\bthey )\\bgot (?=any |bus|food|parking|wifi|class)",
    "is there "
   ],
   [
@@ -930,6 +995,22 @@
   [
    "\\b(hot|cold|hungry|thirsty|sleepy|full|funny|laughing|bored|tired)( \\w+)? (?:like )?(?:(?:i )?want to die|to death)\\b",
    "very \\1"
+  ],
+  [
+   "\\bsekejap (?=food|restaurant)",
+   "japanese "
+  ],
+  [
+   "\\blecturer(?= (?:today|later|tomorrow|tonight|hall|notes|slides|finish(?:es)?|starts?|at \\d)\\b)",
+   "lecture"
+  ],
+  [
+   "\\bgg (?=to\\b|home\\b|back\\b)",
+   "going "
+  ],
+  [
+   "\\b(in|after|before|during|which) lecturer(?= (?:just|jus|now|to go|we|i|you|then)\\b)",
+   "\\1 lecture"
   ]
  ],
  "chinese": [
@@ -1287,5 +1368,13 @@
  "thanks": "(?:(?:tenkiu|tenkyu|(?:ok)+|ok(?:ay|ey)?|thanks?|thank ?(?:you|u|q)|tha?nk[sx]?|thx|ty|tysm|tq+|tqvm|tqsm|terima ?kasih|(?:te?)?ri?maka?sih|makas(?:ih|i|e)|mekasih|macih|maaci+h|trims|xie ?xie|谢谢|多谢|感谢|谢了?|3q|very|so|much|a lot|banyak|sangat|banget|buddy|utm|help|for|your|the|awak|kau|ya|yaa?|你|您|了|啦|帮我|帮忙)[\\s!.,。！，~❤🙏😊👍]*)+",
  "thanks_core": "tenki?y?u|thank|tha?nk|thx|\\bty|tq|kasih|makas|mekasih|maaci|macih|trims|xie ?xie|谢|3q",
  "greeting": "yo+|slm|sup|hello+|helo+|hey+|hai+|hi+|salam|a?s+alam\\w*(?: ?alaikum)?|askum|morning|gm|早安|早|哈+|哈喽|哈罗|嗨|在吗|在么|selamat (?:pagi|petang|tengah hari|malam|sore|siang)",
- "real_words": "accommodating accommodations airports airpods anxiously appointments assignments barrow borrows breakfasts brew brow burp burrow cafeterias calendars carport central centre certified certificates chose clinical clinician clog clone clove collar colleague colleagues collection collide combating coming comparing competing compelling completing composing compiling commuting commuters complaint complaints confusing conflation connotation consolation consoling consulting contraction conversation conversations convection convenient conveniently conviction convince counselor counsellor decreased denied depressing detention dictionary dinners dinar directors directory distressed diner dancer donor drinker dressed emergent emergence facility facilities fault faulty frog from froze gradation graduated graduates graduating ghosted hoisted hosted hostess hostile hosts industries internal internally internships internet international interview laundered lecture lectures lectured letter literary litre locator lunchtime lurch luxury mosques opera oven oxen packing pacing padding painting pairing palming paring parenting parting passing pasting patting pausing paying peaking perking persona personal picking pinning planting planning playing pointing poking posting pouring praying pressing pricing printed printer pulling pumping purging registry registrar register remote remit resident resistor restaurants restraint roommates scholarships scholar scuttle secede secure securely sequester several severity shutter shuttles sickness simmering skimming slicker sparing sparking stadiums sticker stocker stricken strike studio succeed succeeded superior supervisory swinging swarming timetables transcripts three theme these there wearing weary wheel wham whose where wire wore wren worse beberapa berasa bergaya berjaya bersama jadwal kecepatan kegemaran merasai percaya pertama rumit seorang semarang sekaran pejalan pelajar pengajar penyelidik pendapatan pendahuluan perniagaan persatuan pekerjaan fakultas keselesaan kesihatan kesehatan kelayakan"
+ "real_words": "accommodating accommodations airports airpods anxiously appointments assignments barrow borrows breakfasts brew brow burp burrow cafeterias calendars carport central centre certified certificates chose clinical clinician clog clone clove collar colleague colleagues collection collide combating coming comparing competing compelling completing composing compiling commuting commuters complaint complaints confusing conflation connotation consolation consoling consulting contraction conversation conversations convection convenient conveniently conviction convince counselor counsellor decreased denied depressing detention dictionary dinners dinar directors directory distressed diner dancer donor drinker dressed emergent emergence facility facilities fault faulty frog from froze gradation graduated graduates graduating ghosted hoisted hosted hostess hostile hosts industries internal internally internships internet international interview laundered lecture lectures lectured letter literary litre locator lunchtime lurch luxury mosques opera oven oxen packing pacing padding painting pairing palming paring parenting parting passing pasting patting pausing paying peaking perking persona personal picking pinning planting planning playing pointing poking posting pouring praying pressing pricing printed printer pulling pumping purging registry registrar register remote remit resident resistor restaurants restraint roommates scholarships scholar scuttle secede secure securely sequester several severity shutter shuttles sickness simmering skimming slicker sparing sparking stadiums sticker stocker stricken strike studio succeed succeeded superior supervisory swinging swarming timetables transcripts three theme these there wearing weary wheel wham whose where wire wore wren worse beberapa berasa bergaya berjaya bersama jadwal kecepatan kegemaran merasai percaya pertama rumit seorang semarang sekaran pejalan pelajar pengajar penyelidik pendapatan pendahuluan perniagaan persatuan pekerjaan fakultas keselesaan kesihatan kesehatan kelayakan",
+ "sarcasm": {
+  "about": "Real people mostly mean it when they write 'great' or 呵呵. So praise counts as sarcasm only next to something that went wrong.",
+  "praise": "\\b(?:great|wonderful|fantastic|brilliant|lovely|amazing|awesome|excellent|perfect|nice one|well done|good job|bravo|congrats|congratulations|love it when|i love how|so (?:helpful|efficient|smart)|thanks (?:a lot|so much) for|terbaik|bagus|hebat|syabas|tahniah|mantap|mantul|cemerlang|power (?:la|lah|gila|sangat)|best (?:la|lah|sangat|gila|nya)|keren)\\b|真棒|太棒了|真行|真厉害|好极了|可真(?:好|快|行|棒)|真是(?:太好|谢谢)|真准时|绝了",
+  "bad": "\\b(?:late|lambat|lewat|telat|delay(?:ed)?|down|broken|rosak|rusak|crash(?:ed|es)?|lag(?:ging)?|slow|lembab|lemot|fail(?:ed)?|gagal|cancel(?:led|ed)?|batal|stuck|error|missed|terlepas|hilang|lost|no (?:wifi|internet|water|bus|buses|parking|food|reply|signal)|not working|(?:tak|x|ga|gak|nggak|tidak) (?:jalan|berfungsi|datang|sampai|reply|balas|boleh (?:login|masuk|guna))|takde (?:bas|air|wifi|parking)|(?:tiada|tak ada) (?:bas|air|wifi|parking)|never (?:come|comes|came|reply|replies)|(?:did ?n[o']?t|does ?n[o']?t|do not) (?:come|work|show up|reply)|waited|waiting (?:for )?\\d+|(?:tunggu|nunggu) (?:\\d+|sejam|lama))\\b|迟到|晚点|断网|没网|坏了|停水|停电|崩了|又(?:挂|断|坏|没|关|迟|晚|取消)|取消了|等了.{0,6}(?:小时|分钟)|不来",
+  "strong": "\\b(?:thanks for nothing|gee thanks|as if (?:it|they|he|she|you)|slow clap|how convenient|(?:pandai|bijak|hebat|bagus|rajin) sangat(?: la| lah)+|terima kasih (?:la|lah) sangat|konon(?:nya)? (?:bagus|hebat|cepat|laju))\\b|您可真行|你可真行|真有你的|真会挑时候|(?:谢谢|感谢)(?:你|您)全家|呵呵(?:哒|了您)|(?:thanks|thank you|great|nice|bagus|terbaik|hebat|棒|好).{0,12}(?:🙄|🙃)|^\\s*(?:yeah|ya) right[\\s!.]*$",
+  "turned": "\\b(?:but|however|although|tapi|tetapi|walaupun|namun|fixed|finally|no longer|anymore|not (?:late|down|slow)|never (?:late|down|slow)|(?:tak|tidak) (?:lambat|lewat|rosak)|sorry|maaf)\\b|但|不过|虽然|修好|终于|没迟到|不好意思|抱歉",
+  "again": "\\bagain\\b|\\blagi\\b|又|再次"
+ }
 }

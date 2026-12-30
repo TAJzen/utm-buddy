@@ -43,6 +43,13 @@ Branch: `shahtaj-campus-knowledge`.
 - Made the typo fixer stronger and added urgent help for danger written in slang.
 - Tests: `tests/test_slang.py`. No fluent speaker has checked the list yet.
 
+## Shahtaj Zimly Shiney: sarcasm and new slang, 30 December 2026
+
+- Tested the app on real public messages and fixed misread words, such as "2nite" and "lect".
+- Added clear sarcasm, new words taught by students (`src/words.py`), and a private checker for
+  friends' messages (`tests/check_real_messages.py`).
+- Tests: `tests/test_words.py`. Most subtle sarcasm is still missed.
+
 Shahtaj directed the work, tried the app and supplied campus knowledge about stops and
 walking routes.
 

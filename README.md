@@ -7,7 +7,7 @@ A chat helper for UTM students. Ask about buses, offices, courses, lecturers, ev
 - **Tarin:** answers and storage
 - **Tanzid:** buses and walking routes
 - **Faysal:** the screen
-- **Last updated:** 29 December 2026
+- **Last updated:** 30 December 2026
 
 ## What the app can do
 
@@ -15,6 +15,8 @@ A chat helper for UTM students. Ask about buses, offices, courses, lecturers, ev
 - Understand short names and typos, like "CP", "KDSE" and "libary"
 - Understand chat slang, like "mcm mne nk g n28 dr kdse", "open anot" and "咋办"
 - Notice when a student is angry, sad or stressed, and reply kindly
+- Notice clear sarcasm, like "wow great, the bus is late again"
+- Ask what a new slang word means, and use it after students check it
 - Give a 24-hour helpline when someone may be in danger
 - Answer campus questions and show the source
 - Answer study questions: credits, exams, FYP, internship, dropping a course, visa, hostel
@@ -61,6 +63,9 @@ How to read this:
 - ✅ Fix typos and short names (Shahtaj)
 - ✅ Read Malay short forms, Manglish, Chinese and Indonesian slang (Shahtaj)
 - ✅ Notice feelings and swear words (Shahtaj)
+- ✅ Notice clear sarcasm (Shahtaj)
+- ⬜ Notice hidden sarcasm. It still misses most of it (Shahtaj)
+- ✅ Test on real public messages from students and Twitter (Shahtaj)
 - ⬜ Check the slang list with Malay and Chinese speakers (Everyone)
 - ✅ Sort it: campus fact, place, route, food, or can't help (Shahtaj)
 - ✅ Ask back when something is missing, like "Where are you now?" (Shahtaj)
@@ -102,6 +107,7 @@ How to read this:
 - ✅ Suggest an answer in the chat when 3 students agree (Tarin, first version by Shahtaj)
 - ✅ Keep safety and health questions out of the forum (Tarin, first version by Shahtaj)
 - ✅ Ask students for quicker ways (Tanzid and Tarin, first version by Shahtaj)
+- ✅ Teach the app new slang words (Shahtaj)
 - ✅ Two students check a tip, then a moderator approves it (Tarin, first version by Shahtaj)
 - ✅ Approved shortcuts change the routes (Tanzid, first version by Shahtaj)
 
@@ -127,6 +133,7 @@ How to read this:
 
 - **Shahtaj**
   - ⬜ Check 40 translated questions
+  - ⬜ Notice more hidden sarcasm
 - **Tarin**
   - ⬜ Replace the 7 sample answers
   - ⬜ Add PDF reading
@@ -144,6 +151,10 @@ How to read this:
   - ⬜ Check the chat and forum screens
 - **Everyone**
   - ⬜ Collect new questions from real students
+    1. Ask your friends if you can use their messages.
+    2. Save them as a text file in a folder named `var`. A WhatsApp export works too.
+    3. Run `python3 -B tests/check_real_messages.py var/messages.txt`
+    4. It hides senders' names and numbers, then shows what the app understood. Check for other names before you share it.
   - ⬜ Check the translations and the slang list
   - ⬜ Agree on this version and the upload feature
   - ⬜ Test with 4 to 6 students
@@ -166,6 +177,7 @@ How to read this:
 - Study rules are for bachelor's students. Some details are for Computing only.
 - Lecturer details come from UTM's own public pages, not LinkedIn.
 - Bus times: UTM Fleet, in force from 12 October 2026.
+- Slang was tested on public texts: the NUS SMS Corpus and the Malaysian Dataset. No messages are saved here.
 - Walking paths: © OpenStreetMap contributors.
 
 ## More details

@@ -37,6 +37,7 @@ _FEELINGS = {
     name: (_words([p for p in patterns if p.isascii()]), re.compile("|".join(p for p in patterns if not p.isascii())))
     for name, patterns in _DATA["feelings"].items()
 }
+_SARCASM = {name: re.compile(rule, re.IGNORECASE) for name, rule in _DATA["sarcasm"].items() if name != "about"}
 _THANKS = re.compile(_DATA["thanks"], re.IGNORECASE)
 _THANKS_CORE = re.compile(_DATA["thanks_core"], re.IGNORECASE)
 _GREETING = re.compile(rf"(?:{_DATA['greeting']}|[\s!.,。！~👋😊])+", re.IGNORECASE)
@@ -67,6 +68,13 @@ def _english_words():
     from src.understanding import _EN_WORDS
 
     return _EN_WORDS | {"open", "close", "bus", "library", "class", "book", "go", "take", "need", "want", "choose"}
+
+
+@lru_cache(maxsize=2)
+def common_words(language):
+    """Ordinary English ("en") or Malay ("ms") words."""
+    path = Path(__file__).resolve().parents[1] / "data" / "common_words.json"
+    return frozenset(json.loads(path.read_text(encoding="utf-8"))[language].split())
 
 
 def _is_malay(words):
@@ -116,6 +124,8 @@ def _expand(text):
         twice = _NUMBERED.fullmatch(word)
         if twice and twice[1] not in _KEEP_NUMBER and malay:
             return _SHORT["always"].get(twice[1], twice[1])
+        if not malay and len(word) > 4 and word.endswith("in") and word not in common_words("en") and word + "g" in common_words("en"):
+            return word + "g"  # workin -> working
         return original if word == original.casefold() else word
 
     return _WORD.sub(full, text)
@@ -161,6 +171,19 @@ def tidy(text):
     return new if len(new) <= 500 else text
 
 
+def sarcasm(text):
+    """Praise next to a problem, such as "great, the bus is late again". Plain praise is taken at its word."""
+    if _SARCASM["strong"].search(text):
+        return True
+    text = _expand(text)
+    if _SARCASM["turned"].search(text):
+        return False
+    if re.search(r"[?？]", text) and not _SARCASM["again"].search(text):
+        return False  # "Great! Is the library down the road?" only asks something.
+    praise, bad = _SARCASM["praise"].search(text), _SARCASM["bad"].search(text)
+    return bool(praise and bad) and max(bad.start() - praise.end(), praise.start() - bad.end()) <= 45
+
+
 def feeling(text):
     """What the student seems to feel: "sad", "stressed", "angry" or None."""
     full = _expand(text)
@@ -168,7 +191,7 @@ def feeling(text):
         latin, chinese = _FEELINGS[name]
         if latin.search(full) or latin.search(text) or chinese.search(text):
             return name
-    return "angry" if swears(text) else None
+    return "angry" if swears(text) or sarcasm(text) else None
 
 
 def swears(text):

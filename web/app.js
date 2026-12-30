@@ -79,6 +79,12 @@ function showReply(reply, box = addMessage("buddy"), question = "") {
     open.lang = reply.reply_language;
     box.append(open);
   }
+  if (reply.ask_word) {
+    const open = button(reply.ask_word.question, () => { const form = wordForm(reply.ask_word.term); open.replaceWith(form); form.querySelector("input").focus(); });
+    open.classList.add("ask-way");
+    open.lang = reply.reply_language;
+    box.append(open);
+  }
   if (reply.gap_task_id) box.append(link("See the student forum", () => { location.hash = "forum"; }));
   else if (reply.can_ask && question) box.append(askStudents(question));
 }
@@ -107,6 +113,23 @@ async function wayForm(ask) {
     event.preventDefault();
     try {
       await api("/api/way", { person: $("student").value, from_id: from.value, to_id: to.value, how: how.value, minutes: minutes.value ? Number(minutes.value) : null, consent: consent.checked });
+      form.replaceWith(el("p", "Thank you! Two other students will check it first.", "small"));
+    } catch (error) { note.textContent = error.message; }
+  });
+  return form;
+}
+// A student explains a new word. Two other students and a moderator check it before the chat uses it.
+function wordForm(term) {
+  const form = el("form", null, "card way"), meaning = el("input"), label = el("label", `“${term}” means`), note = el("p", "", "notice");
+  meaning.required = true; meaning.maxLength = 40; meaning.placeholder = "Write it in plain words";
+  note.setAttribute("role", "status");
+  label.append(meaning);
+  form.append(label, note, actions(el("button", "Teach this word", "primary")));
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    try {
+      await loadReview(); // fills the demo student list
+      await api("/api/word", { person: $("student").value, term, meaning: meaning.value });
       form.replaceWith(el("p", "Thank you! Two other students will check it first.", "small"));
     } catch (error) { note.textContent = error.message; }
   });
@@ -244,8 +267,13 @@ $("forum-ask").addEventListener("submit", async (event) => {
   await act("forum-notice", "/api/forum/ask", { question: $("forum-question").value }, "Posted. Other students can answer it now.");
   if ($("forum-notice").textContent.startsWith("Posted")) event.target.reset();
 });
+$("word-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  await act("forum-notice", "/api/word", { person: $("student").value, term: $("word-term").value, meaning: $("word-meaning").value }, "Thank you! Two other students will check it first.");
+  if ($("forum-notice").textContent.startsWith("Thank")) event.target.reset();
+});
 async function loadReview() {
-  const [{ profiles, gaps, tips, documents }, forum] = await Promise.all([api("/api/overview"), api("/api/forum")]);
+  const [{ profiles, gaps, tips, documents }, forum, words] = await Promise.all([api("/api/overview"), api("/api/forum"), api("/api/words")]);
   if (!$("student").options.length)
     for (const p of profiles.filter((x) => x.role === "contributor")) $("student").append(new Option(p.contributor_id.replace("STUDENT-", "Student "), p.contributor_id));
   const me = $("student").value;
@@ -270,6 +298,30 @@ async function loadReview() {
     }
     return box;
   }), "Nothing to check.");
+
+  const wordCard = (w) => card([`“${w.term}” means “${w.meaning}”`], [w.disagrees ? "A student disagrees" : `Student checks: ${w.agrees} of 2`, "small"]);
+  const newWords = words.filter((w) => w.status === "pending");
+  fill("words-to-check", newWords.map((w) => {
+    const box = wordCard(w);
+    if (w.contributor_id === me) box.append(el("p", "This is your word. Someone else must check it.", "small"));
+    else {
+      const rate = (decision, done) => () => act("forum-notice", "/api/word/vote", { word_id: w.word_id, person: me, decision }, done);
+      box.append(actions(button("This is right", rate("agree", "Thanks. Your check is saved."), true), button("This is wrong", rate("disagree", "Thanks. A moderator will look at it."))));
+    }
+    return box;
+  }), "No new words to check.");
+  const judgeWord = (w, decision, done) => () => act("review-notice", "/api/word/moderate", { word_id: w.word_id, person: MODERATOR, decision }, done);
+  fill("words-waiting", words.map((w) => {
+    if (w.status === "approved") {
+      const box = card([`“${w.term}” means “${w.meaning}”`], ["The chat uses this word", "small"]);
+      box.append(actions(button("Take it down", judgeWord(w, "withdraw", "Taken down. The chat won't use it."))));
+      return box;
+    }
+    const box = wordCard(w), approve = button("Approve", judgeWord(w, "approve", "Approved. The chat understands it now."), true);
+    approve.hidden = w.agrees < 2 || w.disagrees > 0;
+    box.append(actions(approve, button("Reject", judgeWord(w, "reject", "Word rejected."))));
+    return box;
+  }), "No new words.");
 
   const reviewDoc = (d, decision, done) => () => act("review-notice", "/api/document", { document_id: d.document_id, person: MODERATOR, decision }, done);
   fill("documents-waiting", documents.filter((d) => ["pending", "approved"].includes(d.status)).map((d) => {

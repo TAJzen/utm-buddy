@@ -75,6 +75,19 @@ holds Upload documents, Review and Progress.
   and "g" change only in Malay messages. The words and their public sources are in
   `data/slang.json`; add a new word there. Reddit, and most Facebook and Instagram posts,
   could not be read. Feelings are matched by word lists, so sarcasm is missed.
+- Sarcasm (`sarcasm()` in `src/slang.py`): praise counts as sarcasm only next to a problem, or
+  with a fixed phrase such as "thanks for nothing". The rules were tuned on half of three public
+  text collections and checked on the other half: 7 false alarms in 38,105 real messages. On the
+  iSarcasmEval English test tweets it found only 4 of 200, with 3 false alarms in 1,200. So it is
+  careful, and misses most subtle sarcasm.
+- `src/words.py`: new slang from students. If the chat has no answer and exactly one word is
+  unknown, it asks for the meaning. Two other students and a moderator must agree before it is
+  used. A known word can't be given a new meaning. Chinese words are added on the forum page.
+- `data/common_words.json`: ordinary words, so the chat doesn't ask about them. Built from the
+  Malaysian Dataset (Apache-2.0) and the NUS SMS Corpus (Chen and Kan, 2013). Only single words
+  were kept.
+- `tests/check_real_messages.py`: tries a file of real messages and takes out senders' names,
+  phone numbers, emails and matric numbers. It saves nothing.
 - `src/forum.py`: unanswered questions become forum questions, without the asker's name. A
   reply counts its writer plus each student who agrees, minus two for each who disagrees.
   At 3 the chat shows it with a "not checked by UTM" label and a null `knowledge_status`.

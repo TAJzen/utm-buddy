@@ -545,6 +545,12 @@
    "ms": "Memang berat rasanya. Mari saya bantu.",
    "zh": "听起来不容易，我来帮你。",
    "id": "Kedengarannya berat. Mari saya bantu."
+  },
+  "ask_word": {
+   "en": "I don't know the word “{word}”. What does it mean?",
+   "ms": "Saya tidak tahu perkataan “{word}”. Apa maksudnya?",
+   "zh": "我不认识“{word}”这个词。它是什么意思？",
+   "id": "Saya tidak tahu kata “{word}”. Apa artinya?"
   }
  },
  "answers": {
